@@ -30,19 +30,25 @@ def me_tex(s):
     return ME.sub(lambda m: r"\textbf{" + m.group(1) + "}", tex(s))
 def link_tex(url, label=None):
     return r"\href{%s}{%s}" % (url.replace("%", r"\%").replace("#", r"\#"), tex(label or url))
+def end(s):
+    """Add a final period unless the text already ends with one."""
+    s = s.rstrip()
+    return s if s.endswith((".", "?", "!")) else s + "."
+
 def item(years, body):
     return r"\cvitem{%s}{%s}" % (tex(years), body)
 
 def pub_tex(p):
-    parts = [me_tex(p.get("authors", "")) + ".",
+    parts = [end(me_tex(p.get("authors", ""))),
              r"(%s)." % p["year"] if p.get("year") else "",
-             tex(p["title"]) + ".",
-             r"\textit{%s}." % tex(p["venue"]) if p.get("venue") else ""]
+             end(tex(p["title"])),
+             r"\textit{%s}" % end(tex(p["venue"])) if p.get("venue") else ""]
     if p.get("status") and p["status"] != "Preprint":
         parts.append(r"\textsc{%s}." % tex(p["status"].lower()))
     if p.get("link"):
         doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", p["link"])
-        parts.append(link_tex(p["link"], "doi:" + doi if doi != p["link"] else None))
+        label = "doi:" + doi if doi != p["link"] else re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", p["link"])
+        parts.append(link_tex(p["link"], label))
     return " ".join(x for x in parts if x)
 
 def by_section(name):
@@ -108,7 +114,7 @@ for label, key in [("Invited and contributed talks", "talks"), ("Posters", "post
     A(r"\cvsubsection{%s}" % label)
     A(r"\begin{enumerate}[label=\arabic*.]")
     for t in cv[key]:
-        A(r"\item %s. %s. \textit{%s}. %s." % (me_tex(t["authors"]), tex(t["title"]), tex(t["venue"]), tex(t["date"])))
+        A(r"\item %s %s \textit{%s} %s" % (end(me_tex(t["authors"])), end(tex(t["title"])), end(tex(t["venue"])), end(tex(t["date"]))))
     A(r"\end{enumerate}")
 A(r"\cvnote{%s}" % tex(cv["earlier_presentations"]))
 
@@ -142,7 +148,7 @@ A(r"\cvsection{Data Packages}")
 A(r"\cvnote{%s}" % tex(cv["datasets_note"]))
 A(r"\begin{enumerate}[label=\arabic*.]")
 for d in cv["datasets"]:
-    A(r"\item %s (%s). %s. \textit{%s}. %s" % (me_tex(d["authors"]), d["year"], tex(d["title"]),
+    A(r"\item %s (%s). %s \textit{%s}. %s" % (me_tex(d["authors"]), d["year"], end(tex(d["title"])),
       {"GBIF": "Global Biodiversity Information Facility", "EDI": "Environmental Data Initiative"}[d["repo"]],
       link_tex("https://doi.org/" + d["doi"], "doi:" + d["doi"])))
 A(r"\end{enumerate}")

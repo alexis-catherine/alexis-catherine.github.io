@@ -90,23 +90,23 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[label=\arabic*., series=pubs]
 
-\item Hiatt, L., Peterson, E. V., Happ, H. C., Major-Mincer, J., Avvaru, A., Goclowski, C. L., \textbf{Garretson, A.}, Sasani, T. A., Hotaling, J. M., Neklason, D. W., Uchida, A. M., \& Quinlan, A. R.. (2026). Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis. \textit{medRxiv}. \textsc{in revision}. \href{https://doi.org/10.64898/2026.04.13.26350783}{doi:10.64898/2026.04.13.26350783}
+\item Hiatt, L., Peterson, E. V., Happ, H. C., Major-Mincer, J., Avvaru, A., Goclowski, C. L., \textbf{Garretson, A.}, Sasani, T. A., Hotaling, J. M., Neklason, D. W., Uchida, A. M., \& Quinlan, A. R. (2026). Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis. \textit{medRxiv.} \textsc{in revision}. \href{https://doi.org/10.64898/2026.04.13.26350783}{doi:10.64898/2026.04.13.26350783}
 
-\item Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R.. (2026). pbzarr: cohort-scale storage and analysis of per-base genomic data with Zarr. \textit{bioRxiv}. \href{https://doi.org/10.64898/2026.11.16.767130}{doi:10.64898/2026.11.16.767130}
+\item Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R. (2026). pbzarr: cohort-scale storage and analysis of per-base genomic data with Zarr. \textit{bioRxiv.} \href{https://doi.org/10.64898/2026.11.16.767130}{doi:10.64898/2026.11.16.767130}
 
-\item Hilliard, R. F., McDonald, E., Charbonneau, L., Oliver-Olsen, C., Fernández Snell, A. M., \textbf{Garretson, A.}, Disney, J.. (2026). PFAS Profiles in Private Wells Reveal Septic System Sources of Contamination in a Rural Maine Community. \textit{medRxiv}. \textsc{in submission}. \href{https://doi.org/10.64898/2026.10.06.26364605}{doi:10.64898/2026.10.06.26364605}
+\item Hilliard, R. F., McDonald, E., Charbonneau, L., Oliver-Olsen, C., Fernández Snell, A. M., \textbf{Garretson, A.}, Disney, J. (2026). PFAS Profiles in Private Wells Reveal Septic System Sources of Contamination in a Rural Maine Community. \textit{medRxiv.} \textsc{in submission}. \href{https://doi.org/10.64898/2026.10.06.26364605}{doi:10.64898/2026.10.06.26364605}
 
-\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Dumont, B. L.. (2025). Genetics, Life History, and Metabolic Rates Modify Intraspecific Variation in Mammalian Germline Mutation Rates. \textit{Dissertation chapter}. \textsc{in preparation}. \href{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}
+\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Dumont, B. L. (2025). Genetics, Life History, and Metabolic Rates Modify Intraspecific Variation in Mammalian Germline Mutation Rates. \textit{Dissertation chapter.} \textsc{in preparation}. \href{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}{proquest.com}
 
-\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Pialek, J., Dumont, B. L.. (2025). Early developmental sex-determination genes shape the genetic architecture of adult fertility. \textit{Dissertation chapter}. \textsc{in preparation}. \href{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}
+\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Pialek, J., Dumont, B. L. (2025). Early developmental sex-determination genes shape the genetic architecture of adult fertility. \textit{Dissertation chapter.} \textsc{in preparation}. \href{https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1}{proquest.com}
 
-\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Dumont, B. L.. (2024). Mapping the Global Distribution of Mus musculus: Implications for Evolutionary Genetics. \textit{bioRxiv}. \textsc{in revision}. \href{https://doi.org/10.1101/2024.07.09.602589}{doi:10.1101/2024.07.09.602589}
+\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Dumont, B. L. (2024). Mapping the Global Distribution of Mus musculus: Implications for Evolutionary Genetics. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2024.07.09.602589}{doi:10.1101/2024.07.09.602589}
 
-\item \textbf{Garretson, A.}, \& Dumont, B. L.. (2023). Genetic background shapes the fitness consequences of communal breeding in house mice. \textit{bioRxiv}. \textsc{in revision}. \href{https://doi.org/10.1101/2023.02.13.526889}{doi:10.1101/2023.02.13.526889}
+\item \textbf{Garretson, A.}, \& Dumont, B. L. (2023). Genetic background shapes the fitness consequences of communal breeding in house mice. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2023.02.13.526889}{doi:10.1101/2023.02.13.526889}
 
-\item \textbf{Garretson, A.}, Feldsine, N., Napoli, M., Long, E. C., \& Forkner, R. E.. (2022). Networks of Phenological Synchrony Reveal a Highly Interconnected Ecosystem and Potential Vulnerability to Climate-Driven Mismatches. \textit{bioRxiv}. \textsc{in revision}. \href{https://doi.org/10.1101/2022.07.11.49934}{doi:10.1101/2022.07.11.49934}
+\item \textbf{Garretson, A.}, Feldsine, N., Napoli, M., Long, E. C., \& Forkner, R. E. (2022). Networks of Phenological Synchrony Reveal a Highly Interconnected Ecosystem and Potential Vulnerability to Climate-Driven Mismatches. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2022.07.11.49934}{doi:10.1101/2022.07.11.49934}
 
-\item Gum, J., Blake, R. E., Wyborn, L., Nurnberger, A., Choi, J., Crall, A., Duerr, R., Koren, G., \textbf{Garretson, A.}, Broadhurst, R., ten Brink, T., \& Berys-Gonzalez, C.. (2022). Can a Data Repository Survive a Crisis? Development of the Repository Crisis Scorecards. \textit{EarthArXiv}. \textsc{in submission}. \href{https://doi.org/10.31223/X57F7Q}{doi:10.31223/X57F7Q}
+\item Gum, J., Blake, R. E., Wyborn, L., Nurnberger, A., Choi, J., Crall, A., Duerr, R., Koren, G., \textbf{Garretson, A.}, Broadhurst, R., ten Brink, T., \& Berys-Gonzalez, C. (2022). Can a Data Repository Survive a Crisis? Development of the Repository Crisis Scorecards. \textit{EarthArXiv.} \textsc{in submission}. \href{https://doi.org/10.31223/X57F7Q}{doi:10.31223/X57F7Q}
 
 \end{enumerate}
 
@@ -114,17 +114,17 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[resume*=pubs]
 
-\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Roberts, A., Dumont, B. L.. (2026). Benchmarking Genomic Variant Calling Tools in Inbred Mouse Strains: Recommendations and Considerations. \textit{Genetics 233(3), iyag131}. \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}
+\item \textbf{Garretson, A.}, Blanco-Berdugo, L., Roberts, A., Dumont, B. L. (2026). Benchmarking Genomic Variant Calling Tools in Inbred Mouse Strains: Recommendations and Considerations. \textit{Genetics 233(3), iyag131.} \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}
 
-\item Blanco-Berdugo, L., \textbf{Garretson, A.}, Dumont, B. L.. (2026). Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction. \textit{Genome Research 36(1)}. \href{https://doi.org/10.1101/gr.281180.125}{doi:10.1101/gr.281180.125}
+\item Blanco-Berdugo, L., \textbf{Garretson, A.}, Dumont, B. L. (2026). Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction. \textit{Genome Research 36(1).} \href{https://doi.org/10.1101/gr.281180.125}{doi:10.1101/gr.281180.125}
 
-\item Baumgart, L. A., Greenblum, S. I., Morales-Cruz, A., Wang, P., Zhang, Y., Yang, L., Chen, C., Dilworth, D. J., \textbf{Garretson, A. C.}, Grosjean, N., He, G., Savage, E., Yoshinaga, Y., Blaby, I. K., Daum, C. G., O'Malley, R. C.. (2025). Recruitment, rewiring and deep conservation in flowering plant gene regulation. \textit{Nature Plants 11, 1514--1527}. \href{https://doi.org/10.1038/s41477-025-02047-0}{doi:10.1038/s41477-025-02047-0}
+\item Baumgart, L. A., Greenblum, S. I., Morales-Cruz, A., Wang, P., Zhang, Y., Yang, L., Chen, C., Dilworth, D. J., \textbf{Garretson, A. C.}, Grosjean, N., He, G., Savage, E., Yoshinaga, Y., Blaby, I. K., Daum, C. G., O'Malley, R. C. (2025). Recruitment, rewiring and deep conservation in flowering plant gene regulation. \textit{Nature Plants 11, 1514--1527.} \href{https://doi.org/10.1038/s41477-025-02047-0}{doi:10.1038/s41477-025-02047-0}
 
-\item \textbf{Garretson, A.}, Dumont, B. L., Handel, M. A.. (2023). Reproductive genomics of the mouse: implications for human fertility and infertility. \textit{Development 150(4): dev201313}. \href{https://doi.org/10.1242/dev.201313}{doi:10.1242/dev.201313}
+\item \textbf{Garretson, A.}, Dumont, B. L., Handel, M. A. (2023). Reproductive genomics of the mouse: implications for human fertility and infertility. \textit{Development 150(4): dev201313.} \href{https://doi.org/10.1242/dev.201313}{doi:10.1242/dev.201313}
 
-\item Lawal, R. A., Mathis, V., Barter, M., Charette, J., \textbf{Garretson, A.}, Dumont, B. L.. (2022). Taxonomic assessment of two wild house mouse subspecies using whole-genome sequencing. \textit{Scientific Reports 12, 20866}. \href{https://doi.org/10.1038/s41598-022-25420-x}{doi:10.1038/s41598-022-25420-x}
+\item Lawal, R. A., Mathis, V., Barter, M., Charette, J., \textbf{Garretson, A.}, Dumont, B. L. (2022). Taxonomic assessment of two wild house mouse subspecies using whole-genome sequencing. \textit{Scientific Reports 12, 20866.} \href{https://doi.org/10.1038/s41598-022-25420-x}{doi:10.1038/s41598-022-25420-x}
 
-\item Keuler, R., \textbf{Garretson, A.}, Saunders, T., et al.. (2020). Genome-scale data reveal the role of hybridization in lichen-forming fungi. \textit{Scientific Reports}. \href{https://doi.org/10.1038/s41598-020-58279-x}{doi:10.1038/s41598-020-58279-x}
+\item Keuler, R., \textbf{Garretson, A.}, Saunders, T., et al. (2020). Genome-scale data reveal the role of hybridization in lichen-forming fungi. \textit{Scientific Reports.} \href{https://doi.org/10.1038/s41598-020-58279-x}{doi:10.1038/s41598-020-58279-x}
 
 \end{enumerate}
 
@@ -132,33 +132,33 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[resume*=pubs]
 
-\item Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., \textbf{Garretson, A.}. (2026). An individual-based model of basking sharks in Ireland. \textit{Individual-based Ecology, e176474}. \href{https://doi.org/10.3897/ibe.2.176474}{doi:10.3897/ibe.2.176474}
+\item Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., \textbf{Garretson, A.}. (2026). An individual-based model of basking sharks in Ireland. \textit{Individual-based Ecology, e176474.} \href{https://doi.org/10.3897/ibe.2.176474}{doi:10.3897/ibe.2.176474}
 
-\item \textbf{Garretson, A. C.}, Duffy, A., Hilliard, R., Taylor, A., Oliver-Olsen, C., Karns, M.*, \& Disney, J.. (2025). Public Health Concerns at the Intersection of Drinking Water Contamination and Low Healthcare Access in Maine. \textit{Maine Policy Review}. \href{https://doi.org/10.53558/znox3244}{doi:10.53558/znox3244}
+\item \textbf{Garretson, A. C.}, Duffy, A., Hilliard, R., Taylor, A., Oliver-Olsen, C., Karns, M.*, \& Disney, J. (2025). Public Health Concerns at the Intersection of Drinking Water Contamination and Low Healthcare Access in Maine. \textit{Maine Policy Review.} \href{https://doi.org/10.53558/znox3244}{doi:10.53558/znox3244}
 
-\item Moran Sosa, L.*, Taylor, A., \textbf{Garretson, A.}, Backus, A., Richards, K., Graber, J. H., Hilliard, R. F., \& Disney, J. E.. (2024). Examining Potential PFAS Contamination of Private Wells from a High School in Rural Maine. \textit{Environmental Health Perspectives 132(12), 127701}. \href{https://doi.org/10.1289/EHP14653}{doi:10.1289/EHP14653}
+\item Moran Sosa, L.*, Taylor, A., \textbf{Garretson, A.}, Backus, A., Richards, K., Graber, J. H., Hilliard, R. F., \& Disney, J. E. (2024). Examining Potential PFAS Contamination of Private Wells from a High School in Rural Maine. \textit{Environmental Health Perspectives 132(12), 127701.} \href{https://doi.org/10.1289/EHP14653}{doi:10.1289/EHP14653}
 
-\item Taylor, A., \textbf{Garretson, A.}, Bieluch, K., Buckman, K., Lust, H., Bailey, C., Farrell, A., Jackson, B., Lincoln, R., Arneson, E., Hall, S., Stanton, B., Disney, J.. (2024). A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water. \textit{Environmental Health Perspectives}. \href{https://doi.org/10.1289/EHP13421}{doi:10.1289/EHP13421}
+\item Taylor, A., \textbf{Garretson, A.}, Bieluch, K., Buckman, K., Lust, H., Bailey, C., Farrell, A., Jackson, B., Lincoln, R., Arneson, E., Hall, S., Stanton, B., Disney, J. (2024). A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water. \textit{Environmental Health Perspectives.} \href{https://doi.org/10.1289/EHP13421}{doi:10.1289/EHP13421}
 
-\item \textbf{Garretson, A.}, Cuddy, T.*, Duffy, A., Forkner, R.. (2023). Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus. \textit{Ecology and Evolution 13(7), e10213}. \href{https://doi.org/10.1002/ece3.10213}{doi:10.1002/ece3.10213}
+\item \textbf{Garretson, A.}, Cuddy, T.*, Duffy, A., Forkner, R. (2023). Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus. \textit{Ecology and Evolution 13(7), e10213.} \href{https://doi.org/10.1002/ece3.10213}{doi:10.1002/ece3.10213}
 
-\item \textbf{Garretson, A.}, Bailey, C., Taylor, A., Dabulewicz, A.*, Bisson, B., Dorn, N.*, Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J.. (2023). Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org. \textit{Maine Policy Review 32(2): 239--247}. \href{https://digitalcommons.library.umaine.edu/mpr/vol32/iss2/43}{https://digitalcommons.library.umaine.edu/mpr/vol32/iss2/43}
+\item \textbf{Garretson, A.}, Bailey, C., Taylor, A., Dabulewicz, A.*, Bisson, B., Dorn, N.*, Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J. (2023). Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org. \textit{Maine Policy Review 32(2): 239--247.} \href{https://digitalcommons.library.umaine.edu/mpr/vol32/iss2/43}{digitalcommons.library.umaine.edu}
 
-\item \textbf{Garretson, A.}, Mohney, S.*, Silarszka, R.*, Cahill, M.*, Griffin, L.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E.. (2022). Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed. \textit{Invasive Plant Science and Management}. \href{https://doi.org/10.1017/inp.2022.26}{doi:10.1017/inp.2022.26}
+\item \textbf{Garretson, A.}, Mohney, S.*, Silarszka, R.*, Cahill, M.*, Griffin, L.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. (2022). Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed. \textit{Invasive Plant Science and Management.} \href{https://doi.org/10.1017/inp.2022.26}{doi:10.1017/inp.2022.26}
 
-\item \textbf{Garretson, A.}. (2022). Institutional Differences in the Stewardship and Research Output of United States Herbaria. \textit{In Institutions and Incentives in Public Policy (Candela, Fike \& Herzberg, eds.)}. \href{https://doi.org/10.5771/9781538160947}{doi:10.5771/9781538160947}
+\item \textbf{Garretson, A.}. (2022). Institutional Differences in the Stewardship and Research Output of United States Herbaria. \textit{In Institutions and Incentives in Public Policy (Candela, Fike \& Herzberg, eds.).} \href{https://doi.org/10.5771/9781538160947}{doi:10.5771/9781538160947}
 
-\item \textbf{Garretson, A.}, Forkner, R.. (2021). Herbaria reveal herbivory and pathogen increases and shifts in senescence for northeastern United States maples over 150 years. \textit{Frontiers in Forests and Global Change}. \href{https://doi.org/10.3389/ffgc.2021.664763}{doi:10.3389/ffgc.2021.664763}
+\item \textbf{Garretson, A.}, Forkner, R. (2021). Herbaria reveal herbivory and pathogen increases and shifts in senescence for northeastern United States maples over 150 years. \textit{Frontiers in Forests and Global Change.} \href{https://doi.org/10.3389/ffgc.2021.664763}{doi:10.3389/ffgc.2021.664763}
 
-\item Young, A. M., van Mantgem, E. F., \textbf{Garretson, A.}, Noel, C., Morelli, T.. (2021). Translational science education through citizen science. \textit{Frontiers in Environmental Science}. \href{https://doi.org/10.3389/fenvs.2021.800433}{doi:10.3389/fenvs.2021.800433}
+\item Young, A. M., van Mantgem, E. F., \textbf{Garretson, A.}, Noel, C., Morelli, T. (2021). Translational science education through citizen science. \textit{Frontiers in Environmental Science.} \href{https://doi.org/10.3389/fenvs.2021.800433}{doi:10.3389/fenvs.2021.800433}
 
-\item \textbf{Garretson, A.}. (2021). Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions. \textit{In Digital Museums: What's emerging in the field? Museum Computer Network}.
+\item \textbf{Garretson, A.}. (2021). Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions. \textit{In Digital Museums: What's emerging in the field? Museum Computer Network.}
 
-\item \textbf{Garretson, A.}, Crerar, L.. (2021). Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems. \textit{CourseSource}. \href{https://doi.org/10.24918/cs.2021.35}{doi:10.24918/cs.2021.35}
+\item \textbf{Garretson, A.}, Crerar, L. (2021). Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems. \textit{CourseSource.} \href{https://doi.org/10.24918/cs.2021.35}{doi:10.24918/cs.2021.35}
 
-\item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E.. (2020). Vernal pool amphibian breeding ecology monitoring from 1931 to present: A harmonised historical and ongoing observational ecology dataset. \textit{Biodiversity Data Journal}. \href{https://doi.org/10.3897/BDJ.8.e50121}{doi:10.3897/BDJ.8.e50121}
+\item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E. (2020). Vernal pool amphibian breeding ecology monitoring from 1931 to present: A harmonised historical and ongoing observational ecology dataset. \textit{Biodiversity Data Journal.} \href{https://doi.org/10.3897/BDJ.8.e50121}{doi:10.3897/BDJ.8.e50121}
 
-\item Buffington, M. L., \textbf{Garretson, A.}, Kula, R., Gates, M. W., Carpenter, R., Smith, D. R., Kula, A. A.. (2020). Pan trap color preference across Hymenoptera in a forest clearing. \textit{Entomologia Experimentalis et Applicata}. \href{https://doi.org/10.1111/eea.13008}{doi:10.1111/eea.13008}
+\item Buffington, M. L., \textbf{Garretson, A.}, Kula, R., Gates, M. W., Carpenter, R., Smith, D. R., Kula, A. A. (2020). Pan trap color preference across Hymenoptera in a forest clearing. \textit{Entomologia Experimentalis et Applicata.} \href{https://doi.org/10.1111/eea.13008}{doi:10.1111/eea.13008}
 
 \end{enumerate}
 
@@ -166,11 +166,11 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[resume*=pubs]
 
-\item Center for AI Safety, Scale AI, HLE Contributors Consortium. (2026). A benchmark of expert-level academic questions to assess AI capabilities. \textit{Nature 649(8099), 1139--1146}. \href{https://doi.org/10.1038/s41586-025-09962-4}{doi:10.1038/s41586-025-09962-4}
+\item Center for AI Safety, Scale AI, HLE Contributors Consortium. (2026). A benchmark of expert-level academic questions to assess AI capabilities. \textit{Nature 649(8099), 1139--1146.} \href{https://doi.org/10.1038/s41586-025-09962-4}{doi:10.1038/s41586-025-09962-4}
 
-\item Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., \ldots{} \textbf{Garretson, A.}, \ldots{} Whelan, S.. (2025). Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology. \textit{BMC Biology 23(1), 35}. \href{https://doi.org/10.1186/s12915-024-02101-x}{doi:10.1186/s12915-024-02101-x}
+\item Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., \ldots{} \textbf{Garretson, A.}, \ldots{} Whelan, S. (2025). Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology. \textit{BMC Biology 23(1), 35.} \href{https://doi.org/10.1186/s12915-024-02101-x}{doi:10.1186/s12915-024-02101-x}
 
-\item Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., \textbf{Garretson, A.}, Hou, C.-Y., EDGI, ESIP. (2020). Risk Assessment for Scientific Data. \textit{Data Science Journal}. \href{https://doi.org/10.5334/dsj-2020-010}{doi:10.5334/dsj-2020-010}
+\item Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., \textbf{Garretson, A.}, Hou, C.-Y., EDGI, ESIP. (2020). Risk Assessment for Scientific Data. \textit{Data Science Journal.} \href{https://doi.org/10.5334/dsj-2020-010}{doi:10.5334/dsj-2020-010}
 
 \end{enumerate}
 
@@ -194,55 +194,55 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[label=\arabic*.]
 
-\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Society for Molecular Biology and Evolution, Copenhagen, Denmark}. Jun. 2026.
+\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Society for Molecular Biology and Evolution, Copenhagen, Denmark.} Jun. 2026.
 
-\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Mutations in Time and Space, Cambridge, UK}. Mar. 2026.
+\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Mutations in Time and Space, Cambridge, UK.} Mar. 2026.
 
-\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits. \textit{Probabilistic Modeling in Genomics, Berkeley, CA}. Mar. 2026.
+\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits. \textit{Probabilistic Modeling in Genomics, Berkeley, CA.} Mar. 2026.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{RECOMB-Seq, Cambridge, MA}. Apr. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{RECOMB-Seq, Cambridge, MA.} Apr. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Relationships between germline mutation rates and reproductive success. \textit{IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC}. Mar. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success. \textit{IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC.} Mar. 2024.
 
-\item \textbf{Garretson, A.}, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S.. Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity. \textit{Symposium on New Lineages of Life, Berkeley, CA}. Aug. 2023.
+\item \textbf{Garretson, A.}, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S. Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity. \textit{Symposium on New Lineages of Life, Berkeley, CA.} Aug. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. The rate and spectrum of somatic mutations in healthy tissues revealed by RNA sequencing. \textit{Genetics, Molecular, and Cellular Biology Retreat, Tufts University, Freeport, ME}. Jun. 2023.
+\item \textbf{Garretson, A.}, Dumont, B. The rate and spectrum of somatic mutations in healthy tissues revealed by RNA sequencing. \textit{Genetics, Molecular, and Cellular Biology Retreat, Tufts University, Freeport, ME.} Jun. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice. \textit{7th Annual JAX Scientific Symposium, Farmington, CT}. May 2023.
+\item \textbf{Garretson, A.}, Dumont, B. Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice. \textit{7th Annual JAX Scientific Symposium, Farmington, CT.} May 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes. \textit{49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, Bar Harbor, ME}. Apr. 2023.
+\item \textbf{Garretson, A.}, Dumont, B. The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes. \textit{49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, Bar Harbor, ME.} Apr. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Relationships between germline mutation rates and reproductive success in the Collaborative Cross mice. \textit{International Mammalian Genome Conference 2023, Tsukuba, Japan}. Mar. 2023.
+\item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success in the Collaborative Cross mice. \textit{International Mammalian Genome Conference 2023, Tsukuba, Japan.} Mar. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Modeling age-related reproductive decline in the Collaborative Cross mouse population. \textit{Mechanisms of Cellular Resilience Symposium, MDI Biological Laboratory, Bar Harbor, ME}. Aug. 2022.
+\item \textbf{Garretson, A.}, Dumont, B. Modeling age-related reproductive decline in the Collaborative Cross mouse population. \textit{Mechanisms of Cellular Resilience Symposium, MDI Biological Laboratory, Bar Harbor, ME.} Aug. 2022.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Leveraging single-institution breeding records of laboratory animals to investigate the genetics of fertility. \textit{49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, virtual}. Apr. 2022.
+\item \textbf{Garretson, A.}, Dumont, B. Leveraging single-institution breeding records of laboratory animals to investigate the genetics of fertility. \textit{49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, virtual.} Apr. 2022.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Structural variation implicated in male infertility using retrospective analysis of Collaborative Cross breeding records. \textit{Tufts University Genetics-Neuroscience Retreat, The Jackson Laboratory, Bar Harbor, ME}. Apr. 2022.
+\item \textbf{Garretson, A.}, Dumont, B. Structural variation implicated in male infertility using retrospective analysis of Collaborative Cross breeding records. \textit{Tufts University Genetics-Neuroscience Retreat, The Jackson Laboratory, Bar Harbor, ME.} Apr. 2022.
 
-\item \textbf{Garretson, A.}. Alt text in Twitter job postings: improving the accessibility of digital communications. \textit{ConsMark 2021, virtual}. Oct. 2021.
+\item \textbf{Garretson, A.}. Alt text in Twitter job postings: improving the accessibility of digital communications. \textit{ConsMark 2021, virtual.} Oct. 2021.
 
-\item \textbf{Garretson, A.}, Forkner, R.. Extracting phenology and life history data from digitized specimens. \textit{4th Annual Digital Data Conference, Indiana University, virtual}. Jun. 2020.
+\item \textbf{Garretson, A.}, Forkner, R. Extracting phenology and life history data from digitized specimens. \textit{4th Annual Digital Data Conference, Indiana University, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}. Do you see what I see? Harmonizing data from multiple repositories. \textit{Ecological Society of America Conference, virtual}. Aug. 2020.
+\item \textbf{Garretson, A.}. Do you see what I see? Harmonizing data from multiple repositories. \textit{Ecological Society of America Conference, virtual.} Aug. 2020.
 
-\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R.. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{National Conference for Undergraduate Research, virtual}. Jun. 2020.
+\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{National Conference for Undergraduate Research, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}. Citizen science in the earth sciences: challenges and opportunities (session organizer). \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD}. Jan. 2020.
+\item \textbf{Garretson, A.}. Citizen science in the earth sciences: challenges and opportunities (session organizer). \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
 
-\item \textbf{Garretson, A.}. Do you see what I see? Citizen science data coverage. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD}. Jan. 2020.
+\item \textbf{Garretson, A.}. Do you see what I see? Citizen science data coverage. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
 
-\item \textbf{Garretson, A.}. The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA}. Jul. 2019.
+\item \textbf{Garretson, A.}. The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
 
-\item Keuler, R.\textsuperscript{\dag}, \textbf{Garretson, A.}, Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D.. Potential role of hybrid speciation in lichen-forming fungi. \textit{Botany Conference, Tucson, AZ}. Jul. 2019.
+\item Keuler, R.\textsuperscript{\dag}, \textbf{Garretson, A.}, Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D. Potential role of hybrid speciation in lichen-forming fungi. \textit{Botany Conference, Tucson, AZ.} Jul. 2019.
 
-\item \textbf{Garretson, A.}. Using science gateways in phenological research. \textit{Science Gateways Community Institute Board, virtual}. Jan. 2019.
+\item \textbf{Garretson, A.}. Using science gateways in phenological research. \textit{Science Gateways Community Institute Board, virtual.} Jan. 2019.
 
-\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M.. Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance. \textit{55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia}. Jul. 2018.
+\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M. Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance. \textit{55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia.} Jul. 2018.
 
-\item \textbf{Garretson, A.}. Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery. \textit{Harvard Pipelines to Biostatistics Symposium, Boston, MA}. Jul. 2018.
+\item \textbf{Garretson, A.}. Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery. \textit{Harvard Pipelines to Biostatistics Symposium, Boston, MA.} Jul. 2018.
 
-\item \textbf{Garretson, A.}. Arctic vegetation: avenues for herbarium-driven research. \textit{Arctic Summer College, virtual}. Jul. 2018.
+\item \textbf{Garretson, A.}. Arctic vegetation: avenues for herbarium-driven research. \textit{Arctic Summer College, virtual.} Jul. 2018.
 
 \end{enumerate}
 
@@ -250,63 +250,63 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[label=\arabic*.]
 
-\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA}. Jun. 2026.
+\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
 
-\item Goldberg, M.\textsuperscript{\dag}, \textbf{Garretson, A.}, Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA}. Jun. 2026.
+\item Goldberg, M.\textsuperscript{\dag}, \textbf{Garretson, A.}, Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
 
-\item Goldberg, M.\textsuperscript{\dag}, Goclowski, C.*, Sasani, T., \textbf{Garretson, A.}, Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A.. Heritability of germline mutagenesis in 22 large four-generation pedigrees. \textit{American Society of Human Genetics, Boston, MA}. Oct. 2025.
+\item Goldberg, M.\textsuperscript{\dag}, Goclowski, C.*, Sasani, T., \textbf{Garretson, A.}, Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 22 large four-generation pedigrees. \textit{American Society of Human Genetics, Boston, MA.} Oct. 2025.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Germline mutation rate is genetically controlled and associated with subfertility in the Collaborative Cross. \textit{Mutations in Time and Space, Boston, MA}. Apr. 2025.
+\item \textbf{Garretson, A.}, Dumont, B. Germline mutation rate is genetically controlled and associated with subfertility in the Collaborative Cross. \textit{Mutations in Time and Space, Boston, MA.} Apr. 2025.
 
-\item Blanco-Berdugo, L.\textsuperscript{\dag}, \textbf{Garretson, A.}, Dumont, B.. Increased rate of de novo single nucleotide mutations in house mice born through assisted reproduction. \textit{Mutations in Time and Space, Boston, MA}. Apr. 2025.
+\item Blanco-Berdugo, L.\textsuperscript{\dag}, \textbf{Garretson, A.}, Dumont, B. Increased rate of de novo single nucleotide mutations in house mice born through assisted reproduction. \textit{Mutations in Time and Space, Boston, MA.} Apr. 2025.
 
-\item \textbf{Garretson, A.}, Borges-Velez, G., Cadenhead, J., Lim, M.J., Yen, S., Delic, A.. Thromboembolic risk for people with COVID-19 receiving estrogenic therapies versus non-users: a comparative analysis. \textit{AI for Health Equity Symposium, Atlanta, GA}. Aug. 2024.
+\item \textbf{Garretson, A.}, Borges-Velez, G., Cadenhead, J., Lim, M.J., Yen, S., Delic, A. Thromboembolic risk for people with COVID-19 receiving estrogenic therapies versus non-users: a comparative analysis. \textit{AI for Health Equity Symposium, Atlanta, GA.} Aug. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Genetic architecture of the germline mutation rate and reproductive success in the Collaborative Cross. \textit{Research in Computational Molecular Biology (RECOMB), Cambridge, MA}. Apr. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Genetic architecture of the germline mutation rate and reproductive success in the Collaborative Cross. \textit{Research in Computational Molecular Biology (RECOMB), Cambridge, MA.} Apr. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{14th RECOMB Satellite Conference on Biological Sequence Analysis, Cambridge, MA}. Apr. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{14th RECOMB Satellite Conference on Biological Sequence Analysis, Cambridge, MA.} Apr. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{The Allied Genetics Conference, Washington, DC}. Mar. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{The Allied Genetics Conference, Washington, DC.} Mar. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Relationships between germline mutation rates and reproductive success. \textit{The Allied Genetics Conference, Washington, DC}. Mar. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success. \textit{The Allied Genetics Conference, Washington, DC.} Mar. 2024.
 
-\item \textbf{Garretson, A.}, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S.. Comparative analysis of stem cell niches across Eukaryota: single-cell insights into tissue regeneration and resilience. \textit{Joint Genome Institute User Meeting, Berkeley, CA}. Aug. 2023.
+\item \textbf{Garretson, A.}, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S. Comparative analysis of stem cell niches across Eukaryota: single-cell insights into tissue regeneration and resilience. \textit{Joint Genome Institute User Meeting, Berkeley, CA.} Aug. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Heritable fitness effects of breeding strategy in house mice: implications for mouse husbandry and the evolution of alloparenting. \textit{International Mammalian Genome Conference 2023, Tsukuba, Japan}. Mar. 2023.
+\item \textbf{Garretson, A.}, Dumont, B. Heritable fitness effects of breeding strategy in house mice: implications for mouse husbandry and the evolution of alloparenting. \textit{International Mammalian Genome Conference 2023, Tsukuba, Japan.} Mar. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Structural variation may impact fertility through altered gene expression. \textit{Jackson Laboratory Trainee Symposium, Portland, ME}. Apr. 2022.
+\item \textbf{Garretson, A.}, Dumont, B. Structural variation may impact fertility through altered gene expression. \textit{Jackson Laboratory Trainee Symposium, Portland, ME.} Apr. 2022.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Germline mutational burdens predict reproductive success. \textit{New England Science Symposium, Harvard University, virtual}. Apr. 2022.
+\item \textbf{Garretson, A.}, Dumont, B. Germline mutational burdens predict reproductive success. \textit{New England Science Symposium, Harvard University, virtual.} Apr. 2022.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Relationship between reproductive traits and the mutation rate in the Collaborative Cross mouse population. \textit{Earle P. Charlton Poster Competition, Tufts University, virtual}. Nov. 2021.
+\item \textbf{Garretson, A.}, Dumont, B. Relationship between reproductive traits and the mutation rate in the Collaborative Cross mouse population. \textit{Earle P. Charlton Poster Competition, Tufts University, virtual.} Nov. 2021.
 
-\item \textbf{Garretson, A.}, Dumont, B.. Genetic architecture of mutation rate in the Collaborative Cross mouse population. \textit{Jackson Laboratory Scientific Symposium, virtual}. Oct. 2021.
+\item \textbf{Garretson, A.}, Dumont, B. Genetic architecture of mutation rate in the Collaborative Cross mouse population. \textit{Jackson Laboratory Scientific Symposium, virtual.} Oct. 2021.
 
-\item \textbf{Garretson, A.}. Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual}. Sep. 2021.
+\item \textbf{Garretson, A.}. Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual.} Sep. 2021.
 
-\item Silarszka, R.*\textsuperscript{\dag}, Cahill, M.*\textsuperscript{\dag}, Griffin, L.*\textsuperscript{\dag}, \textbf{Garretson, A.}, Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E.. Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York. \textit{National Conference for Undergraduate Research, virtual}. Apr. 2021.
+\item Silarszka, R.*\textsuperscript{\dag}, Cahill, M.*\textsuperscript{\dag}, Griffin, L.*\textsuperscript{\dag}, \textbf{Garretson, A.}, Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York. \textit{National Conference for Undergraduate Research, virtual.} Apr. 2021.
 
-\item \textbf{Garretson, A.}. Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting}. Jan. 2021.
+\item \textbf{Garretson, A.}. Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting.} Jan. 2021.
 
-\item \textbf{Garretson, A.}, Forkner, R.. Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual}. Jun. 2020.
+\item \textbf{Garretson, A.}, Forkner, R. Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R.. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual}. Jun. 2020.
+\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}, Crerar, L.. Agent-based modeling in evolution education: impacts on student understandings of evolutionary processes. \textit{Mathematical Biosciences Institute, Evolutionary Dynamics of Cancer, Columbus, OH}. Nov. 2019.
+\item \textbf{Garretson, A.}, Crerar, L. Agent-based modeling in evolution education: impacts on student understandings of evolutionary processes. \textit{Mathematical Biosciences Institute, Evolutionary Dynamics of Cancer, Columbus, OH.} Nov. 2019.
 
-\item \textbf{Garretson, A.}, Blumberg, K., O'Brien, M.. Research, reuse, and re-search: harmonizing ecocomDP and Darwin Core. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA}. Jul. 2019.
+\item \textbf{Garretson, A.}, Blumberg, K., O'Brien, M. Research, reuse, and re-search: harmonizing ecocomDP and Darwin Core. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
 
-\item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E.. Vernal pool amphibian breeding ecology monitoring from 1931 to present: a harmonized historical and ongoing observational ecology dataset. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA}. Jul. 2019.
+\item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E. Vernal pool amphibian breeding ecology monitoring from 1931 to present: a harmonized historical and ongoing observational ecology dataset. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
 
-\item \textbf{Garretson, A.}, Forkner, R.. Automated classification of herbarium specimens in phenological research: preliminary results and future directions. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD}. Jan. 2019.
+\item \textbf{Garretson, A.}, Forkner, R. Automated classification of herbarium specimens in phenological research: preliminary results and future directions. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2019.
 
-\item \textbf{Garretson, A.}, von Fricken, M.. Agent-based modeling of tick-borne disease exposure in Mongolian livestock and herders. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA}. Oct. 2018.
+\item \textbf{Garretson, A.}, von Fricken, M. Agent-based modeling of tick-borne disease exposure in Mongolian livestock and herders. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA.} Oct. 2018.
 
-\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Naimi, F., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M.. Characterizing the risk of bat-borne virus exposure at popular cave destinations in Southeast Asia for prevention and response. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA}. Oct. 2018.
+\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Naimi, F., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M. Characterizing the risk of bat-borne virus exposure at popular cave destinations in Southeast Asia for prevention and response. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA.} Oct. 2018.
 
-\item \textbf{Garretson, A.}, Forkner, R.. Comparison of herbaria-derived measures with direct observation of phenological trends. \textit{Ridge to Reef: Climate and Life Summer Institute, Irvine, CA}. Aug. 2018.
+\item \textbf{Garretson, A.}, Forkner, R. Comparison of herbaria-derived measures with direct observation of phenological trends. \textit{Ridge to Reef: Climate and Life Summer Institute, Irvine, CA.} Aug. 2018.
 
-\item Ullah, O.*\textsuperscript{\dag}, Frelier, J.M., \textbf{Garretson, A.}, Bleich, S.N.. Fast food pricing in metropolitan areas. \textit{FACETS Summer Poster Session, Harvard University, Boston, MA}. Jul. 2018.
+\item Ullah, O.*\textsuperscript{\dag}, Frelier, J.M., \textbf{Garretson, A.}, Bleich, S.N. Fast food pricing in metropolitan areas. \textit{FACETS Summer Poster Session, Harvard University, Boston, MA.} Jul. 2018.
 
 \end{enumerate}
 
