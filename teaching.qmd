@@ -1,0 +1,20 @@
+---
+title: "Teaching and mentoring"
+---
+
+## Current
+
+**Emerging Leaders in AI**, North American Lead Instructor, Black in AI (2025–present)\
+A graduate preparation program for diverse and historically excluded students.
+
+## Previous
+
+**The Carpentries**, Instructor\
+Hands-on workshops teaching programming and data skills to researchers.
+
+**Tufts University**, Graduate Teaching Assistant (2018–2023)\
+Taught bioinformatics and genomics and mentored students in computational biology.
+
+**Curriculum development**\
+Developed university data science curricula and published classroom materials, including
+[agent-based modeling of evolutionary systems](https://doi.org/10.24918/cs.2021.35) (*CourseSource*, 2021).

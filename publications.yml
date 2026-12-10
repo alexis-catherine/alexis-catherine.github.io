@@ -1,0 +1,202 @@
+# HOW TO ADD A PAPER: copy any entry below, paste it, and edit the fields.
+# section: one of "Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"
+# The page groups by section and sorts by year automatically.
+
+# ---- Preprints and in revision ----
+- title: "Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis"
+  authors: "Hiatt, L., Peterson, E. V., Happ, H. C., Major-Mincer, J., Avvaru, A., Goclowski, C. L., Garretson, A., Sasani, T. A., Hotaling, J. M., Neklason, D. W., Uchida, A. M., & Quinlan, A. R."
+  year: 2026
+  venue: "medRxiv (in revision)"
+  link: https://doi.org/10.64898/2026.04.13.26350783
+  section: In the pipeline
+- title: "pbzarr: cohort-scale storage and analysis of per-base genomic data with Zarr"
+  authors: "Mirchandani, C., Meyer, W., Garretson, A., Quinlan, A. R., Vollger, M. R."
+  year: 2026
+  venue: "bioRxiv"
+  link: https://doi.org/10.64898/2026.11.16.767130
+  section: In the pipeline
+- title: "PFAS Profiles in Private Wells Reveal Septic System Sources of Contamination in a Rural Maine Community"
+  authors: "Hilliard, R. F., McDonald, E., Charbonneau, L., Oliver-Olsen, C., Fernández Snell, A. M., Garretson, A., Disney, J."
+  year: 2026
+  venue: "medRxiv (in submission)"
+  link: https://doi.org/10.64898/2026.10.06.26364605
+  section: In the pipeline
+- title: "Genetics, Life History, and Metabolic Rates Modify Intraspecific Variation in Mammalian Germline Mutation Rates"
+  authors: "Garretson, A., Blanco-Berdugo, L., Dumont, B. L."
+  year: 2025
+  venue: "Included in dissertation as full draft"
+  link: https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1
+  section: In the pipeline
+- title: "Early developmental sex-determination genes shape the genetic architecture of adult fertility"
+  authors: "Garretson, A., Blanco-Berdugo, L., Pialek, J., Dumont, B. L."
+  year: 2025
+  venue: "Included in dissertation as full draft"
+  link: https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1
+  section: In the pipeline
+- title: "Mapping the Global Distribution of Mus musculus: Implications for Evolutionary Genetics"
+  authors: "Garretson, A., Blanco-Berdugo, L., Dumont, B. L."
+  year: 2024
+  venue: "bioRxiv (in revision)"
+  link: https://doi.org/10.1101/2024.07.09.602589
+  section: In the pipeline
+- title: "Genetic background shapes the fitness consequences of communal breeding in house mice"
+  authors: "Garretson, A., & Dumont, B. L."
+  year: 2023
+  venue: "bioRxiv (in revision)"
+  link: https://doi.org/10.1101/2023.02.13.526889
+  section: In the pipeline
+- title: "Networks of Phenological Synchrony Reveal a Highly Interconnected Ecosystem and Potential Vulnerability to Climate-Driven Mismatches"
+  authors: "Garretson, A., Feldsine, N., Napoli, M., Long, E. C., & Forkner, R. E."
+  year: 2022
+  venue: "bioRxiv (in revision)"
+  link: https://doi.org/10.1101/2022.07.11.49934
+  section: In the pipeline
+- title: "Can a Data Repository Survive a Crisis? Development of the Repository Crisis Scorecards"
+  authors: "Gum, J., Blake, R. E., Wyborn, L., Nurnberger, A., Choi, J., Crall, A., Duerr, R., Koren, G., Garretson, A., Broadhurst, R., ten Brink, T., & Berys-Gonzalez, C."
+  year: 2022
+  venue: "EarthArXiv (in revision)"
+  link: https://doi.org/10.31223/X57F7Q
+  section: In the pipeline
+
+# ---- Published ----
+- title: "Benchmarking Genomic Variant Calling Tools in Inbred Mouse Strains: Recommendations and Considerations"
+  authors: "Garretson, A., Blanco-Berdugo, L., Roberts, A., Dumont, B. L."
+  year: 2026
+  venue: "Genetics, iyag131"
+  link: https://doi.org/10.1093/genetics/iyag131
+  section: Genetics and genomics
+- title: "Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction"
+  authors: "Blanco-Berdugo, L., Garretson, A., Dumont, B. L."
+  year: 2026
+  venue: "Genome Research 36(1)"
+  link: https://doi.org/10.1101/gr.281180.125
+  section: Genetics and genomics
+- title: "An individual-based model of basking sharks in Ireland"
+  authors: "Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., Garretson, A."
+  year: 2026
+  venue: "Individual-based Ecology, e176474"
+  link: https://doi.org/10.3897/ibe.2.176474
+  section: Earlier work and collaborations
+- title: "Recruitment, rewiring and deep conservation in flowering plant gene regulation"
+  authors: "Baumgart, L. A., Greenblum, S. I., Morales-Cruz, A., Wang, P., Zhang, Y., Yang, L., Chen, C., Dilworth, D. J., Garretson, A. C., Grosjean, N., He, G., Savage, E., Yoshinaga, Y., Blaby, I. K., Daum, C. G., O'Malley, R. C."
+  year: 2025
+  venue: "Nature Plants 11, 1514–1527"
+  link: https://doi.org/10.1038/s41477-025-02047-0
+  section: Genetics and genomics
+- title: "Public Health Concerns at the Intersection of Drinking Water Contamination and Low Healthcare Access in Maine"
+  authors: "Garretson, A. C., Duffy, A., Hilliard, R., Taylor, A., Oliver-Olsen, C., Karns, M., & Disney, J."
+  year: 2025
+  venue: "Maine Policy Review"
+  link: https://doi.org/10.53558/znox3244
+  section: Earlier work and collaborations
+- title: "Examining Potential PFAS Contamination of Private Wells from a High School in Rural Maine"
+  authors: "Moran Sosa, L., Taylor, A., Garretson, A., Backus, A., Richards, K., Graber, J. H., Hilliard, R. F., & Disney, J. E."
+  year: 2024
+  venue: "Environmental Health Perspectives 132(12), 127701"
+  link: https://doi.org/10.1289/EHP14653
+  section: Earlier work and collaborations
+- title: "A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water"
+  authors: "Taylor, A., Garretson, A., Bieluch, K., Buckman, K., Lust, H., Bailey, C., Farrell, A., Jackson, B., Lincoln, R., Arneson, E., Hall, S., Stanton, B., Disney, J."
+  year: 2024
+  venue: "Environmental Health Perspectives"
+  link: https://doi.org/10.1289/EHP13421
+  pdf: files/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf
+  section: Earlier work and collaborations
+- title: "Reproductive genomics of the mouse: implications for human fertility and infertility"
+  authors: "Garretson, A., Dumont, B. L., Handel, M. A."
+  year: 2023
+  venue: "Development 150(4): dev201313"
+  link: https://doi.org/10.1242/dev.201313
+  section: Genetics and genomics
+- title: "Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus"
+  authors: "Garretson, A., Cuddy, T., Duffy, A., Forkner, R."
+  year: 2023
+  venue: "Ecology and Evolution 13(7), e10213"
+  link: https://doi.org/10.1002/ece3.10213
+  section: Earlier work and collaborations
+- title: "Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org"
+  authors: "Garretson, A., Bailey, C., Taylor, A., Dabulewicz, A., Bisson, B., Dorn, N., Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J."
+  year: 2023
+  venue: "Maine Policy Review 32(2): 239–247"
+  link: https://digitalcommons.library.umaine.edu/mpr/vol32/iss2/43
+  section: Earlier work and collaborations
+- title: "Taxonomic assessment of two wild house mouse subspecies using whole-genome sequencing"
+  authors: "Lawal, R. A., Mathis, V., Barter, M., Charette, J., Garretson, A., Dumont, B. L."
+  year: 2022
+  venue: "Scientific Reports 12, 20866"
+  link: https://doi.org/10.1038/s41598-022-25420-x
+  section: Genetics and genomics
+- title: "Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed"
+  authors: "Garretson, A., Mohney, S., Silarszka, R., Cahill, M., Griffin, L., Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E."
+  year: 2022
+  venue: "Invasive Plant Science and Management"
+  link: https://doi.org/10.1017/inp.2022.26
+  section: Earlier work and collaborations
+- title: "Institutional Differences in the Stewardship and Research Output of United States Herbaria"
+  authors: "Garretson, A."
+  year: 2022
+  venue: "In Institutions and Incentives in Public Policy (Candela, Fike & Herzberg, eds.)"
+  link: https://doi.org/10.5771/9781538160947
+  section: Earlier work and collaborations
+- title: "Herbaria reveal herbivory and pathogen increases and shifts in senescence for northeastern United States maples over 150 years"
+  authors: "Garretson, A., Forkner, R."
+  year: 2021
+  venue: "Frontiers in Forests and Global Change"
+  link: https://doi.org/10.3389/ffgc.2021.664763
+  section: Earlier work and collaborations
+- title: "Translational science education through citizen science"
+  authors: "Young, A. M., van Mantgem, E. F., Garretson, A., Noel, C., Morelli, T."
+  year: 2021
+  venue: "Frontiers in Environmental Science"
+  link: https://doi.org/10.3389/fenvs.2021.800433
+  section: Earlier work and collaborations
+- title: "Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions"
+  authors: "Garretson, A."
+  year: 2021
+  venue: "In Digital Museums: What's emerging in the field? Museum Computer Network"
+  link: ""
+  section: Earlier work and collaborations
+- title: "Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems"
+  authors: "Garretson, A., Crerar, L."
+  year: 2021
+  venue: "CourseSource"
+  link: https://doi.org/10.24918/cs.2021.35
+  section: Earlier work and collaborations
+- title: "Genome-scale data reveal the role of hybridization in lichen-forming fungi"
+  authors: "Keuler, R., Garretson, A., Saunders, T., et al."
+  year: 2020
+  venue: "Scientific Reports"
+  link: https://doi.org/10.1038/s41598-020-58279-x
+  section: Genetics and genomics
+- title: "Vernal pool amphibian breeding ecology monitoring from 1931 to present: A harmonised historical and ongoing observational ecology dataset"
+  authors: "Garretson, A., Napoli, M., Feldsine, N., Adler-Colvin, P., Long, E."
+  year: 2020
+  venue: "Biodiversity Data Journal"
+  link: https://doi.org/10.3897/BDJ.8.e50121
+  section: Earlier work and collaborations
+- title: "Pan trap color preference across Hymenoptera in a forest clearing"
+  authors: "Buffington, M. L., Garretson, A., Kula, R., Gates, M. W., Carpenter, R., Smith, D. R., Kula, A. A."
+  year: 2020
+  venue: "Entomologia Experimentalis et Applicata"
+  link: https://doi.org/10.1111/eea.13008
+  section: Earlier work and collaborations
+
+# ---- Consortium contributions ----
+- title: "A benchmark of expert-level academic questions to assess AI capabilities"
+  authors: "Center for AI Safety, Scale AI, HLE Contributors Consortium"
+  year: 2026
+  venue: "Nature 649(8099), 1139–1146"
+  link: https://doi.org/10.1038/s41586-025-09962-4
+  section: Consortium contributions
+- title: "Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology"
+  authors: "Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., … Garretson, A., … Whelan, S."
+  year: 2025
+  venue: "BMC Biology 23(1), 35"
+  link: https://doi.org/10.1186/s12915-024-02101-x
+  section: Consortium contributions
+- title: "Risk Assessment for Scientific Data"
+  authors: "Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., Garretson, A., Hou, C.-Y., EDGI, ESIP"
+  year: 2020
+  venue: "Data Science Journal"
+  link: https://doi.org/10.5334/dsj-2020-010
+  section: Consortium contributions

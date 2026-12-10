@@ -1,0 +1,12 @@
+---
+title: "News"
+listing:
+  contents: news
+  sort: "date desc"
+  type: default
+  categories: true
+  image-placeholder: images/avatar.jpg
+  date-format: "MMMM D, YYYY"
+aliases:
+  - /post/
+---

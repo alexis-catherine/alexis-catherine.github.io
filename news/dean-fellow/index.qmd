@@ -1,0 +1,11 @@
+---
+aliases:
+- "/post/Dean-Fellow/"
+title: Tufts Dean's Fellowship
+date: '2022-07-11'
+categories:
+- Media Coverage
+image: featured.png
+---
+
+The Dean's Fellows Award is presented annually to recognize high achievement in scholarship and research in the Tufts Graduate School of Biomedical Sciences.
