@@ -1,0 +1,13 @@
+---
+title: "Talks on heritability of germline mutagenesis in large pedigrees"
+date: 2026-06-15
+image: /images/news-talk.png
+categories: [Talks, Cancer]
+---
+
+I presented our work on the heritability of germline mutagenesis in 40 large
+four-generation pedigrees at Mutations in Time and Space (Cambridge, UK, March 2026) and
+at the Society for Molecular Biology and Evolution meeting (Copenhagen, June 2026). I also
+spoke at Probabilistic Modeling in Genomics (Berkeley, March 2026) on Bayesian approaches
+that account for cell-type composition when estimating the heritability of aging-related
+genomic traits.

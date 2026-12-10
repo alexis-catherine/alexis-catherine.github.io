@@ -1,0 +1,9 @@
+---
+title: "Awarded a T32 Genomic Medicine Training Program fellowship"
+date: 2026-07-01
+image: /images/news-award.png
+categories: [Awards and Fellowships]
+---
+
+I've been appointed as a T32 Fellow in the Genomic Medicine Training Program at the
+University of Utah Center for Genomic Medicine.

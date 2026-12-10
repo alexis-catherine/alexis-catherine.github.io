@@ -1,0 +1,10 @@
+---
+title: "NIH Loan Repayment Program award renewed"
+date: 2026-08-01
+image: /images/news-award.png
+categories: [Awards and Fellowships]
+---
+
+My NICHD Contraception and Infertility Research Loan Repayment Program award was renewed,
+supporting my work on the role of germline mutation rates in reproductive decline and
+infertility.

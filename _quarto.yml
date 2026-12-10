@@ -1,5 +1,10 @@
 project:
   type: website
+  pre-render: python3 scripts/build_cv.py
+  render:
+    - "*.qmd"
+    - "news/**/*.qmd"
+    - "files/Garretson_CV.qmd"
   output-dir: _site
 
 website:

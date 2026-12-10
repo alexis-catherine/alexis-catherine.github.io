@@ -1,0 +1,11 @@
+---
+title: "Preprint: pbzarr for cohort-scale per-base genomic data"
+date: 2026-11-16
+image: /images/news-publication.png
+categories: [Publications, Software]
+---
+
+New preprint with Mirchandani, Vollger, and colleagues in the Quinlan Lab introducing pbzarr, a tool for
+cohort-scale storage and analysis of per-base genomic data with Zarr.
+
+[Read it on bioRxiv](https://doi.org/10.64898/2026.11.16.767130)

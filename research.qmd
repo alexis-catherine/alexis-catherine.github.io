@@ -22,6 +22,7 @@ colibactin-producing gut bacteria. I use pedigrees and large sequencing cohorts 
 separate inherited predisposition from somatic mutation and exposure, and to ask why some
 families and tissues are at higher cancer risk than others.
 
+- **Garretson**, Goldberg, Goclowski, Sasani, Happ, Ostrander, Neklason, & Quinlan. Heritability of germline mutagenesis in 40 large four-generation pedigrees. *Talks at Mutations in Time and Space and SMBE, 2026*.
 - Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
 - **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
 - Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.

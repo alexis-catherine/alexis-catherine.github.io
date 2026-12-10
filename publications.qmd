@@ -13,4 +13,4 @@ aliases:
 
 Papers are grouped by research area. *In the pipeline* lists preprints and work under
 revision, with status. My [Google Scholar](https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en)
-profile has a complete, automatically updated list.
+profile has a complete, automatically updated list. \* marks a student co-author.

@@ -1,0 +1,10 @@
+---
+title: "Joined the Quinlan Lab at the University of Utah"
+date: 2025-08-01
+image: /images/news-milestone.png
+categories: [Milestones]
+---
+
+I started as a Postdoctoral Research Associate in the Department of Human Genetics at the
+University of Utah, in [Aaron Quinlan's lab](http://quinlanlab.org/). I'm using statistical
+genetics in large human pedigrees to study cancer predisposition, mutation, and aging.

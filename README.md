@@ -8,12 +8,20 @@ directly on github.com and the site updates a minute or two later.
 
 | To update… | Edit this file |
 |---|---|
-| Bio, positions, education, funding | `index.qmd` |
+| Bio | `index.qmd` |
+| Positions, education, grants, awards, talks, teaching, mentoring, service, datasets | `data/cv.yml` |
 | Research vision and aims | `research.qmd` |
 | Papers | `publications.yml` (copy an entry, edit the fields, set `section`) |
-| Teaching and mentoring | `teaching.qmd` |
-| CV | replace `files/Garretson_CV.pdf` |
+| CV styling (fonts, colors, spacing) | `_cv/cv-preamble.tex` |
 | Navigation bar, social links | `_quarto.yml` |
+
+## The CV
+
+The PDF CV at `files/Garretson_CV.pdf` is generated on every build from `data/cv.yml`
+and `publications.yml` by `scripts/build_cv.py`, and typeset with LaTeX. The home page,
+Teaching page and Data Packages page read from the same file, so one edit updates
+everything. Pull requests also build a preview PDF, downloadable from the
+"Preview CV on pull requests" run under the PR's Checks tab.
 
 ## Adding a news item
 
@@ -34,4 +42,5 @@ It appears automatically on the News page and in "Recent news" on the home page.
 
 ## Previewing locally (optional)
 
-Install Quarto, then run `quarto preview` in this folder.
+Install Quarto and TinyTeX (`quarto install tinytex`) and run `pip install pyyaml`,
+then run `quarto preview` in this folder.

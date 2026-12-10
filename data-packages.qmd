@@ -4,4 +4,7 @@ aliases:
   - /data-packages/
 ---
 
-<iframe loading="lazy" src="https://alexis-catherine.github.io/ezCatalog/public/demo.html" scrolling="no" allow="fullscreen" width="100%" height="2700px" style="border:0"></iframe>
+Open datasets I have published or co-curated, from long-term ecological monitoring,
+natural history collections, and community science.
+
+{{< include _generated/datasets.md >}}
