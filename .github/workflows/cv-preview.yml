@@ -29,5 +29,3 @@ jobs:
         with:
           name: Garretson_CV
           path: _site/files/Garretson_CV.pdf
-      - name: Print CV for remote review (temporary)
-        run: echo "CVB64START $(base64 -w0 _site/files/Garretson_CV.pdf) CVB64END"
