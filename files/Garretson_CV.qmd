@@ -226,28 +226,6 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.} Alt text in Twitter job postings: improving the accessibility of digital communications. \textit{ConsMark 2021, virtual.} Oct. 2021.
 
-\item \textbf{Garretson, A.}, Forkner, R. Extracting phenology and life history data from digitized specimens. \textit{4th Annual Digital Data Conference, Indiana University, virtual.} Jun. 2020.
-
-\item \textbf{Garretson, A.} Do you see what I see? Harmonizing data from multiple repositories. \textit{Ecological Society of America Conference, virtual.} Aug. 2020.
-
-\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{National Conference for Undergraduate Research, virtual.} Jun. 2020.
-
-\item \textbf{Garretson, A.} Citizen science in the earth sciences: challenges and opportunities (session organizer). \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
-
-\item \textbf{Garretson, A.} Do you see what I see? Citizen science data coverage. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
-
-\item \textbf{Garretson, A.} The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
-
-\item Keuler, R.\textsuperscript{\dag}, \textbf{Garretson, A.}, Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D. Potential role of hybrid speciation in lichen-forming fungi. \textit{Botany Conference, Tucson, AZ.} Jul. 2019.
-
-\item \textbf{Garretson, A.} Using science gateways in phenological research. \textit{Science Gateways Community Institute Board, virtual.} Jan. 2019.
-
-\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M. Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance. \textit{55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia.} Jul. 2018.
-
-\item \textbf{Garretson, A.} Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery. \textit{Harvard Pipelines to Biostatistics Symposium, Boston, MA.} Jul. 2018.
-
-\item \textbf{Garretson, A.} Arctic vegetation: avenues for herbarium-driven research. \textit{Arctic Summer College, virtual.} Jul. 2018.
-
 \end{enumerate}
 
 \cvsubsection{Posters}
@@ -288,33 +266,9 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.} Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual.} Sep. 2021.
 
-\item Silarszka, R.*\textsuperscript{\dag}, Cahill, M.*\textsuperscript{\dag}, Griffin, L.*\textsuperscript{\dag}, \textbf{Garretson, A.}, Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York. \textit{National Conference for Undergraduate Research, virtual.} Apr. 2021.
-
-\item \textbf{Garretson, A.} Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting.} Jan. 2021.
-
-\item \textbf{Garretson, A.}, Forkner, R. Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual.} Jun. 2020.
-
-\item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual.} Jun. 2020.
-
-\item \textbf{Garretson, A.}, Crerar, L. Agent-based modeling in evolution education: impacts on student understandings of evolutionary processes. \textit{Mathematical Biosciences Institute, Evolutionary Dynamics of Cancer, Columbus, OH.} Nov. 2019.
-
-\item \textbf{Garretson, A.}, Blumberg, K., O'Brien, M. Research, reuse, and re-search: harmonizing ecocomDP and Darwin Core. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
-
-\item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E. Vernal pool amphibian breeding ecology monitoring from 1931 to present: a harmonized historical and ongoing observational ecology dataset. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
-
-\item \textbf{Garretson, A.}, Forkner, R. Automated classification of herbarium specimens in phenological research: preliminary results and future directions. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2019.
-
-\item \textbf{Garretson, A.}, von Fricken, M. Agent-based modeling of tick-borne disease exposure in Mongolian livestock and herders. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA.} Oct. 2018.
-
-\item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Naimi, F., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M. Characterizing the risk of bat-borne virus exposure at popular cave destinations in Southeast Asia for prevention and response. \textit{American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA.} Oct. 2018.
-
-\item \textbf{Garretson, A.}, Forkner, R. Comparison of herbaria-derived measures with direct observation of phenological trends. \textit{Ridge to Reef: Climate and Life Summer Institute, Irvine, CA.} Aug. 2018.
-
-\item Ullah, O.*\textsuperscript{\dag}, Frelier, J.M., \textbf{Garretson, A.}, Bleich, S.N. Fast food pricing in metropolitan areas. \textit{FACETS Summer Poster Session, Harvard University, Boston, MA.} Jul. 2018.
-
 \end{enumerate}
 
-\cvnote{Six undergraduate talks and ten posters at university, regional, and national undergraduate meetings (2016--2018), on topics including coyote activity, coral disease, phenology, and agent-based modeling in education.}
+\cvnote{Six talks and ten posters from my undergraduate research (2016--2018) and eleven talks and twelve posters from my M.S. research (2018--2021), at university, regional, national, and international meetings, on topics including coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from herbarium specimens and citizen science data, invasive riparian plants, data harmonization, and agent-based modeling in education.}
 
 \cvsection{Teaching}
 
