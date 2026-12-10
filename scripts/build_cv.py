@@ -78,8 +78,10 @@ degrees = [e for e in cv["education"] if e.get("type") != "training"]
 training = [e for e in cv["education"] if e.get("type") == "training"]
 A(r"\cvsection{Education}")
 for e in degrees:
+    # Thesis title goes on its own line under the advisor/committee.
+    detail = tex(e.get("detail")).replace(" Thesis:", r"\\ Thesis:")
     A(item(e["years"], r"\textbf{%s}\\ %s%s" % (tex(e["title"]), tex(e["org"]),
-          (r"\\ \small " + tex(e["detail"])) if e.get("detail") else "")))
+          (r"\\ \small " + detail) if detail else "")))
 A(r"\cvsection{External Study and Training}")
 for e in training:
     A(item(e["years"], r"\textbf{%s}\\ %s%s" % (tex(e["title"]), tex(e["org"]),
