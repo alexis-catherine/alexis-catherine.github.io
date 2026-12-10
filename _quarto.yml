@@ -30,6 +30,9 @@ website:
       - href: files/Garretson_CV.pdf
         text: CV
     right:
+      - icon: envelope
+        href: mailto:alexis.garretson@genetics.utah.edu
+        aria-label: Email
       - icon: github
         href: https://github.com/alexis-catherine
       - icon: mortarboard-fill
