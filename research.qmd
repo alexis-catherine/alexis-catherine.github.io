@@ -16,8 +16,8 @@ and air-quality data, along with a clinical decision-support prototype. The proj
 ### Heritability of germline mutagenesis in pedigrees
 
 Do families differ in how quickly their genomes mutate, and is that difference inherited?
-I lead the statistical genetics analysis of germline mutation across 40 large four-generation
-pedigrees, estimating how much of the variation in mutation rate is heritable. Because the
+In this project, where Michael Goldberg and I are co-first authors, I lead the statistical
+genetics of germline mutation across 40 large four-generation pedigrees, estimating how much of the variation in mutation rate is heritable. Because the
 same processes that protect the germline also guard against cancer, this work asks whether
 genome instability runs in families. I presented it at Mutations in Time and Space and SMBE
 in 2026, and the manuscript is in preparation.
