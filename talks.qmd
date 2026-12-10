@@ -1,0 +1,6 @@
+---
+title: "Talks"
+description: "Talks and posters by Alexis Garretson on germline mutation, pedigree statistical genetics, aging, and cancer risk."
+---
+
+{{< include _generated/talks.md >}}

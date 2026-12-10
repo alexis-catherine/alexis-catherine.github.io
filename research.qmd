@@ -101,6 +101,7 @@ work ties environmental exposure directly to my questions about genome stability
 - **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
 - **Variant-calling benchmarks for inbred mice**: recommendations for choosing and tuning variant callers. **Garretson**, Blanco-Berdugo, Roberts, & Dumont (2026). [*Genetics*](https://doi.org/10.1093/genetics/iyag131).
 - Code on [GitHub](https://github.com/alexis-catherine).
+- Open datasets I have published or co-curated: [data packages](data-packages.qmd).
 
 ## Earlier work
 

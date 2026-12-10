@@ -222,6 +222,18 @@ for repo, name in [("GBIF", "Global Biodiversity Information Facility (GBIF)"), 
             d.append("- **%s** (%s). %s. [doi:%s](https://doi.org/%s)" % (x["title"], x["year"], x["authors"], x["doi"], x["doi"]))
     d.append("")
 write("_generated/datasets.md", "\n".join(d) + "\n")
+def pres_md(t):
+    authors = t["authors"].replace("*", "\\*")
+    authors = ME.sub(lambda m: "**" + m.group(1) + "**", authors)
+    return "- **%s**\\\n  %s · *%s* · %s" % (t["title"].rstrip("."), authors, t["venue"], t["date"])
+
+k = ["**Bold**: me. †: presenting author, if not me. \\*: student.\n", "## Talks\n"]
+k += [pres_md(t) for t in cv["talks"]]
+k += ["", "## Session chair\n"] + ["- " + s for s in cv["session_chair"]]
+k += ["", "## Posters\n"] + [pres_md(t) for t in cv["posters"]]
+k += ["", "## Earlier presentations\n", cv["earlier_presentations"].strip()]
+write("_generated/talks.md", "\n".join(k) + "\n")
+
 def pub_md(p):
     authors = p.get("authors", "").replace("*", "\\*")
     authors = ME.sub(lambda m: "**" + m.group(1) + "**", authors)
