@@ -1,0 +1,16 @@
+---
+title: "Utah AI Moonshot Award for stillbirth genetics"
+date: 2026-12-08
+image: /images/news-award.png
+categories: [Awards and Fellowships]
+---
+
+Our project, *Ending Preventable Stillbirths: An AI-Driven Precision Pregnancy Platform
+for Utah*, received a two-year Utah AI Moonshot Award. I am project lead on the work,
+submitted by my PI Aaron Quinlan with the University of Utah's Stillbirth Center of
+Excellence and Renew Biotechnologies. We will build an explainable AI model that forecasts
+stillbirth risk for individual pregnancies from maternal and fetal genomes, Utah Population
+Database records, and air-quality data, and develop a clinical decision-support prototype
+for maternal-fetal care.
+
+[Read the University of Utah announcement](https://www.research.utah.edu/research-impact/u-researchers-win-six-utah-ai-moonshot-awards/)
