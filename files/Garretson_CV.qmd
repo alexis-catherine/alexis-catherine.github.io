@@ -268,7 +268,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \end{enumerate}
 
-\cvnote{Seventeen talks and twenty-two posters from my undergraduate and M.S. work (2016--2021) at university, regional, national, and international meetings, on topics including coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from herbarium specimens and citizen science data, invasive riparian plants, data harmonization, and agent-based modeling in education.}
+\cvnote{Six talks and ten posters from my undergraduate research (2016--2018) and eleven talks and twelve posters from my M.S. research (2018--2021), at university, regional, national, and international meetings, on topics including coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from herbarium specimens and citizen science data, invasive riparian plants, data harmonization, and agent-based modeling in education.}
 
 \cvsection{Teaching}
 
