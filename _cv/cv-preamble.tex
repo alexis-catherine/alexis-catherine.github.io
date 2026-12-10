@@ -18,17 +18,17 @@
 \titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{1.4ex}{0.6ex}
 \usepackage{needspace}
-\newcommand{\cvsection}[1]{\needspace{6\baselineskip}\section*{#1}}
+\newcommand{\cvsection}[1]{\needspace{5\baselineskip}\section*{#1}}
 \newcommand{\cvsubsection}[1]{\needspace{4\baselineskip}\subsection*{#1}}
 
 % A dated entry: year column on the left, hanging text on the right
 \newlength{\cvyearwidth}\setlength{\cvyearwidth}{0.95in}
 \newcommand{\cvitem}[2]{%
-  \par\noindent\interlinepenalty=10000\hangindent=\cvyearwidth\hangafter=1%
-  \makebox[\cvyearwidth][l]{\color{black!65}#1}#2\par\vspace{0.55ex}}
+  \par\begingroup\interlinepenalty=10000\noindent\hangindent=\cvyearwidth\hangafter=1%
+  \makebox[\cvyearwidth][l]{\color{black!65}#1}#2\par\endgroup\vspace{0.55ex}}
 \newcommand{\cvnote}[1]{\par\vspace{0.3ex}{\small\color{black!70}#1}\par\vspace{0.6ex}}
 
-\widowpenalty=10000\clubpenalty=10000
+\widowpenalty=3000\clubpenalty=3000
 \setlist[enumerate]{leftmargin=2.2em, itemsep=0.35ex, topsep=0.3ex}
 
 % Header block
