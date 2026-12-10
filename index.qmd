@@ -1,6 +1,8 @@
 ---
 title: "Alexis Garretson"
-subtitle: "Postdoctoral Research Fellow · University of Utah"
+subtitle: "Cancer predisposition · Statistical genetics · University of Utah"
+description: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
+pagetitle: "Cancer genetics, University of Utah"
 image: images/avatar.jpg
 about:
   template: trestles
@@ -30,9 +32,9 @@ listing:
   date-format: "MMM YYYY"
 ---
 
-I use **statistical genetics in pedigrees to study aging, cancer predisposition, and
-reproduction**, and how they connect to molecular traits, fitness, genome structure, and
-environment. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
+I am a cancer geneticist. I use **statistical genetics in pedigrees to study cancer
+predisposition**, and how it connects to aging, reproduction, molecular traits, genome
+structure, and environment. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
 the University of Utah in [Aaron Quinlan's lab](http://quinlanlab.org/), and a T32 Fellow
 in Genomic Medicine. My work moves from genetically diverse mouse populations to large
 human families, and includes building the computational tools to analyze them at scale.

@@ -1,16 +1,30 @@
 ---
 title: "Research"
+description: "Statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
 ---
 
 ## Vision
 
-I use **statistical genetics in pedigrees** to study how **aging, cancer predisposition,
-and reproduction** are connected, and how these traits trace back to molecular phenotypes
+I use **statistical genetics in pedigrees** to study **cancer predisposition**, and how it
+is connected to **aging and reproduction**, and how these traits trace back to molecular phenotypes
 such as germline mutation, fitness, and genome structure, and to the environments people
 and animals live in. Families let us see inheritance and new mutation directly: who passes
 what to whom, at what age, and with what consequences. My work moves between genetically
 diverse mouse populations, where experiments are possible, and large human pedigrees,
 where the clinical questions live.
+
+## Cancer predisposition, mutation, and aging
+
+Cancer is a disease of mutation, and families carry both inherited risk and the
+mutational processes that act across a lifetime. Mutations accumulate in our tissues and
+germline as we age, shaped by genetics, life history, and exposures such as
+colibactin-producing gut bacteria. I use pedigrees and large sequencing cohorts to
+separate inherited predisposition from somatic mutation and exposure, and to ask why some
+families and tissues are at higher cancer risk than others.
+
+- Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
+- **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
+- Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.
 
 ## Reproduction and fitness
 
@@ -21,16 +35,6 @@ and environment change the fitness consequences of variation.
 - **Garretson**, Dumont, & Handel (2023). [Reproductive genomics of the mouse: implications for human fertility and infertility](https://doi.org/10.1242/dev.201313). *Development*.
 - **Garretson**, Blanco-Berdugo, Pialek, & Dumont. Early developmental sex-determination genes shape the genetic architecture of adult fertility. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
 - **Garretson** & Dumont. [Genetic background shapes the fitness consequences of communal breeding in house mice](https://doi.org/10.1101/2023.02.13.526889). *bioRxiv, in revision*.
-
-## Mutation, aging, and cancer predisposition
-
-New mutations accumulate in the germline and in our tissues as we age, and both are
-shaped by genetics, life history, and exposure. I estimate how mutation rates vary
-between individuals and families, and what that variation means for disease risk.
-
-- Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
-- **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
-- Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.
 
 ## Genome structure and environment
 

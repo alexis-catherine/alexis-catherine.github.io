@@ -5,6 +5,9 @@ project:
 website:
   title: "Alexis Garretson"
   site-url: https://alexis-catherine.github.io/
+  description: "Alexis Garretson, University of Utah: statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
+  open-graph: true
+  twitter-card: true
   favicon: favicon.ico
   navbar:
     left:
