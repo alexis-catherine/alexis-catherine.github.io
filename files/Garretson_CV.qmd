@@ -42,7 +42,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2018}{\textbf{B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major}\\ George Mason University, Fairfax, VA\\ \small Minors: Economics, Public Health, and Applied Global Conservation. Advisor: Dr. Michael von Fricken. Thesis: Agent-Based Modeling of Tick-Borne Diseases in Mongolian Livestock and Herding Communities.}
 
-\cvnote{Additional study: Smithsonian-Mason School of Conservation, semester program in Wildlife Ecology and Conservation Biology (2016); Ben-Gurion University of the Negev, coral reef ecology (2016); language study in Modern Standard Arabic and Hebrew (2012--2017).}
+\cvnote{Additional study: Smithsonian-Mason School of Conservation, semester program in Wildlife Ecology and Conservation Biology (2016); language study in Modern Standard Arabic (2012--2017).}
 
 \cvsection{Grants and Fellowships}
 
