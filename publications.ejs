@@ -1,0 +1,13 @@
+<% const sections = ["Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"]; %>
+<% for (const section of sections) { const its = items.filter(i => (i.section || "Genetics and genomics") === section).sort((a, b) => b.year - a.year); if (!its.length) continue; %>
+<h2 class="pub-section"><%= section %></h2>
+<ul class="pub-list">
+<% for (const item of its) { %>
+  <li <%= metadataAttrs(item) %>>
+    <span class="pub-title"><% if (item.link) { %><a href="<%- item.link %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></span><br>
+    <span class="pub-authors"><% for (const part of (item.authors || '').split(/(Garretson, A\.(?: C\.)?)/)) { if (/^Garretson, A\./.test(part)) { %><strong><%- part %></strong><% } else { %><%- part %><% } } %></span><br>
+    <span class="pub-venue"><em><%= item.venue %></em>, <%= item.year %></span><% if (item.pdf) { %> · <a href="<%- item.pdf %>">PDF</a><% } %>
+  </li>
+<% } %>
+</ul>
+<% } %>

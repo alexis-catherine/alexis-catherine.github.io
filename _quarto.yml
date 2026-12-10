@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Alexis Garretson"
+  site-url: https://alexis-catherine.github.io/
+  favicon: favicon.ico
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research.qmd
+        text: Research
+      - href: publications.qmd
+        text: Publications
+      - href: teaching.qmd
+        text: Teaching
+      - href: news.qmd
+        text: News
+      - href: files/Garretson_CV.pdf
+        text: CV
+    right:
+      - icon: github
+        href: https://github.com/alexis-catherine
+      - icon: mortarboard-fill
+        href: https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en
+        aria-label: Google Scholar
+  page-footer:
+    left: "© Alexis Garretson · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: false

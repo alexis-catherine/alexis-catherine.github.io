@@ -1,0 +1,76 @@
+---
+title: "Alexis Garretson"
+subtitle: "Postdoctoral Research Fellow · University of Utah"
+image: images/avatar.jpg
+about:
+  template: trestles
+  image-shape: round
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/alexis-catherine
+    - icon: mortarboard-fill
+      text: Google Scholar
+      href: https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en
+    - icon: person-badge
+      text: ORCID
+      href: https://orcid.org/0000-0002-7260-0131
+    - icon: people
+      text: Quinlan Lab
+      href: http://quinlanlab.org/team.html#x-alexis-garretson-bio
+listing:
+  id: recent-news
+  contents: news
+  sort: "date desc"
+  type: table
+  fields: [date, title]
+  max-items: 5
+  sort-ui: false
+  filter-ui: false
+  date-format: "MMM YYYY"
+---
+
+I use **statistical genetics in pedigrees to study aging, cancer predisposition, and
+reproduction**, and how they connect to molecular traits, fitness, genome structure, and
+environment. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
+the University of Utah in [Aaron Quinlan's lab](http://quinlanlab.org/), and a T32 Fellow
+in Genomic Medicine. My work moves from genetically diverse mouse populations to large
+human families, and includes building the computational tools to analyze them at scale.
+[More about my research →](research.qmd)
+
+I completed my PhD in Mammalian Genetics in 2025 at The Jackson Laboratory and Tufts
+University with [Dr. Beth Dumont](https://www.jax.org/research-and-faculty/research-labs/the-dumont-lab),
+with a dissertation on *The Genetic Architecture of Fertility and Germline Mutation Rates
+in Laboratory Mice*. I also lead instruction for Black in AI's Emerging Leaders in AI
+program in North America.
+
+## Positions
+
+**2025–present** · Postdoctoral Research Associate, Department of Human Genetics, University of Utah (Quinlan Lab)\
+**2026–present** · T32 Genomic Medicine Training Program Fellow, University of Utah Center for Genomic Medicine\
+**2025–present** · Emerging Leaders in AI, North American Lead Instructor, Black in AI
+
+## Education
+
+**2025** · Ph.D., Mammalian Genetics, The Jackson Laboratory & Tufts University\
+**2024** · Traineeship in Advanced Data Analysis, AIM-AHEAD & NIH NCATS\
+**2023** · Summer Graduate Intern in Single Cell Biology, Joint Genome Institute, Lawrence Berkeley National Laboratory\
+**2020** · M.S., Biology (Evolutionary Biology), George Mason University\
+**2018** · Post-Baccalaureate Biostatistics Training Program, Harvard T.H. Chan School of Public Health\
+**2018** · B.S., Biology (Environmental and Conservation Biology), George Mason University, *cum laude* with Honors
+
+## Funding and awards
+
+**2026–present** · T32 Genomic Medicine Training Program Fellowship, University of Utah\
+**2024–2028** · NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)\
+**2022–2025** · ACM SIGHPC Computational & Data Science Fellowship\
+**2019–2024** · NSF Graduate Research Fellowship\
+**2024** · AIM-AHEAD & NIH NCATS Traineeship in Advanced Data Analysis\
+**2023** · Robert G. Raskin Scholarship, Earth Science Information Partners
+
+## Recent news
+
+::: {#recent-news}
+:::
+
+[All news →](news.qmd)

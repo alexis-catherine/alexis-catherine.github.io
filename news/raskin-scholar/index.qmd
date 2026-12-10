@@ -1,0 +1,14 @@
+---
+aliases:
+- "/post/Raskin-Scholar/"
+title: 2023 Raskin Scholar
+date: '2023-07-11'
+categories:
+- Media Coverage
+image: featured.png
+---
+
+I am beyond honored to be this year's Raskin Scholar. Earth Science Information Partners (ESIP) has awarded the 2023 Robert G. Raskin Scholarship to Alexis Garretson, a graduate student at Tufts University and The Jackson Laboratory as well as a data scientist for Anecdata.org. The scholarship is given annually to an outstanding student who helps bridge disciplines through Earth science data and computing.
+
+
+[Check it out](https://www.esipfed.org/news/raskin-scholar-2023-alexis-garretson)

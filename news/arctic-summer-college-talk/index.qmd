@@ -1,0 +1,10 @@
+---
+aliases:
+- "/post/Arctic-Summer-College-Talk/"
+title: Arctic Vegetation and Avenues for Herbarium-Driven Research
+date: '2018-07-24'
+image: featured.png
+---
+
+Herbarium specimens can be used for more than documentation of occurrence and can help support broad investigations into the impacts of climate change on arctic vegetation.
+[Watch my talk here!](https://www.youtube.com/watch?v=ZktcRJvM2d4&feature=youtu.be&t=4704)

@@ -1,0 +1,7 @@
+---
+title: "Data Packages"
+aliases:
+  - /data-packages/
+---
+
+<iframe loading="lazy" src="https://alexis-catherine.github.io/ezCatalog/public/demo.html" scrolling="no" allow="fullscreen" width="100%" height="2700px" style="border:0"></iframe>

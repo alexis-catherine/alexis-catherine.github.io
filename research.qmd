@@ -1,0 +1,57 @@
+---
+title: "Research"
+---
+
+## Vision
+
+I use **statistical genetics in pedigrees** to study how **aging, cancer predisposition,
+and reproduction** are connected, and how these traits trace back to molecular phenotypes
+such as germline mutation, fitness, and genome structure, and to the environments people
+and animals live in. Families let us see inheritance and new mutation directly: who passes
+what to whom, at what age, and with what consequences. My work moves between genetically
+diverse mouse populations, where experiments are possible, and large human pedigrees,
+where the clinical questions live.
+
+## Reproduction and fitness
+
+Fertility is a complex trait with high clinical stakes. I map the genes and developmental
+pathways that shape reproductive success and its decline, and ask how genetic background
+and environment change the fitness consequences of variation.
+
+- **Garretson**, Dumont, & Handel (2023). [Reproductive genomics of the mouse: implications for human fertility and infertility](https://doi.org/10.1242/dev.201313). *Development*.
+- **Garretson**, Blanco-Berdugo, Pialek, & Dumont. Early developmental sex-determination genes shape the genetic architecture of adult fertility. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
+- **Garretson** & Dumont. [Genetic background shapes the fitness consequences of communal breeding in house mice](https://doi.org/10.1101/2023.02.13.526889). *bioRxiv, in revision*.
+
+## Mutation, aging, and cancer predisposition
+
+New mutations accumulate in the germline and in our tissues as we age, and both are
+shaped by genetics, life history, and exposure. I estimate how mutation rates vary
+between individuals and families, and what that variation means for disease risk.
+
+- Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
+- **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
+- Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.
+
+## Genome structure and environment
+
+Populations differ in genome structure and in the environments they encounter. I study
+how both shape inherited variation, from the global spread of house mice to environmental
+exposures in human communities.
+
+- **Garretson**, Blanco-Berdugo, & Dumont. [Mapping the global distribution of *Mus musculus*: implications for evolutionary genetics](https://doi.org/10.1101/2024.07.09.602589). *bioRxiv, in revision*.
+- Lawal, …, **Garretson**, & Dumont (2022). [Taxonomic assessment of two wild house mouse subspecies using whole-genome sequencing](https://doi.org/10.1038/s41598-022-25420-x). *Scientific Reports*.
+- Taylor, **Garretson**, et al. (2024). [A mixed methods approach to understanding the public health impact of a school-based citizen science program to reduce arsenic in private well water](https://doi.org/10.1289/EHP13421). *Environmental Health Perspectives*.
+
+## Software and methods
+
+- **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
+- **Variant-calling benchmarks for inbred mice**: recommendations for choosing and tuning variant callers. **Garretson**, Blanco-Berdugo, Roberts, & Dumont (2026). [*Genetics*](https://doi.org/10.1093/genetics/iyag131).
+- Code on [GitHub](https://github.com/alexis-catherine).
+
+## Earlier work
+
+Before genomics, I worked on climate-driven shifts in phenology, community science,
+natural history collections, and environmental health with partners in Maine and the
+Hudson Valley. These papers are listed under
+[Earlier work and collaborations](publications.qmd), and the datasets I published are
+in my [data packages](data-packages.qmd).
