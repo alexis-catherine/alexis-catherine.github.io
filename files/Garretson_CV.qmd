@@ -132,7 +132,7 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \begin{enumerate}[resume*=pubs]
 
-\item Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., \textbf{Garretson, A.}. (2026). An individual-based model of basking sharks in Ireland. \textit{Individual-based Ecology, e176474.} \href{https://doi.org/10.3897/ibe.2.176474}{doi:10.3897/ibe.2.176474}
+\item Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., \textbf{Garretson, A.} (2026). An individual-based model of basking sharks in Ireland. \textit{Individual-based Ecology, e176474.} \href{https://doi.org/10.3897/ibe.2.176474}{doi:10.3897/ibe.2.176474}
 
 \item \textbf{Garretson, A. C.}, Duffy, A., Hilliard, R., Taylor, A., Oliver-Olsen, C., Karns, M.*, \& Disney, J. (2025). Public Health Concerns at the Intersection of Drinking Water Contamination and Low Healthcare Access in Maine. \textit{Maine Policy Review.} \href{https://doi.org/10.53558/znox3244}{doi:10.53558/znox3244}
 
@@ -146,13 +146,13 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \item \textbf{Garretson, A.}, Mohney, S.*, Silarszka, R.*, Cahill, M.*, Griffin, L.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. (2022). Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed. \textit{Invasive Plant Science and Management.} \href{https://doi.org/10.1017/inp.2022.26}{doi:10.1017/inp.2022.26}
 
-\item \textbf{Garretson, A.}. (2022). Institutional Differences in the Stewardship and Research Output of United States Herbaria. \textit{In Institutions and Incentives in Public Policy (Candela, Fike \& Herzberg, eds.).} \href{https://doi.org/10.5771/9781538160947}{doi:10.5771/9781538160947}
+\item \textbf{Garretson, A.} (2022). Institutional Differences in the Stewardship and Research Output of United States Herbaria. \textit{In Institutions and Incentives in Public Policy (Candela, Fike \& Herzberg, eds.).} \href{https://doi.org/10.5771/9781538160947}{doi:10.5771/9781538160947}
 
 \item \textbf{Garretson, A.}, Forkner, R. (2021). Herbaria reveal herbivory and pathogen increases and shifts in senescence for northeastern United States maples over 150 years. \textit{Frontiers in Forests and Global Change.} \href{https://doi.org/10.3389/ffgc.2021.664763}{doi:10.3389/ffgc.2021.664763}
 
 \item Young, A. M., van Mantgem, E. F., \textbf{Garretson, A.}, Noel, C., Morelli, T. (2021). Translational science education through citizen science. \textit{Frontiers in Environmental Science.} \href{https://doi.org/10.3389/fenvs.2021.800433}{doi:10.3389/fenvs.2021.800433}
 
-\item \textbf{Garretson, A.}. (2021). Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions. \textit{In Digital Museums: What's emerging in the field? Museum Computer Network.}
+\item \textbf{Garretson, A.} (2021). Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions. \textit{In Digital Museums: What's emerging in the field? Museum Computer Network.}
 
 \item \textbf{Garretson, A.}, Crerar, L. (2021). Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems. \textit{CourseSource.} \href{https://doi.org/10.24918/cs.2021.35}{doi:10.24918/cs.2021.35}
 
@@ -220,29 +220,29 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \item \textbf{Garretson, A.}, Dumont, B. Structural variation implicated in male infertility using retrospective analysis of Collaborative Cross breeding records. \textit{Tufts University Genetics-Neuroscience Retreat, The Jackson Laboratory, Bar Harbor, ME.} Apr. 2022.
 
-\item \textbf{Garretson, A.}. Alt text in Twitter job postings: improving the accessibility of digital communications. \textit{ConsMark 2021, virtual.} Oct. 2021.
+\item \textbf{Garretson, A.} Alt text in Twitter job postings: improving the accessibility of digital communications. \textit{ConsMark 2021, virtual.} Oct. 2021.
 
 \item \textbf{Garretson, A.}, Forkner, R. Extracting phenology and life history data from digitized specimens. \textit{4th Annual Digital Data Conference, Indiana University, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}. Do you see what I see? Harmonizing data from multiple repositories. \textit{Ecological Society of America Conference, virtual.} Aug. 2020.
+\item \textbf{Garretson, A.} Do you see what I see? Harmonizing data from multiple repositories. \textit{Ecological Society of America Conference, virtual.} Aug. 2020.
 
 \item \textbf{Garretson, A.}, Cuddy, T.*\textsuperscript{\dag}, Forkner, R. Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs. \textit{National Conference for Undergraduate Research, virtual.} Jun. 2020.
 
-\item \textbf{Garretson, A.}. Citizen science in the earth sciences: challenges and opportunities (session organizer). \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
+\item \textbf{Garretson, A.} Citizen science in the earth sciences: challenges and opportunities (session organizer). \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
 
-\item \textbf{Garretson, A.}. Do you see what I see? Citizen science data coverage. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
+\item \textbf{Garretson, A.} Do you see what I see? Citizen science data coverage. \textit{Earth Science Information Partners Winter Meeting, Bethesda, MD.} Jan. 2020.
 
-\item \textbf{Garretson, A.}. The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
+\item \textbf{Garretson, A.} The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve. \textit{Earth Science Information Partners Summer Meeting, Tacoma, WA.} Jul. 2019.
 
 \item Keuler, R.\textsuperscript{\dag}, \textbf{Garretson, A.}, Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D. Potential role of hybrid speciation in lichen-forming fungi. \textit{Botany Conference, Tucson, AZ.} Jul. 2019.
 
-\item \textbf{Garretson, A.}. Using science gateways in phenological research. \textit{Science Gateways Community Institute Board, virtual.} Jan. 2019.
+\item \textbf{Garretson, A.} Using science gateways in phenological research. \textit{Science Gateways Community Institute Board, virtual.} Jan. 2019.
 
 \item Davies, H.\textsuperscript{\dag}, \textbf{Garretson, A.}, Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M. Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance. \textit{55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia.} Jul. 2018.
 
-\item \textbf{Garretson, A.}. Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery. \textit{Harvard Pipelines to Biostatistics Symposium, Boston, MA.} Jul. 2018.
+\item \textbf{Garretson, A.} Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery. \textit{Harvard Pipelines to Biostatistics Symposium, Boston, MA.} Jul. 2018.
 
-\item \textbf{Garretson, A.}. Arctic vegetation: avenues for herbarium-driven research. \textit{Arctic Summer College, virtual.} Jul. 2018.
+\item \textbf{Garretson, A.} Arctic vegetation: avenues for herbarium-driven research. \textit{Arctic Summer College, virtual.} Jul. 2018.
 
 \end{enumerate}
 
@@ -282,11 +282,11 @@ I use statistical genetics in large multigenerational pedigrees to study cancer 
 
 \item \textbf{Garretson, A.}, Dumont, B. Genetic architecture of mutation rate in the Collaborative Cross mouse population. \textit{Jackson Laboratory Scientific Symposium, virtual.} Oct. 2021.
 
-\item \textbf{Garretson, A.}. Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual.} Sep. 2021.
+\item \textbf{Garretson, A.} Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual.} Sep. 2021.
 
 \item Silarszka, R.*\textsuperscript{\dag}, Cahill, M.*\textsuperscript{\dag}, Griffin, L.*\textsuperscript{\dag}, \textbf{Garretson, A.}, Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York. \textit{National Conference for Undergraduate Research, virtual.} Apr. 2021.
 
-\item \textbf{Garretson, A.}. Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting.} Jan. 2021.
+\item \textbf{Garretson, A.} Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting.} Jan. 2021.
 
 \item \textbf{Garretson, A.}, Forkner, R. Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples. \textit{Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual.} Jun. 2020.
 

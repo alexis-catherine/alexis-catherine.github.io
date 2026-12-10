@@ -17,8 +17,9 @@
 \titlespacing*{\section}{0pt}{2.2ex}{1.2ex}
 \titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{1.4ex}{0.6ex}
-\newcommand{\cvsection}[1]{\section*{#1}}
-\newcommand{\cvsubsection}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\cvsection}[1]{\needspace{6\baselineskip}\section*{#1}}
+\newcommand{\cvsubsection}[1]{\needspace{4\baselineskip}\subsection*{#1}}
 
 % A dated entry: year column on the left, hanging text on the right
 \newlength{\cvyearwidth}\setlength{\cvyearwidth}{0.95in}

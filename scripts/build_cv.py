@@ -33,7 +33,7 @@ def link_tex(url, label=None):
 def end(s):
     """Add a final period unless the text already ends with one."""
     s = s.rstrip()
-    return s if s.endswith((".", "?", "!")) else s + "."
+    return s if s.rstrip("}").endswith((".", "?", "!")) else s + "."
 
 def item(years, body):
     return r"\cvitem{%s}{%s}" % (tex(years), body)
