@@ -49,27 +49,15 @@ program in North America and teach workshops as a Carpentries instructor.
 
 ## Positions
 
-**2025–present** · Postdoctoral Research Associate, Department of Human Genetics, University of Utah (Quinlan Lab)\
-**2026–present** · T32 Genomic Medicine Training Program Fellow, University of Utah Center for Genomic Medicine\
-**2025–present** · Emerging Leaders in AI, North American Lead Instructor, Black in AI
+{{< include _generated/positions.md >}}
 
 ## Education
 
-**2025** · Ph.D., Mammalian Genetics, The Jackson Laboratory & Tufts University\
-**2024** · Traineeship in Advanced Data Analysis, AIM-AHEAD & NIH NCATS\
-**2023** · Summer Graduate Intern in Single Cell Biology, Joint Genome Institute, Lawrence Berkeley National Laboratory\
-**2020** · M.S., Biology (Evolutionary Biology), George Mason University\
-**2018** · Post-Baccalaureate Biostatistics Training Program, Harvard T.H. Chan School of Public Health\
-**2018** · B.S., Biology (Environmental and Conservation Biology), George Mason University, *cum laude* with Honors
+{{< include _generated/education.md >}}
 
-## Funding and awards
+## Grants and fellowships
 
-**2026–present** · T32 Genomic Medicine Training Program Fellowship, University of Utah\
-**2024–2028** · NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)\
-**2022–2025** · ACM SIGHPC Computational & Data Science Fellowship\
-**2019–2024** · NSF Graduate Research Fellowship\
-**2024** · AIM-AHEAD & NIH NCATS Traineeship in Advanced Data Analysis\
-**2023** · Robert G. Raskin Scholarship, Earth Science Information Partners
+{{< include _generated/funding.md >}}
 
 ## Recent news
 

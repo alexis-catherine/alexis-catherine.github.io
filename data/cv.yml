@@ -1,0 +1,642 @@
+# Everything on the CV (and parts of the website) comes from this file and from
+# publications.yml. Edit here, push, and both the site and the PDF CV update.
+
+name: "Alexis Garretson, PhD"
+headline: "Cancer Predisposition | Statistical Genetics | Germline and Somatic Mutation | Genomics"
+email: alexis.garretson@genetics.utah.edu
+website: alexis-catherine.github.io
+orcid: 0000-0002-7260-0131
+github: alexis-catherine
+
+current_research: >-
+  I use statistical genetics in large multigenerational pedigrees to study cancer
+  predisposition and how it connects to aging, reproduction, germline and somatic
+  mutation, and environment. In the Quinlan Lab I am estimating the heritability of
+  germline mutagenesis across 40 four-generation pedigrees and developing Bayesian
+  models that account for cell-type composition when measuring heritable, aging-related
+  genomic traits. My PhD work mapped the genetic architecture of germline mutation rates
+  and fertility in genetically diverse mice.
+
+employment:
+  - years: "2025–"
+    title: Postdoctoral Research Associate
+    org: University of Utah, Department of Human Genetics
+    detail: Laboratory of Aaron Quinlan
+  - years: "2026–"
+    title: T32 Fellow, Genomic Medicine Training Program
+    org: University of Utah Center for Genomic Medicine
+  - years: "2025–"
+    title: North American Lead Instructor, Emerging Leaders in AI
+    org: Black in AI
+    detail: Graduate preparation program for diverse and historically excluded students
+
+education:
+  - years: "2025"
+    title: Ph.D., Mammalian Genetics
+    org: The Jackson Laboratory, Bar Harbor, ME, and Tufts University, Boston, MA
+    detail: >-
+      Advisor: Dr. Beth Dumont. Committee: Dr. Gary Churchill (Chair), Dr. Lenore Cowen,
+      Dr. Mary Ann Handel, Dr. Elissa Chesler, Dr. Steve Munger. Thesis: The Genetic
+      Architecture of Fertility and Germline Mutation Rates in Laboratory Mice.
+  - years: "2024"
+    title: Traineeship in Advanced Data Analysis
+    org: AIM-AHEAD and NIH National Center for Advancing Translational Sciences (NCATS)
+    detail: >-
+      Mentor: Dr. Toufeeq Syed. Project: Thromboembolic risk for people with COVID-19
+      receiving estrogenic therapies.
+  - years: "2023"
+    title: Summer Graduate Intern in Single Cell Biology
+    org: Joint Genome Institute, Lawrence Berkeley National Laboratory
+    detail: "Advisor: Dr. Sharon Greenblum"
+  - years: "2020"
+    title: M.S., Biology (Evolutionary Biology)
+    org: George Mason University, Fairfax, VA
+    detail: >-
+      Advisor: Dr. Rebecca Forkner. Committee: Dr. Rebecca Dikow, Dr. Lorelei Crerar.
+      Thesis: Identifying and Projecting Novel and Long-Term Phenological Trends:
+      Integrating Heterogeneous Data Sources.
+  - years: "2018"
+    title: Post-Baccalaureate Biostatistics Training Program
+    org: Harvard T.H. Chan School of Public Health, Boston, MA
+    detail: Biostatistics and Computational Biology (Summer)
+  - years: "2018"
+    title: B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major
+    org: George Mason University, Fairfax, VA
+    detail: >-
+      Minors: Economics, Public Health, and Applied Global Conservation. Advisor:
+      Dr. Michael von Fricken. Thesis: Agent-Based Modeling of Tick-Borne Diseases in
+      Mongolian Livestock and Herding Communities.
+
+external_study: >-
+  Smithsonian-Mason School of Conservation, semester program in Wildlife Ecology and
+  Conservation Biology (2016); Ben-Gurion University of the Negev, coral reef ecology (2016);
+  language study in Modern Standard Arabic and Hebrew (2012–2017).
+
+funding:
+  - years: "2026–"
+    title: T32 Genomic Medicine Training Program Fellowship
+    org: University of Utah Center for Genomic Medicine
+  - years: "2024–2028"
+    title: NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)
+    org: "The role of germline mutation rates in reproductive decline and infertility"
+  - years: "2022–2025"
+    title: Computational & Data Science Fellowship ($45,000)
+    org: ACM Special Interest Group on High-Performance Computing (SIGHPC)
+  - years: "2019–2024"
+    title: NSF Graduate Research Fellowship
+    org: "Using Deep Learning & Computer Vision in the Phenological Classification of Digitized Herbarium Specimens"
+  - years: "2024"
+    title: Traineeship in Advanced Data Analysis ($10,000)
+    org: AIM-AHEAD and NIH NCATS
+  - years: "2023"
+    title: Robert G. Raskin Scholarship ($5,000)
+    org: Earth Science Information Partners
+  - years: "2022"
+    title: Dean's Fellow ($40,000)
+    org: Tufts Graduate School of Biomedical Sciences
+
+# Shown on the CV only. Grouped by year.
+other_fellowships:
+  - year: "2022"
+    items:
+      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University ($2,500)
+      - Tufts Institute for the Environment Fellowship, Tufts University ($2,500)
+      - Transforming Ecology Education Biodiversity Faculty Mentoring Network, Ecological Society of America & QUBES Hub ($1,000)
+  - year: "2021"
+    items:
+      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University ($2,500)
+      - Humane Studies Fellowship, Institute for Humane Studies ($4,000)
+  - year: "2020"
+    items:
+      - Loewy-Mohonk Preserve Liaison Fellowship, Mohonk Preserve and Loewy Family Foundation ($7,000)
+      - FUNding Friday, Earth Science Information Partners Lab Funding ($3,000)
+      - Dan Searle Fellow, Institute for Humane Studies ($3,000)
+      - Graduate Supplemental Scholarship, George Mason University ($2,500)
+      - American Alpine Club Research Grant ($1,500)
+      - Don Lavoie Fellowship, Mercatus Center at George Mason University ($1,250)
+      - Global Discovery Scholarship, George Mason University ($1,100)
+      - Museum Computer Network Scholar, MCN and Kress Foundation ($800)
+  - year: "2019"
+    items:
+      - Data Stewardship Community Fellow (Returning), Earth Science Information Partners ($6,000)
+      - Environmental Data Initiative Summer Fellow, EDI and Mohonk Preserve ($5,000)
+      - Frédéric Bastiat Research Sequence Fellow, Mercatus Center at George Mason University ($5,000)
+      - ACTIVATE AI and Search Diversity and Inclusion Scholar, Lucidworks and Salesforce ($2,595)
+      - Olami Inspire Online Fellow, Olami ($1,700)
+      - Science Ambassador, Science Gateways Community Institute ($1,500)
+      - Ryan Kelley Memorial Research Fellowship, International Women's Fishing Association Scholarship Trust ($1,000)
+  - year: "2018"
+    items:
+      - Data Stewardship and Research Object Citation Community Fellow, Earth Science Information Partners ($5,000)
+      - Post-Baccalaureate Internship, Harvard T.H. Chan School of Public Health, Department of Biostatistics ($5,100)
+      - Frédéric Bastiat Fellow, Mercatus Center at George Mason University ($5,000)
+      - Undergraduate Research Scholars Program, George Mason University ($1,500)
+      - Kennedy Research Fellowship, David M. Kennedy Center for International Studies ($1,000)
+      - Ridge to Reef Summer Trainee, Climate and Life Summer Institute, UC Davis and NSF ($850)
+      - Ocean Discovery Fellowship, MIT Media Lab and All Hands on Deck ($750)
+
+awards:
+  - year: "2026"
+    items:
+      - Top Oral Presentation Award, University of Utah NPAW Symposium
+  - year: "2025"
+    items:
+      - eLife Ambassador, eLife Ambassadors Programme
+      - Top 550 Questions Prize, Humanity's Last Exam, Center for AI Safety & Scale AI
+  - year: "2024"
+    items:
+      - Outstanding Data Analysis and Communication Award (Individual), AIM-AHEAD and NIH NCATS
+      - Outstanding Visual Presentation Award (Team), AIM-AHEAD and NIH NCATS
+      - NSF Rising Scientist Award, The Allied Genetics Conference ($1,950)
+      - Trainee Travel Scholarship, International Mammalian Genome Society ($1,200)
+      - Student Enrichment Fund Travel Award, Tufts Graduate School of Biomedical Sciences ($1,000)
+  - year: "2023"
+    items:
+      - Top Oral Presentation Award, The Jackson Laboratory Scientific Symposium ($500)
+      - Trainee Travel Scholarship, International Mammalian Genome Society ($1,200)
+      - JAX Trainee Travel Award, The Jackson Laboratory ($500)
+  - year: "2022"
+    items:
+      - Honorable Mention, Ford Foundation Predoctoral Fellowship
+      - Student Leadership Training Program, Tufts Graduate School of Biomedical Sciences
+  - year: "2021"
+    items:
+      - Honorable Mention, Ford Foundation Predoctoral Fellowship
+      - FLOW (First-Generation, Low-Income, and/or Working Class) Fellow, SPINEs, Tufts University
+  - year: "2020"
+    items:
+      - Biodiversity Open Data Ambassador, Global Biodiversity Information Facility
+      - Champion, National Microbiome Data Collaborative
+      - CourseSource Writing Studio Fellow, CourseSource and Society for the Advancement of Biology Education Research
+      - Finalist, Westarctica Conservation Scholarship
+      - Community Science Fellow, Science, Policy, and Engagement Cohort
+  - year: "2019"
+    items:
+      - Attendance Funding, Evolutionary Dynamics of Cancer, Mathematical Biosciences Institute and NISS ($375)
+      - Attendance Funding, American Geophysical Union 2019, ESIP Data Stewardship Committee ($2,000)
+  - year: "2018"
+    items:
+      - Science Alliance Leadership Training Fellow, New York Academy of Sciences
+      - Departmental Honors and Senior Award, Department of Biology, George Mason University
+      - OSCAR Student Excellence Award in Research and Scholarship, George Mason University
+      - Arctic Summer College Fellow, Ecologic Institute
+
+earlier_awards: >-
+  Undergraduate research, writing, and travel awards and scholarships from George Mason
+  University, the Mercatus Center, and other organizations (2012–2018), including the
+  U.S. State Department National Security Language Initiative for Youth (2012).
+
+session_chair:
+  - "Complex Traits and Evolution. The Allied Genetics Conference, Washington, DC. March 2024."
+
+talks:
+  - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: Heritability of germline mutagenesis in 40 large four-generation pedigrees
+    venue: Society for Molecular Biology and Evolution, Copenhagen, Denmark
+    date: Jun. 2026
+  - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: Heritability of germline mutagenesis in 40 large four-generation pedigrees
+    venue: Mutations in Time and Space, Cambridge, UK
+    date: Mar. 2026
+  - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits
+    venue: Probabilistic Modeling in Genomics, Berkeley, CA
+    date: Mar. 2026
+  - authors: "Garretson, A., Dumont, B."
+    title: Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice
+    venue: RECOMB-Seq, Cambridge, MA
+    date: Apr. 2024
+  - authors: "Garretson, A., Dumont, B."
+    title: Relationships between germline mutation rates and reproductive success
+    venue: IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC
+    date: Mar. 2024
+  - authors: "Garretson, A., Wang, P., Baumgart, L., O'Malley, R., Greenblum, S."
+    title: "Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity"
+    venue: Symposium on New Lineages of Life, Berkeley, CA
+    date: Aug. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: The rate and spectrum of somatic mutations in healthy tissues revealed by RNA sequencing
+    venue: Genetics, Molecular, and Cellular Biology Retreat, Tufts University, Freeport, ME
+    date: Jun. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice
+    venue: 7th Annual JAX Scientific Symposium, Farmington, CT
+    date: May 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: "The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes"
+    venue: 49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, Bar Harbor, ME
+    date: Apr. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: Relationships between germline mutation rates and reproductive success in the Collaborative Cross mice
+    venue: International Mammalian Genome Conference 2023, Tsukuba, Japan
+    date: Mar. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: Modeling age-related reproductive decline in the Collaborative Cross mouse population
+    venue: Mechanisms of Cellular Resilience Symposium, MDI Biological Laboratory, Bar Harbor, ME
+    date: Aug. 2022
+  - authors: "Garretson, A., Dumont, B."
+    title: Leveraging single-institution breeding records of laboratory animals to investigate the genetics of fertility
+    venue: 49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, virtual
+    date: Apr. 2022
+  - authors: "Garretson, A., Dumont, B."
+    title: Structural variation implicated in male infertility using retrospective analysis of Collaborative Cross breeding records
+    venue: Tufts University Genetics-Neuroscience Retreat, The Jackson Laboratory, Bar Harbor, ME
+    date: Apr. 2022
+  - authors: "Garretson, A."
+    title: "Alt text in Twitter job postings: improving the accessibility of digital communications"
+    venue: ConsMark 2021, virtual
+    date: Oct. 2021
+  - authors: "Garretson, A., Forkner, R."
+    title: Extracting phenology and life history data from digitized specimens
+    venue: 4th Annual Digital Data Conference, Indiana University, virtual
+    date: Jun. 2020
+  - authors: "Garretson, A."
+    title: "Do you see what I see? Harmonizing data from multiple repositories"
+    venue: Ecological Society of America Conference, virtual
+    date: Aug. 2020
+  - authors: "Garretson, A., Cuddy, T.*†, Forkner, R."
+    title: Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs
+    venue: National Conference for Undergraduate Research, virtual
+    date: Jun. 2020
+  - authors: "Garretson, A."
+    title: "Citizen science in the earth sciences: challenges and opportunities (session organizer)"
+    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
+    date: Jan. 2020
+  - authors: "Garretson, A."
+    title: "Do you see what I see? Citizen science data coverage"
+    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
+    date: Jan. 2020
+  - authors: "Garretson, A."
+    title: "The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve"
+    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
+    date: Jul. 2019
+  - authors: "Keuler, R.†, Garretson, A., Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D."
+    title: Potential role of hybrid speciation in lichen-forming fungi
+    venue: Botany Conference, Tucson, AZ
+    date: Jul. 2019
+  - authors: "Garretson, A."
+    title: Using science gateways in phenological research
+    venue: Science Gateways Community Institute Board, virtual
+    date: Jan. 2019
+  - authors: "Davies, H.†, Garretson, A., Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M."
+    title: Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance
+    venue: 55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia
+    date: Jul. 2018
+  - authors: "Garretson, A."
+    title: Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery
+    venue: Harvard Pipelines to Biostatistics Symposium, Boston, MA
+    date: Jul. 2018
+  - authors: "Garretson, A."
+    title: "Arctic vegetation: avenues for herbarium-driven research"
+    venue: Arctic Summer College, virtual
+    date: Jul. 2018
+
+posters:
+  - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: "Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees"
+    venue: Population, Evolution, and Quantitative Genetics, Pacific Grove, CA
+    date: Jun. 2026
+  - authors: "Goldberg, M.†, Garretson, A., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: Heritability of germline mutagenesis in 40 large four-generation pedigrees
+    venue: Population, Evolution, and Quantitative Genetics, Pacific Grove, CA
+    date: Jun. 2026
+  - authors: "Goldberg, M.†, Goclowski, C.*, Sasani, T., Garretson, A., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
+    title: Heritability of germline mutagenesis in 22 large four-generation pedigrees
+    venue: American Society of Human Genetics, Boston, MA
+    date: Oct. 2025
+  - authors: "Garretson, A., Dumont, B."
+    title: Germline mutation rate is genetically controlled and associated with subfertility in the Collaborative Cross
+    venue: Mutations in Time and Space, Boston, MA
+    date: Apr. 2025
+  - authors: "Blanco-Berdugo, L.†, Garretson, A., Dumont, B."
+    title: Increased rate of de novo single nucleotide mutations in house mice born through assisted reproduction
+    venue: Mutations in Time and Space, Boston, MA
+    date: Apr. 2025
+  - authors: "Garretson, A., Borges-Velez, G., Cadenhead, J., Lim, M.J., Yen, S., Delic, A."
+    title: "Thromboembolic risk for people with COVID-19 receiving estrogenic therapies versus non-users: a comparative analysis"
+    venue: AI for Health Equity Symposium, Atlanta, GA
+    date: Aug. 2024
+  - authors: "Garretson, A., Dumont, B."
+    title: Genetic architecture of the germline mutation rate and reproductive success in the Collaborative Cross
+    venue: Research in Computational Molecular Biology (RECOMB), Cambridge, MA
+    date: Apr. 2024
+  - authors: "Garretson, A., Dumont, B."
+    title: Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice
+    venue: 14th RECOMB Satellite Conference on Biological Sequence Analysis, Cambridge, MA
+    date: Apr. 2024
+  - authors: "Garretson, A., Dumont, B."
+    title: Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice
+    venue: The Allied Genetics Conference, Washington, DC
+    date: Mar. 2024
+  - authors: "Garretson, A., Dumont, B."
+    title: Relationships between germline mutation rates and reproductive success
+    venue: The Allied Genetics Conference, Washington, DC
+    date: Mar. 2024
+  - authors: "Garretson, A., Wang, P., Baumgart, L., O'Malley, R., Greenblum, S."
+    title: "Comparative analysis of stem cell niches across Eukaryota: single-cell insights into tissue regeneration and resilience"
+    venue: Joint Genome Institute User Meeting, Berkeley, CA
+    date: Aug. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: "Heritable fitness effects of breeding strategy in house mice: implications for mouse husbandry and the evolution of alloparenting"
+    venue: International Mammalian Genome Conference 2023, Tsukuba, Japan
+    date: Mar. 2023
+  - authors: "Garretson, A., Dumont, B."
+    title: Structural variation may impact fertility through altered gene expression
+    venue: Jackson Laboratory Trainee Symposium, Portland, ME
+    date: Apr. 2022
+  - authors: "Garretson, A., Dumont, B."
+    title: Germline mutational burdens predict reproductive success
+    venue: New England Science Symposium, Harvard University, virtual
+    date: Apr. 2022
+  - authors: "Garretson, A., Dumont, B."
+    title: Relationship between reproductive traits and the mutation rate in the Collaborative Cross mouse population
+    venue: Earle P. Charlton Poster Competition, Tufts University, virtual
+    date: Nov. 2021
+  - authors: "Garretson, A., Dumont, B."
+    title: Genetic architecture of mutation rate in the Collaborative Cross mouse population
+    venue: Jackson Laboratory Scientific Symposium, virtual
+    date: Oct. 2021
+  - authors: "Garretson, A."
+    title: Alt text in Twitter job postings is an underutilized tool to support accessibility
+    venue: American Public Health Association Disability Section Twitter Conference, virtual
+    date: Sep. 2021
+  - authors: "Silarszka, R.*†, Cahill, M.*†, Griffin, L.*†, Garretson, A., Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E."
+    title: Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York
+    venue: National Conference for Undergraduate Research, virtual
+    date: Apr. 2021
+  - authors: "Garretson, A."
+    title: Linking data usage to citizen science observations and observers
+    venue: Earth Science Information Partners Winter Meeting
+    date: Jan. 2021
+  - authors: "Garretson, A., Forkner, R."
+    title: Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples
+    venue: Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual
+    date: Jun. 2020
+  - authors: "Garretson, A., Cuddy, T.*†, Forkner, R."
+    title: Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs
+    venue: Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual
+    date: Jun. 2020
+  - authors: "Garretson, A., Crerar, L."
+    title: "Agent-based modeling in evolution education: impacts on student understandings of evolutionary processes"
+    venue: Mathematical Biosciences Institute, Evolutionary Dynamics of Cancer, Columbus, OH
+    date: Nov. 2019
+  - authors: "Garretson, A., Blumberg, K., O'Brien, M."
+    title: "Research, reuse, and re-search: harmonizing ecocomDP and Darwin Core"
+    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
+    date: Jul. 2019
+  - authors: "Garretson, A., Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E."
+    title: "Vernal pool amphibian breeding ecology monitoring from 1931 to present: a harmonized historical and ongoing observational ecology dataset"
+    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
+    date: Jul. 2019
+  - authors: "Garretson, A., Forkner, R."
+    title: "Automated classification of herbarium specimens in phenological research: preliminary results and future directions"
+    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
+    date: Jan. 2019
+  - authors: "Garretson, A., von Fricken, M."
+    title: Agent-based modeling of tick-borne disease exposure in Mongolian livestock and herders
+    venue: American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA
+    date: Oct. 2018
+  - authors: "Davies, H.†, Garretson, A., Hogan, K., Naimi, F., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M."
+    title: Characterizing the risk of bat-borne virus exposure at popular cave destinations in Southeast Asia for prevention and response
+    venue: American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA
+    date: Oct. 2018
+  - authors: "Garretson, A., Forkner, R."
+    title: Comparison of herbaria-derived measures with direct observation of phenological trends
+    venue: "Ridge to Reef: Climate and Life Summer Institute, Irvine, CA"
+    date: Aug. 2018
+  - authors: "Ullah, O.*†, Frelier, J.M., Garretson, A., Bleich, S.N."
+    title: Fast food pricing in metropolitan areas
+    venue: FACETS Summer Poster Session, Harvard University, Boston, MA
+    date: Jul. 2018
+
+earlier_presentations: >-
+  Six undergraduate talks and ten posters at university, regional, and national
+  undergraduate meetings (2016–2018), on topics including coyote activity, coral
+  disease, phenology, and agent-based modeling in education.
+
+software:
+  - name: pbzarr
+    description: Cohort-scale storage and analysis of per-base genomic data with Zarr.
+    ref: "Mirchandani, C., Meyer, W., Garretson, A., Quinlan, A. R., Vollger, M. R. bioRxiv (2026)."
+    link: https://doi.org/10.64898/2026.11.16.767130
+  - name: Variant-calling benchmarks for inbred mice
+    description: Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains.
+    ref: "Garretson, A., et al. Genetics (2026)."
+    link: https://doi.org/10.1093/genetics/iyag131
+  - name: Code
+    description: Analysis pipelines and tools.
+    ref: ""
+    link: https://github.com/alexis-catherine
+
+teaching:
+  current:
+    - title: Emerging Leaders in AI, North American Lead Instructor
+      org: Black in AI, virtual
+      years: "2025–"
+      detail: A graduate preparation program for diverse and historically excluded students.
+    - title: Data and Software Carpentry Instructor
+      org: The Carpentries
+      years: "2020–"
+      detail: Hands-on workshops teaching programming and data skills to researchers.
+  previous:
+    - title: Computer Vision for Ecology, Lead Instructor
+      org: George Mason University, Department of Biology
+      years: "2020"
+    - title: Bioinformatics and Data Analysis II, Teaching Assistant
+      org: Brigham Young University, Department of Biology
+      years: "2019"
+      detail: "Student review: 4.88/5"
+    - title: Introduction to Bioinformatics, Teaching Assistant
+      org: Brigham Young University, Department of Biology
+      years: "2019"
+    - title: Principles of Biology for Non-Majors, Teaching Assistant
+      org: Brigham Young University, Department of Biology
+      years: "2018"
+      detail: "Student review: 4.66/5"
+    - title: Applied Ecology, Learning Assistant
+      org: George Mason University, Departments of Biology and Environmental Science and Policy
+      years: "2018"
+      detail: "Student review: 8.98/10"
+    - title: Foundations of Ecology and Evolution, Learning Assistant
+      org: George Mason University, Department of Biology
+      years: "2017"
+      detail: "Student review: 9.55/10"
+
+curricula:
+  - "Garretson, A., Crerar, L. Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems. CourseSource (2021)."
+  - "Garretson, A. Natural Selection and Camouflage. In Crerar, L., Rockwood, L. L., A Laboratory Manual for Biology 308: Laboratory/Field Exercises in Ecology and Evolution. George Mason University."
+  - "Garretson, A., Forkner, R. Phenology, Climate Change and Citizen Science. In Crerar, L., Rockwood, L. L., A Laboratory Manual for Biology 308. George Mason University."
+  - "Garretson, A., Crerar, L. Ecological and Evolutionary Modeling. In Crerar, L., Rockwood, L. L., A Laboratory Manual for Biology 308. George Mason University."
+
+# "who" appears on the PDF CV; "role" (no names) appears on the website.
+mentoring:
+  - who: DK Lee, B.S. student, University of Utah
+    role: Undergraduate researcher, University of Utah
+    when: 2025–2026
+    what: Independent research project analyzing RNA-seq data and developing analysis pipelines.
+  - who: Joshua Quigley, M.S. student, University of New England
+    role: M.S. student, University of New England
+    when: Fall 2022
+    what: Capstone project analyzing marine debris data.
+  - who: Sirohi Kumar, B.S. student, Smith College
+    role: Undergraduate summer student, The Jackson Laboratory
+    when: Summer 2022
+    what: Jackson Laboratory Summer Student Program; wild-mouse transposable elements from long-read data.
+  - who: Michael Maniscalco, Ph.D. student, UC Santa Barbara
+    role: Ph.D. student, UC Santa Barbara
+    when: Summer 2022
+    what: Environmental Data Initiative summer fellowship curating phytoplankton data.
+  - who: Nathan Dorn, AmeriCorps Environmental Steward
+    role: AmeriCorps Environmental Steward
+    when: Summer 2022
+    what: Environmental field research and volunteer management.
+  - who: Charlie Bourne and Harper Hollister Fremont-Smith, high school students
+    role: Two high school students
+    when: Summer 2022
+    what: Field data collection and management projects on marine microplastics and phytoplankton.
+  - who: 14 students, George Mason University virtual summer research internship (organizer)
+    role: Virtual summer research internship, George Mason University (organizer, 14 students)
+    when: Summer 2020
+    what: >-
+      Organized a remote research internship during the COVID-19 pandemic in which students
+      learned data science and completed team projects (amphibian ecology, ethnobotany, water
+      quality, air quality, machine learning), leading to two peer-reviewed publications.
+  - who: Tedra Cuddy, B.S. student, George Mason University
+    role: Undergraduate researcher, George Mason University
+    when: Fall 2019
+    what: Federal work-study research in data collection and statistical analysis in R and Python.
+  - who: Lars Anderson and Eleanor DiNuzzo, B.S. students, Brigham Young University
+    role: Two undergraduate researchers, Brigham Young University
+    when: 2019
+    what: Field research, modeling, and programming mentorship for independent projects.
+
+service:
+  - years: "2025"
+    item: Community Participation in Research Dissemination Working Group, Tufts Clinical and Translational Science Institute
+  - years: "2025"
+    item: Abstract reviewer, USPATH Scientific Symposium
+  - years: "2022–2025"
+    item: Co-founder, Tufts Computational Biology Club (President 2022–2024, Senior Advisor 2024–2025)
+  - years: "2021–"
+    item: Reviewer, Citizen Science, Theory and Practice
+  - years: "2020–"
+    item: Reviewer, Journal of Emerging Investigators (Associate Editor 2020–2021)
+  - years: "2020–"
+    item: Local Environmental Volunteer, Community Environmental Health Lab
+  - years: "2020"
+    item: Abstract reviewer, National Conference on Undergraduate Research; scholarship reviewer, American Councils for International Education
+  - years: "2016, 2021"
+    item: Science Fair Judge, Computational Biology
+
+professional_development:
+  - years: "2024"
+    item: The Whole Scientist, The Jackson Laboratory
+  - years: "2024"
+    item: T2T Nanopore Ultra-Long Workshop, UCSC Sequencing Technology Center
+  - years: "2021"
+    item: Human and Mammalian Genetics and Genomics; Statistical Inference for Biologists; Genetics of Addiction, The Jackson Laboratory
+  - years: "2021"
+    item: Science Communication Training, NCEAS and COMPASS
+  - years: "2020"
+    item: Quantitative Trait Mapping in the Diversity Outbred, UW-Madison and JAX
+  - years: "2020"
+    item: Containerization with Singularity; Introduction to HPC, The Jackson Laboratory
+  - years: "2020"
+    item: Data Science Instructor Training, The Carpentries
+  - years: "2019"
+    item: Evolutionary Dynamics in Cancer, Mathematical Biosciences Institute and NISS
+  - years: "2019"
+    item: Bioinformatics for Conservation Genomics, Smithsonian-Mason School of Conservation
+  - years: "2016–2019"
+    item: >-
+      Short courses in epidemiology and biostatistics (Harvard T.H. Chan School of Public
+      Health), conservation genetics and spatial analysis (American Museum of Natural History),
+      geospatial analysis (SESYNC), data publishing (EDI), and collective behavior (MBI)
+
+datasets_note: "GBIF-mediated data cited 1,027 times (as of November 2026)."
+datasets:
+  - repo: GBIF
+    year: 2022
+    authors: "Garretson A, Mohonk Preserve Director of Conservation Science, Napoli M, Feldsine N, Long EC"
+    title: Mohonk Preserve Phenology Observations
+    doi: 10.15468/b6zrtg
+  - repo: GBIF
+    year: 2022
+    authors: "Director of Conservation Science, Napoli M, Garretson A, Feldsine N, Long EC, et al."
+    title: Mohonk Preserve Grassland Field Monitoring 2017–2021
+    doi: 10.15468/w2xbdx
+  - repo: GBIF
+    year: 2022
+    authors: "Garretson A, Williams J, Adler-Colvin P, Napoli M, Feldsine N, Long E, et al."
+    title: Mohonk Preserve Herbarium
+    doi: 10.15468/e9zucc
+  - repo: GBIF
+    year: 2022
+    authors: "Garretson A, Mohonk Preserve Director of Conservation Science, Napoli M, Feldsine N, Long EC, et al."
+    title: Mohonk Preserve Forest Health Monitoring Data
+    doi: 10.15468/gukkks
+  - repo: EDI
+    year: 2022
+    authors: "Garretson A, Disney J, Maniscalco MA, Farrell A, Bailey C, et al."
+    title: Harmful algal bloom monitoring data near Frenchman Bay from 2004–2022
+    doi: 10.6073/pasta/11e3a827670392047a08155cb6128a76
+  - repo: GBIF
+    year: 2021
+    authors: "Garretson A, Napoli M, Feldsine N, Long E, Huth P, Smiley D, et al."
+    title: Mohonk Preserve Historical Observational Biodiversity Data
+    doi: 10.15468/tckm2a
+  - repo: GBIF
+    year: 2021
+    authors: "Mohonk Preserve, Citizen Scientists, Feldsine NA, Kathe JJ, Long EC, Montoya AJ, Napoli MM, Garretson A, Wander H"
+    title: Mohonk Preserve Riparian Invasive Vegetation Species Sampling
+    doi: 10.15468/nw2vj4
+  - repo: GBIF
+    year: 2021
+    authors: "Mohonk Preserve, Feldsine N, Forester A, Garretson A, et al."
+    title: Mohonk Preserve Vernal Pool Amphibian Breeding Ecology Monitoring from 1931 to Present
+    doi: 10.15468/dypfbs
+  - repo: EDI
+    year: 2021
+    authors: "Garretson A, Forkner RE"
+    title: Data from Herbarium Specimens Reveal Delays in Autumn Maple Coloration in the Northeastern United States Over the Past 150 Years
+    doi: 10.6073/pasta/fa6ecc44fa123e83dff8f169a8cea230
+  - repo: EDI
+    year: 2021
+    authors: "Young AM, van Mantgem EF, Garretson A, Morelli T, iNaturalist Citizen Scientists"
+    title: Data from Translational Science Education Through Citizen Science
+    doi: 10.6073/pasta/ead637f72df3efc6300d508840bdef7b
+  - repo: EDI
+    year: 2021
+    authors: "Mohonk Preserve, Belardo C, Feldsine N, Forester A, Garretson A, et al."
+    title: "History of Acid Precipitation on the Shawangunk Ridge: Mohonk Preserve Precipitation Depths and pH, 1976 to Present"
+    doi: 10.6073/pasta/1cfbeb51493023913deeb7927fa5687b
+  - repo: EDI
+    year: 2021
+    authors: "Mohonk Preserve, Feldsine N, Garretson A, Long EC, Napoli M, et al."
+    title: Mohonk Preserve Groundwater Springs Data, 1991 to Present
+    doi: 10.6073/pasta/2592a2141bb6b6258a0e1def2a70f48f
+  - repo: EDI
+    year: 2020
+    authors: "Garretson A, Crerar L, Rockwood L"
+    title: "Forest Community Dynamics in Hemlock Overlook, Virginia: A Ten-Year Student-Collected Forest Plot Dataset"
+    doi: 10.6073/pasta/9c10f7834c8772ce295789133131c009
+  - repo: GBIF
+    year: 2020
+    authors: "Garretson A"
+    title: Research-Grade iNaturalist Observations Recorded by Alexis Garretson
+    doi: 10.15468/dl.ck8ck2
+  - repo: EDI
+    year: 2020
+    authors: "Buffington M, Garretson A, Kula RR, Gates MW, Carpenter R, Smith DR, Kula AAR"
+    title: Hymenoptera Species and Counts in a Maryland Forest Clearing Using Multiple Colored Pan Traps
+    doi: 10.6073/pasta/7344f282a665e0b7555818803ed354c9
+  - repo: EDI
+    year: 2020
+    authors: "Mohonk Preserve, Feldsine N, Garretson A, Kathe J, Long E, Montoya A, Napoli M, Wander H, Citizen Science Volunteers"
+    title: Mohonk Preserve Stream Water Quality, Invasive Species and Macroinvertebrate Sampling from 2017–Present
+    doi: 10.6073/pasta/068e4a6fa99628c6a01f4a739d5dd2d6
+  - repo: EDI
+    year: 2019
+    authors: "Mohonk Preserve, Feldsine N, Forester A, Garretson A, Huth P, Long E, Napoli M, et al."
+    title: Mohonk Preserve Amphibian and Water Quality Monitoring Dataset at 11 Vernal Pools from 1931–Present
+    doi: 10.6073/pasta/864aea25998b73c5d1a5b5f36cb6583e
