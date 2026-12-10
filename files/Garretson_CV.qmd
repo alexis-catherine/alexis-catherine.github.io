@@ -28,19 +28,21 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2025--}{\textbf{North American Lead Instructor, Emerging Leaders in AI}\\ Black in AI\\ \small Graduate preparation program for diverse and historically excluded students}
 
-\cvsection{Education and Training}
+\cvsection{Education}
 
 \cvitem{2025}{\textbf{Ph.D., Mammalian Genetics}\\ The Jackson Laboratory, Bar Harbor, ME, and Tufts University, Boston, MA\\ \small Advisor: Dr. Beth Dumont. Committee: Dr. Gary Churchill (Chair), Dr. Lenore Cowen, Dr. Mary Ann Handel, Dr. Elissa Chesler, Dr. Steve Munger. Thesis: The Genetic Architecture of Fertility and Germline Mutation Rates in Laboratory Mice.}
+
+\cvitem{2020}{\textbf{M.S., Biology (Evolutionary Biology)}\\ George Mason University, Fairfax, VA\\ \small Advisor: Dr. Rebecca Forkner. Committee: Dr. Rebecca Dikow, Dr. Lorelei Crerar. Thesis: Identifying and Projecting Novel and Long-Term Phenological Trends: Integrating Heterogeneous Data Sources.}
+
+\cvitem{2018}{\textbf{B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major}\\ George Mason University, Fairfax, VA\\ \small Minors: Economics, Public Health, and Applied Global Conservation. Advisor: Dr. Michael von Fricken. Thesis: Agent-Based Modeling of Tick-Borne Diseases in Mongolian Livestock and Herding Communities.}
+
+\cvsection{External Study and Training}
 
 \cvitem{2024}{\textbf{Traineeship in Advanced Data Analysis}\\ AIM-AHEAD and NIH National Center for Advancing Translational Sciences (NCATS)\\ \small Mentor: Dr. Toufeeq Syed. Project: Thromboembolic risk for people with COVID-19 receiving estrogenic therapies.}
 
 \cvitem{2023}{\textbf{Summer Graduate Intern in Single Cell Biology}\\ Joint Genome Institute, Lawrence Berkeley National Laboratory\\ \small Advisor: Dr. Sharon Greenblum}
 
-\cvitem{2020}{\textbf{M.S., Biology (Evolutionary Biology)}\\ George Mason University, Fairfax, VA\\ \small Advisor: Dr. Rebecca Forkner. Committee: Dr. Rebecca Dikow, Dr. Lorelei Crerar. Thesis: Identifying and Projecting Novel and Long-Term Phenological Trends: Integrating Heterogeneous Data Sources.}
-
 \cvitem{2018}{\textbf{Post-Baccalaureate Biostatistics Training Program}\\ Harvard T.H. Chan School of Public Health, Boston, MA\\ \small Biostatistics and Computational Biology (Summer)}
-
-\cvitem{2018}{\textbf{B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major}\\ George Mason University, Fairfax, VA\\ \small Minors: Economics, Public Health, and Applied Global Conservation. Advisor: Dr. Michael von Fricken. Thesis: Agent-Based Modeling of Tick-Borne Diseases in Mongolian Livestock and Herding Communities.}
 
 \cvnote{Additional study: Smithsonian-Mason School of Conservation, semester program in Wildlife Ecology and Conservation Biology (2016); language study in Modern Standard Arabic (2012--2017).}
 

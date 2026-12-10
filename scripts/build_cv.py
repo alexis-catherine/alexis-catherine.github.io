@@ -68,8 +68,14 @@ for e in cv["employment"]:
     A(item(e["years"], r"\textbf{%s}\\ %s%s" % (tex(e["title"]), tex(e["org"]),
           (r"\\ \small " + tex(e["detail"])) if e.get("detail") else "")))
 
-A(r"\cvsection{Education and Training}")
-for e in cv["education"]:
+degrees = [e for e in cv["education"] if e.get("type") != "training"]
+training = [e for e in cv["education"] if e.get("type") == "training"]
+A(r"\cvsection{Education}")
+for e in degrees:
+    A(item(e["years"], r"\textbf{%s}\\ %s%s" % (tex(e["title"]), tex(e["org"]),
+          (r"\\ \small " + tex(e["detail"])) if e.get("detail") else "")))
+A(r"\cvsection{External Study and Training}")
+for e in training:
     A(item(e["years"], r"\textbf{%s}\\ %s%s" % (tex(e["title"]), tex(e["org"]),
           (r"\\ \small " + tex(e["detail"])) if e.get("detail") else "")))
 A(r"\cvnote{Additional study: %s}" % tex(cv["external_study"]))
@@ -182,7 +188,7 @@ def lines(entries, fmt):
     return "\\\n".join(fmt(e) for e in entries) + "\n"
 
 write("_generated/positions.md", lines(cv["employment"], lambda e: "%s · %s, %s" % (md_years(e["years"]), e["title"], e["org"])))
-write("_generated/education.md", lines([e for e in cv["education"] if e["title"].startswith(("Ph.D", "M.S", "B.S", "Trainee", "Summer", "Post-Bacc"))],
+write("_generated/education.md", lines([e for e in cv["education"] if e.get("type") != "training"],
       lambda e: "%s · %s, %s" % (md_years(e["years"]), e["title"].replace(", cum laude with Honors in the Major", ""), e["org"].split(",")[0] if "Mason" in e["org"] else e["org"])))
 write("_generated/funding.md", lines(cv["funding"], lambda e: "%s · %s" % (md_years(e["years"]), e["title"])))
 

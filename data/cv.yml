@@ -30,6 +30,8 @@ employment:
     org: Black in AI
     detail: Graduate preparation program for diverse and historically excluded students
 
+# Entries marked "type: training" appear under External Study and Training;
+# everything else is listed under Education (degrees).
 education:
   - years: "2025"
     title: Ph.D., Mammalian Genetics
@@ -40,12 +42,14 @@ education:
       Architecture of Fertility and Germline Mutation Rates in Laboratory Mice.
   - years: "2024"
     title: Traineeship in Advanced Data Analysis
+    type: training
     org: AIM-AHEAD and NIH National Center for Advancing Translational Sciences (NCATS)
     detail: >-
       Mentor: Dr. Toufeeq Syed. Project: Thromboembolic risk for people with COVID-19
       receiving estrogenic therapies.
   - years: "2023"
     title: Summer Graduate Intern in Single Cell Biology
+    type: training
     org: Joint Genome Institute, Lawrence Berkeley National Laboratory
     detail: "Advisor: Dr. Sharon Greenblum"
   - years: "2020"
@@ -57,6 +61,7 @@ education:
       Integrating Heterogeneous Data Sources.
   - years: "2018"
     title: Post-Baccalaureate Biostatistics Training Program
+    type: training
     org: Harvard T.H. Chan School of Public Health, Boston, MA
     detail: Biostatistics and Computational Biology (Summer)
   - years: "2018"
