@@ -14,11 +14,11 @@ format:
 ---
 
 ```{=latex}
-\cvheader{Alexis Garretson, PhD}{Cancer Predisposition | Statistical Genetics | Germline and Somatic Mutation | Genomics}{alexis.garretson@genetics.utah.edu}{alexis-catherine.github.io}{0000-0002-7260-0131}{alexis-catherine}
+\cvheader{Alexis Garretson, PhD}{Statistical Genetics | Genome Stability | Cancer Risk | Reproductive Aging}{alexis.garretson@genetics.utah.edu}{alexis-catherine.github.io}{0000-0002-7260-0131}{alexis-catherine}
 
 \cvsection{Current Research}
 
-I use statistical genetics in large multigenerational pedigrees to study cancer predisposition and how it connects to aging, reproduction, germline and somatic mutation, and environment. In the Quinlan Lab I am estimating the heritability of germline mutagenesis across 40 four-generation pedigrees and developing Bayesian models that account for cell-type composition when measuring heritable, aging-related genomic traits. My PhD work mapped the genetic architecture of germline mutation rates and fertility in genetically diverse mice.\par
+I am a statistical geneticist studying how genome stability and gene-environment interactions shape reproductive decline and cancer risk across the lifespan, using large multigenerational pedigrees. In the Quinlan Lab I am estimating the heritability of germline mutagenesis across 40 four-generation pedigrees and developing Bayesian models that account for cell-type composition when measuring heritable, aging-related genomic traits. My PhD work mapped the genetic architecture of germline mutation rates and fertility in genetically diverse mice.\par
 
 \cvsection{Employment}
 

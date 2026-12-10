@@ -2,16 +2,16 @@
 # publications.yml. Edit here, push, and both the site and the PDF CV update.
 
 name: "Alexis Garretson, PhD"
-headline: "Cancer Predisposition | Statistical Genetics | Germline and Somatic Mutation | Genomics"
+headline: "Statistical Genetics | Genome Stability | Cancer Risk | Reproductive Aging"
 email: alexis.garretson@genetics.utah.edu
 website: alexis-catherine.github.io
 orcid: 0000-0002-7260-0131
 github: alexis-catherine
 
 current_research: >-
-  I use statistical genetics in large multigenerational pedigrees to study cancer
-  predisposition and how it connects to aging, reproduction, germline and somatic
-  mutation, and environment. In the Quinlan Lab I am estimating the heritability of
+  I am a statistical geneticist studying how genome stability and gene-environment
+  interactions shape reproductive decline and cancer risk across the lifespan, using
+  large multigenerational pedigrees. In the Quinlan Lab I am estimating the heritability of
   germline mutagenesis across 40 four-generation pedigrees and developing Bayesian
   models that account for cell-type composition when measuring heritable, aging-related
   genomic traits. My PhD work mapped the genetic architecture of germline mutation rates
