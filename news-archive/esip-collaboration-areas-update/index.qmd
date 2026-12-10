@@ -1,0 +1,12 @@
+---
+aliases:
+- "/news/esip-collaboration-areas-update/"
+- "/post/ESIP-Collaboration-Areas-Update/"
+title: ESIP Collaboration Areas Update
+date: '2020-04-22'
+image: featured.png
+---
+
+ESIP is home to 30+ vibrant and diverse community-driven collaboration areas centered around Earth science data challenges and opportunities. Several collaboration areas will share lightning presentations about their recent activities and efforts to increase the use and value of Earth Science data. This webinar aims to broaden awareness of ESIP collaboration area activities, increase communication and collaboration between existing collaboration areas, and invite new participants to join. 
+
+[Check it out!](https://youtu.be/e_hr_XHlX10?t=787)

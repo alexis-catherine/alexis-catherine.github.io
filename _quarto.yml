@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "news/**/*.qmd"
+    - "news-archive/**/*.qmd"
     - "files/Garretson_CV.qmd"
   output-dir: _site
 

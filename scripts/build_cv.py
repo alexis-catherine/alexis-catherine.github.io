@@ -90,11 +90,6 @@ A(r"\cvsection{Grants and Fellowships}")
 for e in cv["funding"]:
     A(item(e["years"], r"\textbf{%s}\\ %s" % (tex(e["title"]), tex(e["org"]))))
 
-A(r"\cvsection{Awards and Honors}")
-for g in cv["awards"]:
-    A(item(g["year"], r"\\ ".join(tex(i) for i in g["items"])))
-A(r"\cvnote{%s}" % tex(cv["earlier_awards"]))
-
 A(r"\cvsection{Publications}")
 A(r"\cvnote{\textbf{Bold}: me. *: student co-author.}")
 groups = [("Preprints and manuscripts under review", "In the pipeline"),
@@ -116,6 +111,11 @@ A(r"\cvsection{Software and Methods}")
 for s in cv["software"]:
     A(r"\cvplain{%s}" % (r"\textbf{%s}. %s %s %s" % (tex(s["name"]), tex(s["description"]), me_tex(s.get("ref", "")),
           short_link(s["link"]) if s.get("link") else "")))
+
+A(r"\cvsection{Awards and Honors}")
+for g in cv["awards"]:
+    A(item(g["year"], r"\\ ".join(tex(i) for i in g["items"])))
+A(r"\cvnote{%s}" % tex(cv["earlier_awards"]))
 
 A(r"\cvsection{Presentations}")
 A(r"\cvnote{\dag: presenting author, if not me. *: student.}")
@@ -149,8 +149,8 @@ for s in cv["service"]:
     A(item(s["years"], tex(s["item"])))
 
 A(r"\cvsection{Additional Fellowships and Scholarships}")
-for g in cv["other_fellowships"]:
-    A(item(g["year"], r"\\ ".join(tex(i) for i in g["items"])))
+A(r"{\small %s\par}" % ("; ".join(
+    "%s (%s)" % (tex(i.split(", ")[0]), g["year"]) for g in cv["other_fellowships"] for i in g["items"]) + "."))
 
 A(r"\cvsection{Professional Development}")
 for s in cv["professional_development"]:
@@ -218,4 +218,14 @@ for repo, name in [("GBIF", "Global Biodiversity Information Facility (GBIF)"), 
             d.append("- **%s** (%s). %s. [doi:%s](https://doi.org/%s)" % (x["title"], x["year"], x["authors"], x["doi"], x["doi"]))
     d.append("")
 write("_generated/datasets.md", "\n".join(d) + "\n")
+def pub_md(p):
+    authors = p.get("authors", "").replace("*", "\\*")
+    authors = ME.sub(lambda m: "**" + m.group(1) + "**", authors)
+    title = "[%s](%s)" % (p["title"], p["link"]) if p.get("link") else p["title"]
+    status = " · %s" % p["status"] if p.get("status") and p["status"] != "Preprint" else ""
+    return "- %s (%s). %s. *%s*%s." % (authors, p.get("year", ""), title, p.get("venue", ""), status)
+
+sel = sorted([p for p in pubs if p.get("selected")], key=lambda p: -int(p.get("year") or 0))
+write("_generated/selected-pubs.md", "\n".join(pub_md(p) for p in sel) + "\n")
+
 print("build_cv: wrote files/Garretson_CV.qmd and _generated/*.md")
