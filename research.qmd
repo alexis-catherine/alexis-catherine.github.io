@@ -25,19 +25,20 @@ in 2026, and the manuscript is in preparation.
 ### Compositional methods for blood and aging
 
 Many aging-related genomic traits are measured in whole blood, whose mix of cell types
-shifts with age and health. I am developing Bayesian multivariate mixed models that treat
-cell-type composition as a compositional trait, so that heritable aging signals can be
-separated from changes in blood makeup in multigenerational pedigrees. These methods matter
-for any blood-based measure of aging or cancer risk, and I presented them at Probabilistic
-Modeling in Genomics and PEQG in 2026.
+shifts with age and health. I am developing Bayesian generalized linear mixed models for
+compositional data that separate heritable aging signals from changes in blood makeup,
+and applying them to the CEPH/Utah pedigrees and to Diversity Outbred mice. These methods
+matter for any blood-based measure of aging or cancer risk, and I presented them at
+Probabilistic Modeling in Genomics and PEQG in 2026.
 
 ### Fertility, women's health, and reproductive aging in pedigrees
 
-Why does reproductive function decline at different ages in different families, and how
-does that decline relate to health later in life? I am using large pedigrees to estimate
-the heritability of fertility and reproductive aging and to connect them to germline
-mutation and other aging traits. This work builds on my NICHD Loan Repayment Program award
-on germline mutation rates in reproductive decline, and is in early stages.
+What are the maternal, fetal, and paternal genetic contributions to reproductive and
+pregnancy outcomes in multigenerational Utah families? I combine CEPH/Utah genomes,
+participant surveys, and Utah Population Database records to partition these effects
+across generations and to connect reproductive aging with germline mutation. This work
+builds on my NICHD Loan Repayment Program award on germline mutation rates in
+reproductive decline, and is in early stages.
 
 ## Vision
 
