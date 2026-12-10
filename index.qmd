@@ -2,7 +2,6 @@
 title: "Alexis Garretson"
 subtitle: "Cancer predisposition · Statistical genetics · University of Utah"
 description-meta: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
-pagetitle: "Cancer genetics, University of Utah"
 image: images/avatar.jpg
 about:
   template: trestles
