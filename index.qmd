@@ -48,6 +48,12 @@ with a dissertation on *The Genetic Architecture of Fertility and Germline Mutat
 in Laboratory Mice*. I also lead instruction for Black in AI's Emerging Leaders in AI
 program in North America and teach workshops as a Carpentries instructor.
 
+## Selected publications
+
+{{< include _generated/selected-pubs.md >}}
+
+[All publications →](publications.qmd)
+
 ## Positions
 
 {{< include _generated/positions.md >}}

@@ -64,28 +64,6 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2022}{\textbf{Dean's Fellow}\\ Tufts Graduate School of Biomedical Sciences}
 
-\cvsection{Awards and Honors}
-
-\cvitem{2026}{Top Oral Presentation Award, University of Utah NPAW Symposium}
-
-\cvitem{2025}{eLife Ambassador, eLife Ambassadors Programme\\ Top 550 Questions Prize, Humanity's Last Exam, Center for AI Safety \& Scale AI}
-
-\cvitem{2024}{Outstanding Data Analysis and Communication Award (Individual), AIM-AHEAD and NIH NCATS\\ Outstanding Visual Presentation Award (Team), AIM-AHEAD and NIH NCATS\\ NSF Rising Scientist Award, The Allied Genetics Conference\\ Trainee Travel Scholarship, International Mammalian Genome Society\\ Student Enrichment Fund Travel Award, Tufts Graduate School of Biomedical Sciences}
-
-\cvitem{2023}{Top Oral Presentation Award, The Jackson Laboratory Scientific Symposium\\ Trainee Travel Scholarship, International Mammalian Genome Society\\ JAX Trainee Travel Award, The Jackson Laboratory}
-
-\cvitem{2022}{Honorable Mention, Ford Foundation Predoctoral Fellowship\\ Student Leadership Training Program, Tufts Graduate School of Biomedical Sciences}
-
-\cvitem{2021}{Honorable Mention, Ford Foundation Predoctoral Fellowship\\ FLOW (First-Generation, Low-Income, and/or Working Class) Fellow, SPINEs, Tufts University}
-
-\cvitem{2020}{Biodiversity Open Data Ambassador, Global Biodiversity Information Facility\\ Champion, National Microbiome Data Collaborative\\ CourseSource Writing Studio Fellow, CourseSource and Society for the Advancement of Biology Education Research\\ Finalist, Westarctica Conservation Scholarship\\ Community Science Fellow, Science, Policy, and Engagement Cohort}
-
-\cvitem{2019}{Attendance Funding, Evolutionary Dynamics of Cancer, Mathematical Biosciences Institute and NISS\\ Attendance Funding, American Geophysical Union 2019, ESIP Data Stewardship Committee}
-
-\cvitem{2018}{Science Alliance Leadership Training Fellow, New York Academy of Sciences\\ Departmental Honors and Senior Award, Department of Biology, George Mason University\\ OSCAR Student Excellence Award in Research and Scholarship, George Mason University\\ Arctic Summer College Fellow, Ecologic Institute}
-
-\cvnote{Undergraduate research, writing, and travel awards and scholarships from George Mason University, the Mercatus Center, and other organizations (2012--2018), including the U.S. State Department National Security Language Initiative for Youth (2012).}
-
 \cvsection{Publications}
 
 \cvnote{\textbf{Bold}: me. *: student co-author.}
@@ -185,6 +163,28 @@ I am a statistical geneticist studying how genome stability and gene-environment
 \cvplain{\textbf{Variant-calling benchmarks for inbred mice}. Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains. \textbf{Garretson, A.}, et al. Genetics (2026). \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}}
 
 \cvplain{\textbf{Code}. Analysis pipelines and tools.  \href{https://github.com/alexis-catherine}{github.com/alexis-catherine}}
+
+\cvsection{Awards and Honors}
+
+\cvitem{2026}{Top Oral Presentation Award, University of Utah NPAW Symposium}
+
+\cvitem{2025}{eLife Ambassador, eLife Ambassadors Programme\\ Top 550 Questions Prize, Humanity's Last Exam, Center for AI Safety \& Scale AI}
+
+\cvitem{2024}{Outstanding Data Analysis and Communication Award (Individual), AIM-AHEAD and NIH NCATS\\ Outstanding Visual Presentation Award (Team), AIM-AHEAD and NIH NCATS\\ NSF Rising Scientist Award, The Allied Genetics Conference\\ Trainee Travel Scholarship, International Mammalian Genome Society\\ Student Enrichment Fund Travel Award, Tufts Graduate School of Biomedical Sciences}
+
+\cvitem{2023}{Top Oral Presentation Award, The Jackson Laboratory Scientific Symposium\\ Trainee Travel Scholarship, International Mammalian Genome Society\\ JAX Trainee Travel Award, The Jackson Laboratory}
+
+\cvitem{2022}{Honorable Mention, Ford Foundation Predoctoral Fellowship\\ Student Leadership Training Program, Tufts Graduate School of Biomedical Sciences}
+
+\cvitem{2021}{Honorable Mention, Ford Foundation Predoctoral Fellowship\\ FLOW (First-Generation, Low-Income, and/or Working Class) Fellow, SPINEs, Tufts University}
+
+\cvitem{2020}{Biodiversity Open Data Ambassador, Global Biodiversity Information Facility\\ Champion, National Microbiome Data Collaborative\\ CourseSource Writing Studio Fellow, CourseSource and Society for the Advancement of Biology Education Research\\ Finalist, Westarctica Conservation Scholarship\\ Community Science Fellow, Science, Policy, and Engagement Cohort}
+
+\cvitem{2019}{Attendance Funding, Evolutionary Dynamics of Cancer, Mathematical Biosciences Institute and NISS\\ Attendance Funding, American Geophysical Union 2019, ESIP Data Stewardship Committee}
+
+\cvitem{2018}{Science Alliance Leadership Training Fellow, New York Academy of Sciences\\ Departmental Honors and Senior Award, Department of Biology, George Mason University\\ OSCAR Student Excellence Award in Research and Scholarship, George Mason University\\ Arctic Summer College Fellow, Ecologic Institute}
+
+\cvnote{Undergraduate research, writing, and travel awards and scholarships from George Mason University, the Mercatus Center, and other organizations (2012--2018), including the U.S. State Department National Security Language Initiative for Youth (2012).}
 
 \cvsection{Presentations}
 
@@ -390,15 +390,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Additional Fellowships and Scholarships}
 
-\cvitem{2022}{Oskar Morgenstern Fellowship, Mercatus Center at George Mason University\\ Tufts Institute for the Environment Fellowship, Tufts University\\ Transforming Ecology Education Biodiversity Faculty Mentoring Network, Ecological Society of America \& QUBES Hub}
-
-\cvitem{2021}{Oskar Morgenstern Fellowship, Mercatus Center at George Mason University\\ Humane Studies Fellowship, Institute for Humane Studies}
-
-\cvitem{2020}{Loewy-Mohonk Preserve Liaison Fellowship, Mohonk Preserve and Loewy Family Foundation\\ FUNding Friday, Earth Science Information Partners Lab Funding\\ Dan Searle Fellow, Institute for Humane Studies\\ Graduate Supplemental Scholarship, George Mason University\\ American Alpine Club Research Grant\\ Don Lavoie Fellowship, Mercatus Center at George Mason University\\ Global Discovery Scholarship, George Mason University\\ Museum Computer Network Scholar, MCN and Kress Foundation}
-
-\cvitem{2019}{Data Stewardship Community Fellow (Returning), Earth Science Information Partners\\ Environmental Data Initiative Summer Fellow, EDI and Mohonk Preserve\\ Frédéric Bastiat Research Sequence Fellow, Mercatus Center at George Mason University\\ ACTIVATE AI and Search Diversity and Inclusion Scholar, Lucidworks and Salesforce\\ Olami Inspire Online Fellow, Olami\\ Science Ambassador, Science Gateways Community Institute\\ Ryan Kelley Memorial Research Fellowship, International Women's Fishing Association Scholarship Trust}
-
-\cvitem{2018}{Data Stewardship and Research Object Citation Community Fellow, Earth Science Information Partners\\ Post-Baccalaureate Internship, Harvard T.H. Chan School of Public Health, Department of Biostatistics\\ Frédéric Bastiat Fellow, Mercatus Center at George Mason University\\ Undergraduate Research Scholars Program, George Mason University\\ Kennedy Research Fellowship, David M. Kennedy Center for International Studies\\ Ridge to Reef Summer Trainee, Climate and Life Summer Institute, UC Davis and NSF\\ Ocean Discovery Fellowship, MIT Media Lab and All Hands on Deck}
+{\small Oskar Morgenstern Fellowship (2022); Tufts Institute for the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021); Loewy-Mohonk Preserve Liaison Fellowship (2020); FUNding Friday (2020); Dan Searle Fellow (2020); Graduate Supplemental Scholarship (2020); American Alpine Club Research Grant (2020); Don Lavoie Fellowship (2020); Global Discovery Scholarship (2020); Museum Computer Network Scholar (2020); Data Stewardship Community Fellow (Returning) (2019); Environmental Data Initiative Summer Fellow (2019); Frédéric Bastiat Research Sequence Fellow (2019); ACTIVATE AI and Search Diversity and Inclusion Scholar (2019); Olami Inspire Online Fellow (2019); Science Ambassador (2019); Ryan Kelley Memorial Research Fellowship (2019); Data Stewardship and Research Object Citation Community Fellow (2018); Post-Baccalaureate Internship (2018); Frédéric Bastiat Fellow (2018); Undergraduate Research Scholars Program (2018); Kennedy Research Fellowship (2018); Ridge to Reef Summer Trainee (2018); Ocean Discovery Fellowship (2018).\par}
 
 \cvsection{Professional Development}
 

@@ -1,0 +1,13 @@
+---
+title: "News archive"
+listing:
+  contents: news-archive
+  sort: "date desc"
+  type: table
+  fields: [date, title]
+  date-format: "MMM YYYY"
+  sort-ui: false
+  filter-ui: false
+---
+
+Updates from 2018–2022, from my M.S. and early Ph.D. years.

@@ -1,0 +1,10 @@
+---
+aliases:
+- "/news/mcn/"
+- "/post/MCN/"
+title: Museum Cultural Network Scholar
+date: '2020-07-26'
+image: featured.png
+---
+
+I just found out I was selected as a Museum Computer Network Scholar! I'll be writing about how  citizen science can not only improve visitor experiences and engagement but can also support institutional research and the stewardship of digital resources. Can't wait!

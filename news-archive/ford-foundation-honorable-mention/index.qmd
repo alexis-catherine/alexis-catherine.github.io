@@ -1,0 +1,12 @@
+---
+aliases:
+- "/news/ford-foundation-honorable-mention/"
+- "/post/Honorable%20Mention%20Ford%20Foundation/"
+title: Ford Predoctoral Foundation Honorable Mention
+date: '2022-08-12'
+categories:
+- Media Coverage
+image: featured.jpg
+---
+
+I was honored to be an honorable mention for the 2022 Predoctoral Ford Foundation Fellowship. This recognition further motivates my committment to fostering diversity in the sciences both in and out of the classroom.

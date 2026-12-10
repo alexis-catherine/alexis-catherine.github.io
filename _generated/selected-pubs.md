@@ -1,0 +1,4 @@
+- **Garretson, A.**, Blanco-Berdugo, L., Roberts, A., Dumont, B. L. (2026). [Benchmarking Genomic Variant Calling Tools in Inbred Mouse Strains: Recommendations and Considerations](https://doi.org/10.1093/genetics/iyag131). *Genetics 233(3), iyag131*.
+- **Garretson, A.**, Blanco-Berdugo, L., Dumont, B. L. (2024). [Mapping the Global Distribution of Mus musculus: Implications for Evolutionary Genetics](https://doi.org/10.1101/2024.07.09.602589). *bioRxiv* · In revision.
+- **Garretson, A.**, & Dumont, B. L. (2023). [Genetic background shapes the fitness consequences of communal breeding in house mice](https://doi.org/10.1101/2023.02.13.526889). *bioRxiv* · In revision.
+- **Garretson, A.**, Dumont, B. L., Handel, M. A. (2023). [Reproductive genomics of the mouse: implications for human fertility and infertility](https://doi.org/10.1242/dev.201313). *Development 150(4): dev201313*.

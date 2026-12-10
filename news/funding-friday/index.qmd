@@ -1,9 +1,0 @@
----
-aliases:
-- "/post/FUNding-Friday/"
-title: Awarded a FUNding Friday Grant from ESIP
-date: '2020-07-26'
-image: featured.png
----
-
-Improve provenance tracking, return of results, data credit & attribution, and equity through Columba. Identifies citizen scientists to claim their observations across multiple projects and generates list of research outputs enabled by their work. I'm excited to bring this project to life!

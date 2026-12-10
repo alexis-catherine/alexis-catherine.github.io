@@ -10,3 +10,5 @@ listing:
 aliases:
   - /post/
 ---
+
+[Older news (2018–2022) →](archive.qmd)
