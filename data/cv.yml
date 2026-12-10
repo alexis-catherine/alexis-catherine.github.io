@@ -253,51 +253,6 @@ talks:
     title: "Alt text in Twitter job postings: improving the accessibility of digital communications"
     venue: ConsMark 2021, virtual
     date: Oct. 2021
-  - authors: "Garretson, A., Forkner, R."
-    title: Extracting phenology and life history data from digitized specimens
-    venue: 4th Annual Digital Data Conference, Indiana University, virtual
-    date: Jun. 2020
-  - authors: "Garretson, A."
-    title: "Do you see what I see? Harmonizing data from multiple repositories"
-    venue: Ecological Society of America Conference, virtual
-    date: Aug. 2020
-  - authors: "Garretson, A., Cuddy, T.*†, Forkner, R."
-    title: Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs
-    venue: National Conference for Undergraduate Research, virtual
-    date: Jun. 2020
-  - authors: "Garretson, A."
-    title: "Citizen science in the earth sciences: challenges and opportunities (session organizer)"
-    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
-    date: Jan. 2020
-  - authors: "Garretson, A."
-    title: "Do you see what I see? Citizen science data coverage"
-    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
-    date: Jan. 2020
-  - authors: "Garretson, A."
-    title: "The unique challenges of long-term physical collections: an implementation of the data risk matrix at the Mohonk Preserve"
-    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
-    date: Jul. 2019
-  - authors: "Keuler, R.†, Garretson, A., Saunders, T., Erickson, R., St. Andre, N., Grewe, F., Smith, H., Lumbsch, T. H., St. Clair, L. L., Leavitt, S. D."
-    title: Potential role of hybrid speciation in lichen-forming fungi
-    venue: Botany Conference, Tucson, AZ
-    date: Jul. 2019
-  - authors: "Garretson, A."
-    title: Using science gateways in phenological research
-    venue: Science Gateways Community Institute Board, virtual
-    date: Jan. 2019
-  - authors: "Davies, H.†, Garretson, A., Hogan, K., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M."
-    title: Regional-scale analysis of bat-virus associations in tropical Asia to support One Health surveillance
-    venue: 55th Annual Meeting, Association of Tropical Biology and Conservation, Sarawak, Malaysia
-    date: Jul. 2018
-  - authors: "Garretson, A."
-    title: Effects of gestational age and birth weight on neurodevelopmental and psychiatric outcomes in adolescents after pediatric cardiac surgery
-    venue: Harvard Pipelines to Biostatistics Symposium, Boston, MA
-    date: Jul. 2018
-  - authors: "Garretson, A."
-    title: "Arctic vegetation: avenues for herbarium-driven research"
-    venue: Arctic Summer College, virtual
-    date: Jul. 2018
-
 posters:
   - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
     title: "Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees"
@@ -375,51 +330,12 @@ posters:
     title: Linking data usage to citizen science observations and observers
     venue: Earth Science Information Partners Winter Meeting
     date: Jan. 2021
-  - authors: "Garretson, A., Forkner, R."
-    title: Digitized herbarium specimens document changes in phenophases and pathogen damage in Eastern United States maples
-    venue: Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual
-    date: Jun. 2020
-  - authors: "Garretson, A., Cuddy, T.*†, Forkner, R."
-    title: Observational biodiversity occurrence data reveal spatiotemporal trends in large milkweed bugs
-    venue: Ecological Society of America Conference and 4th Annual Digital Data Conference, virtual
-    date: Jun. 2020
-  - authors: "Garretson, A., Crerar, L."
-    title: "Agent-based modeling in evolution education: impacts on student understandings of evolutionary processes"
-    venue: Mathematical Biosciences Institute, Evolutionary Dynamics of Cancer, Columbus, OH
-    date: Nov. 2019
-  - authors: "Garretson, A., Blumberg, K., O'Brien, M."
-    title: "Research, reuse, and re-search: harmonizing ecocomDP and Darwin Core"
-    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
-    date: Jul. 2019
-  - authors: "Garretson, A., Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E."
-    title: "Vernal pool amphibian breeding ecology monitoring from 1931 to present: a harmonized historical and ongoing observational ecology dataset"
-    venue: Earth Science Information Partners Summer Meeting, Tacoma, WA
-    date: Jul. 2019
-  - authors: "Garretson, A., Forkner, R."
-    title: "Automated classification of herbarium specimens in phenological research: preliminary results and future directions"
-    venue: Earth Science Information Partners Winter Meeting, Bethesda, MD
-    date: Jan. 2019
-  - authors: "Garretson, A., von Fricken, M."
-    title: Agent-based modeling of tick-borne disease exposure in Mongolian livestock and herders
-    venue: American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA
-    date: Oct. 2018
-  - authors: "Davies, H.†, Garretson, A., Hogan, K., Naimi, F., Vodzak, M., Zimmerman, D., Valitutto, M., Aguirre, A., von Fricken, M."
-    title: Characterizing the risk of bat-borne virus exposure at popular cave destinations in Southeast Asia for prevention and response
-    venue: American Society of Tropical Medicine and Hygiene Annual Meeting, New Orleans, LA
-    date: Oct. 2018
-  - authors: "Garretson, A., Forkner, R."
-    title: Comparison of herbaria-derived measures with direct observation of phenological trends
-    venue: "Ridge to Reef: Climate and Life Summer Institute, Irvine, CA"
-    date: Aug. 2018
-  - authors: "Ullah, O.*†, Frelier, J.M., Garretson, A., Bleich, S.N."
-    title: Fast food pricing in metropolitan areas
-    venue: FACETS Summer Poster Session, Harvard University, Boston, MA
-    date: Jul. 2018
-
 earlier_presentations: >-
-  Six undergraduate talks and ten posters at university, regional, and national
-  undergraduate meetings (2016–2018), on topics including coyote activity, coral
-  disease, phenology, and agent-based modeling in education.
+  Seventeen talks and twenty posters from my undergraduate and M.S. work (2016–2020)
+  at university, regional, national, and international meetings, on topics including
+  coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from
+  herbarium specimens and citizen science data, data harmonization, and agent-based
+  modeling in education.
 
 software:
   - name: pbzarr
