@@ -3,3 +3,10 @@
 .pub-title { font-weight: 600; }
 .pub-authors, .pub-venue { font-size: 0.92em; opacity: 0.85; }
 .pub-year { margin-top: 2rem; border-bottom: none; }
+
+/* Navy accent shared with the CV (#1F4E79 in _cv/cv-preamble.tex). */
+:root { --accent: #1F4E79; }
+body.quarto-dark { --accent: #8DB8E2; }
+h1.title, main h2, main h3, main h4 { color: var(--accent); }
+main h2 { border-bottom: 1px solid var(--accent); padding-bottom: 0.2rem; margin-top: 2.2rem; }
+main a { color: var(--accent); }
