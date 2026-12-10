@@ -7,14 +7,35 @@ title: "Teaching and mentoring"
 **Emerging Leaders in AI**, North American Lead Instructor, Black in AI (2025–present)\
 A graduate preparation program for diverse and historically excluded students.
 
-## Previous
-
-**The Carpentries**, Instructor\
+**The Carpentries**, Data and Software Carpentry Instructor (2020–present)\
 Hands-on workshops teaching programming and data skills to researchers.
 
-**Tufts University**, Graduate Teaching Assistant (2018–2023)\
-Taught bioinformatics and genomics and mentored students in computational biology.
+**Research mentoring, University of Utah** (2025–present)\
+Supervising an undergraduate independent research project analyzing RNA-seq data and
+building analysis pipelines.
 
-**Curriculum development**\
-Developed university data science curricula and published classroom materials, including
-[agent-based modeling of evolutionary systems](https://doi.org/10.24918/cs.2021.35) (*CourseSource*, 2021).
+## Previous teaching
+
+**Computer Vision for Ecology**, Lead Instructor, George Mason University (2020)\
+**Bioinformatics and Data Analysis II**, Teaching Assistant, Brigham Young University (2019)\
+**Introduction to Bioinformatics**, Teaching Assistant, Brigham Young University (2019)\
+**Principles of Biology for Non-Majors**, Teaching Assistant, Brigham Young University (2018)\
+**Applied Ecology**, Learning Assistant, George Mason University (2018)\
+**Foundations of Ecology and Evolution**, Learning Assistant, George Mason University (2017)
+
+## Previous mentoring
+
+- Mentored students from high school to PhD level on projects spanning wild-mouse
+  transposable elements with long-read data (Jackson Laboratory Summer Student Program),
+  phytoplankton data curation, and environmental field research (2019–2022).
+- In summer 2020, organized a remote research internship at George Mason University for
+  14 students to learn data science and complete team research projects, leading to two
+  peer-reviewed publications.
+- Co-founded the Tufts Computational Biology Club (President 2022–2024).
+
+## Curriculum development
+
+Published classroom materials, including
+[agent-based modeling of evolutionary systems](https://doi.org/10.24918/cs.2021.35)
+(*CourseSource*, 2021) and lab exercises for George Mason University's Biology 308
+laboratory manual.

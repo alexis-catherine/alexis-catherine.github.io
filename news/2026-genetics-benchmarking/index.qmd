@@ -1,0 +1,11 @@
+---
+title: "Paper in Genetics: benchmarking variant callers in inbred mice"
+date: 2026-09-01
+image: /images/news-publication.png
+categories: [Publications]
+---
+
+Our paper benchmarking genomic variant calling tools in inbred mouse strains is out in
+*Genetics*, with practical recommendations for choosing and tuning variant callers.
+
+[Read it in *Genetics*](https://doi.org/10.1093/genetics/iyag131)

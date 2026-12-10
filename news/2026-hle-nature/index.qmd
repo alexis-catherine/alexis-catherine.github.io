@@ -1,0 +1,12 @@
+---
+title: "Humanity's Last Exam published in Nature"
+date: 2026-01-22
+image: /images/news-publication.png
+categories: [Publications]
+---
+
+Humanity's Last Exam, a benchmark of expert-level academic questions for assessing AI
+capabilities, is now published in *Nature*. I contributed as part of the HLE Contributors
+Consortium.
+
+[Read it in *Nature*](https://doi.org/10.1038/s41586-025-09962-4)

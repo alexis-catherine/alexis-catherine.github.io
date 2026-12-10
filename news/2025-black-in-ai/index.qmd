@@ -1,0 +1,9 @@
+---
+title: "North American Lead Instructor for Black in AI's Emerging Leaders in AI"
+date: 2025-09-01
+image: /images/news-teaching.png
+categories: [Teaching]
+---
+
+I'm serving as North American Lead Instructor for Emerging Leaders in AI, Black in AI's
+graduate preparation program for diverse and historically excluded students.

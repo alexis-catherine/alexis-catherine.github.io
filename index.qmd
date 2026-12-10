@@ -1,7 +1,7 @@
 ---
 title: "Alexis Garretson"
 subtitle: "Cancer predisposition · Statistical genetics · University of Utah"
-description: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
+description-meta: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
 pagetitle: "Cancer genetics, University of Utah"
 image: images/avatar.jpg
 about:
@@ -24,9 +24,11 @@ listing:
   id: recent-news
   contents: news
   sort: "date desc"
-  type: table
-  fields: [date, title]
-  max-items: 5
+  type: grid
+  grid-columns: 2
+  fields: [image, date, title, categories]
+  image-placeholder: images/avatar.jpg
+  max-items: 6
   sort-ui: false
   filter-ui: false
   date-format: "MMM YYYY"
@@ -44,7 +46,7 @@ I completed my PhD in Mammalian Genetics in 2025 at The Jackson Laboratory and T
 University with [Dr. Beth Dumont](https://www.jax.org/research-and-faculty/research-labs/the-dumont-lab),
 with a dissertation on *The Genetic Architecture of Fertility and Germline Mutation Rates
 in Laboratory Mice*. I also lead instruction for Black in AI's Emerging Leaders in AI
-program in North America.
+program in North America and teach workshops as a Carpentries instructor.
 
 ## Positions
 

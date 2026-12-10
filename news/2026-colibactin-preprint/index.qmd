@@ -1,0 +1,12 @@
+---
+title: "Preprint: colibactin-associated mutations in the human colon"
+date: 2026-04-13
+image: /images/news-publication.png
+categories: [Publications, Cancer]
+---
+
+New preprint led by Hiatt and colleagues in the Quinlan Lab: colibactin-associated mutations in the
+human colon appear to reflect anatomy and early exposure rather than oncogenesis.
+This work is part of my focus on how exposures and inherited background shape cancer risk.
+
+[Read it on medRxiv](https://doi.org/10.64898/2026.04.13.26350783)

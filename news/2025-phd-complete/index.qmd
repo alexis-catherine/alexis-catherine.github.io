@@ -1,0 +1,13 @@
+---
+title: "PhD in Mammalian Genetics completed"
+date: 2025-06-01
+image: /images/news-milestone.png
+categories: [Milestones]
+---
+
+I completed my PhD in Mammalian Genetics through The Jackson Laboratory and Tufts
+University, advised by Dr. Beth Dumont. My dissertation, *The Genetic Architecture of
+Fertility and Germline Mutation Rates in Laboratory Mice*, is
+[available on ProQuest](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1).
+Thank you to my committee: Drs. Gary Churchill (Chair), Lenore Cowen, Mary Ann Handel,
+Elissa Chesler, and Steve Munger.
