@@ -266,13 +266,9 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.} Alt text in Twitter job postings is an underutilized tool to support accessibility. \textit{American Public Health Association Disability Section Twitter Conference, virtual.} Sep. 2021.
 
-\item Silarszka, R.*\textsuperscript{\dag}, Cahill, M.*\textsuperscript{\dag}, Griffin, L.*\textsuperscript{\dag}, \textbf{Garretson, A.}, Mohney, S.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. Land use and basin characteristics associated with the occurrence of invasive vegetation in the Hudson River Valley, New York. \textit{National Conference for Undergraduate Research, virtual.} Apr. 2021.
-
-\item \textbf{Garretson, A.} Linking data usage to citizen science observations and observers. \textit{Earth Science Information Partners Winter Meeting.} Jan. 2021.
-
 \end{enumerate}
 
-\cvnote{Seventeen talks and twenty posters from my undergraduate and M.S. work (2016--2020) at university, regional, national, and international meetings, on topics including coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from herbarium specimens and citizen science data, data harmonization, and agent-based modeling in education.}
+\cvnote{Seventeen talks and twenty-two posters from my undergraduate and M.S. work (2016--2021) at university, regional, national, and international meetings, on topics including coyote activity, coral disease, bat- and tick-borne disease ecology, phenology from herbarium specimens and citizen science data, invasive riparian plants, data harmonization, and agent-based modeling in education.}
 
 \cvsection{Teaching}
 
