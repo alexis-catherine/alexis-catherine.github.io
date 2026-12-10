@@ -474,6 +474,10 @@ curricula:
 
 # "who" appears on the PDF CV; "role" (no names) appears on the website.
 mentoring:
+  - who: Keith Oshima, Ph.D. rotation student, University of Utah (Quinlan Lab)
+    role: Ph.D. rotation student, Quinlan Lab, University of Utah
+    when: "2026"
+    what: Rotation project on aging and DNA methylation.
   - who: DK Lee, B.S. student, University of Utah
     role: Undergraduate researcher, University of Utah
     when: 2025–2026

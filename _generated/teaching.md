@@ -17,6 +17,7 @@ Hands-on workshops teaching programming and data skills to researchers.
 
 ## Mentoring
 
+- **Ph.D. rotation student, Quinlan Lab, University of Utah** (2026). Rotation project on aging and DNA methylation.
 - **Undergraduate researcher, University of Utah** (2025–2026). Independent research project analyzing RNA-seq data and developing analysis pipelines.
 - **M.S. student, University of New England** (Fall 2022). Capstone project analyzing marine debris data.
 - **Undergraduate summer student, The Jackson Laboratory** (Summer 2022). Jackson Laboratory Summer Student Program; wild-mouse transposable elements from long-read data.
