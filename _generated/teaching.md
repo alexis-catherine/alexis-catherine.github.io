@@ -22,7 +22,7 @@ Hands-on workshops teaching programming and data skills to researchers.
 - **M.S. student, University of New England** (Fall 2022). Capstone project analyzing marine debris data.
 - **Undergraduate summer student, The Jackson Laboratory** (Summer 2022). Jackson Laboratory Summer Student Program; wild-mouse transposable elements from long-read data.
 - **Ph.D. student, UC Santa Barbara** (Summer 2022). Environmental Data Initiative summer fellowship curating phytoplankton data.
-- **AmeriCorps Environmental Steward** (Summer 2022). Environmental field research and volunteer management.
+- **AmeriCorps Environmental Steward** (2022). Environmental field research and volunteer management.
 - **Two high school students** (Summer 2022). Field data collection and management projects on marine microplastics and phytoplankton.
 - **Virtual summer research internship, George Mason University (organizer, 14 students)** (Summer 2020). Organized a remote research internship during the COVID-19 pandemic in which students learned data science and completed team projects (amphibian ecology, ethnobotany, water quality, air quality, machine learning), leading to two peer-reviewed publications.
 - **Undergraduate researcher, George Mason University** (Fall 2019). Federal work-study research in data collection and statistical analysis in R and Python.

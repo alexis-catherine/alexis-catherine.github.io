@@ -358,7 +358,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{Summer 2022}{\textbf{Michael Maniscalco, Ph.D. student, UC Santa Barbara}\\ \small Environmental Data Initiative summer fellowship curating phytoplankton data.}
 
-\cvitem{Summer 2022}{\textbf{Nathan Dorn, AmeriCorps Environmental Steward}\\ \small Environmental field research and volunteer management.}
+\cvitem{2022}{\textbf{Nathan Dorn, AmeriCorps Environmental Steward}\\ \small Environmental field research and volunteer management.}
 
 \cvitem{Summer 2022}{\textbf{Charlie Bourne and Harper Hollister Fremont-Smith, high school students}\\ \small Field data collection and management projects on marine microplastics and phytoplankton.}
 
