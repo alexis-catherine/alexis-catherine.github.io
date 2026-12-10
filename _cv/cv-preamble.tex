@@ -25,6 +25,8 @@
 \newcommand{\cvitem}[2]{%
   \par\begingroup\interlinepenalty=10000\noindent\hangindent=\cvyearwidth\hangafter=1%
   \makebox[\cvyearwidth][l]{\color{black!65}#1}#2\par\endgroup\vspace{0.55ex}}
+% An undated entry: full width, no year column
+\newcommand{\cvplain}[1]{\par\noindent{\raggedright #1\par}\vspace{0.55ex}}
 \newcommand{\cvnote}[1]{\par\vspace{0.3ex}{\small\color{black!70}#1}\par\vspace{0.6ex}}
 
 \widowpenalty=3000\clubpenalty=3000

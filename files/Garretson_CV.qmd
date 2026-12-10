@@ -178,11 +178,11 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Software and Methods}
 
-\cvitem{}{\textbf{pbzarr}. Cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R. bioRxiv (2026). \href{https://doi.org/10.64898/2026.11.16.767130}{https://doi.org/10.64898/2026.11.16.767130}}
+\cvplain{\textbf{pbzarr}. Cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R. bioRxiv (2026). \href{https://doi.org/10.64898/2026.11.16.767130}{doi:10.64898/2026.11.16.767130}}
 
-\cvitem{}{\textbf{Variant-calling benchmarks for inbred mice}. Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains. \textbf{Garretson, A.}, et al. Genetics (2026). \href{https://doi.org/10.1093/genetics/iyag131}{https://doi.org/10.1093/genetics/iyag131}}
+\cvplain{\textbf{Variant-calling benchmarks for inbred mice}. Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains. \textbf{Garretson, A.}, et al. Genetics (2026). \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}}
 
-\cvitem{}{\textbf{Code}. Analysis pipelines and tools.  \href{https://github.com/alexis-catherine}{https://github.com/alexis-catherine}}
+\cvplain{\textbf{Code}. Analysis pipelines and tools.  \href{https://github.com/alexis-catherine}{github.com/alexis-catherine}}
 
 \cvsection{Presentations}
 
@@ -190,7 +190,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsubsection{Session chair}
 
-\cvitem{}{Complex Traits and Evolution. The Allied Genetics Conference, Washington, DC. March 2024.}
+\cvplain{Complex Traits and Evolution. The Allied Genetics Conference, Washington, DC. March 2024.}
 
 \cvsubsection{Invited and contributed talks}
 

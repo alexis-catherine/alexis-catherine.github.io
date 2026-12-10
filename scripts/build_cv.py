@@ -35,6 +35,12 @@ def end(s):
     s = s.rstrip()
     return s if s.rstrip("}").endswith((".", "?", "!")) else s + "."
 
+def short_link(url):
+    doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", url)
+    if doi != url:
+        return link_tex(url, "doi:" + doi)
+    return link_tex(url, re.sub(r"^https?://(www\.)?", "", url))
+
 def item(years, body):
     return r"\cvitem{%s}{%s}" % (tex(years), body)
 
@@ -108,14 +114,14 @@ for label, sec in groups:
 
 A(r"\cvsection{Software and Methods}")
 for s in cv["software"]:
-    A(item("", r"\textbf{%s}. %s %s %s" % (tex(s["name"]), tex(s["description"]), me_tex(s.get("ref", "")),
-          link_tex(s["link"]) if s.get("link") else "")))
+    A(r"\cvplain{%s}" % (r"\textbf{%s}. %s %s %s" % (tex(s["name"]), tex(s["description"]), me_tex(s.get("ref", "")),
+          short_link(s["link"]) if s.get("link") else "")))
 
 A(r"\cvsection{Presentations}")
 A(r"\cvnote{\dag: presenting author, if not me. *: student.}")
 A(r"\cvsubsection{Session chair}")
 for s in cv["session_chair"]:
-    A(item("", tex(s)))
+    A(r"\cvplain{%s}" % tex(s))
 for label, key in [("Invited and contributed talks", "talks"), ("Posters", "posters")]:
     A(r"\cvsubsection{%s}" % label)
     A(r"\begin{enumerate}[label=\arabic*.]")
