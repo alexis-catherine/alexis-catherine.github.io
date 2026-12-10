@@ -84,60 +84,60 @@ funding:
     title: NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)
     org: "The role of germline mutation rates in reproductive decline and infertility"
   - years: "2022–2025"
-    title: Computational & Data Science Fellowship ($45,000)
+    title: Computational & Data Science Fellowship
     org: ACM Special Interest Group on High-Performance Computing (SIGHPC)
   - years: "2019–2024"
     title: NSF Graduate Research Fellowship
     org: "Using Deep Learning & Computer Vision in the Phenological Classification of Digitized Herbarium Specimens"
   - years: "2024"
-    title: Traineeship in Advanced Data Analysis ($10,000)
+    title: Traineeship in Advanced Data Analysis
     org: AIM-AHEAD and NIH NCATS
   - years: "2023"
-    title: Robert G. Raskin Scholarship ($5,000)
+    title: Robert G. Raskin Scholarship
     org: Earth Science Information Partners
   - years: "2022"
-    title: Dean's Fellow ($40,000)
+    title: Dean's Fellow
     org: Tufts Graduate School of Biomedical Sciences
 
 # Shown on the CV only. Grouped by year.
 other_fellowships:
   - year: "2022"
     items:
-      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University ($2,500)
-      - Tufts Institute for the Environment Fellowship, Tufts University ($2,500)
-      - Transforming Ecology Education Biodiversity Faculty Mentoring Network, Ecological Society of America & QUBES Hub ($1,000)
+      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University
+      - Tufts Institute for the Environment Fellowship, Tufts University
+      - Transforming Ecology Education Biodiversity Faculty Mentoring Network, Ecological Society of America & QUBES Hub
   - year: "2021"
     items:
-      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University ($2,500)
-      - Humane Studies Fellowship, Institute for Humane Studies ($4,000)
+      - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University
+      - Humane Studies Fellowship, Institute for Humane Studies
   - year: "2020"
     items:
-      - Loewy-Mohonk Preserve Liaison Fellowship, Mohonk Preserve and Loewy Family Foundation ($7,000)
-      - FUNding Friday, Earth Science Information Partners Lab Funding ($3,000)
-      - Dan Searle Fellow, Institute for Humane Studies ($3,000)
-      - Graduate Supplemental Scholarship, George Mason University ($2,500)
-      - American Alpine Club Research Grant ($1,500)
-      - Don Lavoie Fellowship, Mercatus Center at George Mason University ($1,250)
-      - Global Discovery Scholarship, George Mason University ($1,100)
-      - Museum Computer Network Scholar, MCN and Kress Foundation ($800)
+      - Loewy-Mohonk Preserve Liaison Fellowship, Mohonk Preserve and Loewy Family Foundation
+      - FUNding Friday, Earth Science Information Partners Lab Funding
+      - Dan Searle Fellow, Institute for Humane Studies
+      - Graduate Supplemental Scholarship, George Mason University
+      - American Alpine Club Research Grant
+      - Don Lavoie Fellowship, Mercatus Center at George Mason University
+      - Global Discovery Scholarship, George Mason University
+      - Museum Computer Network Scholar, MCN and Kress Foundation
   - year: "2019"
     items:
-      - Data Stewardship Community Fellow (Returning), Earth Science Information Partners ($6,000)
-      - Environmental Data Initiative Summer Fellow, EDI and Mohonk Preserve ($5,000)
-      - Frédéric Bastiat Research Sequence Fellow, Mercatus Center at George Mason University ($5,000)
-      - ACTIVATE AI and Search Diversity and Inclusion Scholar, Lucidworks and Salesforce ($2,595)
-      - Olami Inspire Online Fellow, Olami ($1,700)
-      - Science Ambassador, Science Gateways Community Institute ($1,500)
-      - Ryan Kelley Memorial Research Fellowship, International Women's Fishing Association Scholarship Trust ($1,000)
+      - Data Stewardship Community Fellow (Returning), Earth Science Information Partners
+      - Environmental Data Initiative Summer Fellow, EDI and Mohonk Preserve
+      - Frédéric Bastiat Research Sequence Fellow, Mercatus Center at George Mason University
+      - ACTIVATE AI and Search Diversity and Inclusion Scholar, Lucidworks and Salesforce
+      - Olami Inspire Online Fellow, Olami
+      - Science Ambassador, Science Gateways Community Institute
+      - Ryan Kelley Memorial Research Fellowship, International Women's Fishing Association Scholarship Trust
   - year: "2018"
     items:
-      - Data Stewardship and Research Object Citation Community Fellow, Earth Science Information Partners ($5,000)
-      - Post-Baccalaureate Internship, Harvard T.H. Chan School of Public Health, Department of Biostatistics ($5,100)
-      - Frédéric Bastiat Fellow, Mercatus Center at George Mason University ($5,000)
-      - Undergraduate Research Scholars Program, George Mason University ($1,500)
-      - Kennedy Research Fellowship, David M. Kennedy Center for International Studies ($1,000)
-      - Ridge to Reef Summer Trainee, Climate and Life Summer Institute, UC Davis and NSF ($850)
-      - Ocean Discovery Fellowship, MIT Media Lab and All Hands on Deck ($750)
+      - Data Stewardship and Research Object Citation Community Fellow, Earth Science Information Partners
+      - Post-Baccalaureate Internship, Harvard T.H. Chan School of Public Health, Department of Biostatistics
+      - Frédéric Bastiat Fellow, Mercatus Center at George Mason University
+      - Undergraduate Research Scholars Program, George Mason University
+      - Kennedy Research Fellowship, David M. Kennedy Center for International Studies
+      - Ridge to Reef Summer Trainee, Climate and Life Summer Institute, UC Davis and NSF
+      - Ocean Discovery Fellowship, MIT Media Lab and All Hands on Deck
 
 awards:
   - year: "2026"
@@ -151,14 +151,14 @@ awards:
     items:
       - Outstanding Data Analysis and Communication Award (Individual), AIM-AHEAD and NIH NCATS
       - Outstanding Visual Presentation Award (Team), AIM-AHEAD and NIH NCATS
-      - NSF Rising Scientist Award, The Allied Genetics Conference ($1,950)
-      - Trainee Travel Scholarship, International Mammalian Genome Society ($1,200)
-      - Student Enrichment Fund Travel Award, Tufts Graduate School of Biomedical Sciences ($1,000)
+      - NSF Rising Scientist Award, The Allied Genetics Conference
+      - Trainee Travel Scholarship, International Mammalian Genome Society
+      - Student Enrichment Fund Travel Award, Tufts Graduate School of Biomedical Sciences
   - year: "2023"
     items:
-      - Top Oral Presentation Award, The Jackson Laboratory Scientific Symposium ($500)
-      - Trainee Travel Scholarship, International Mammalian Genome Society ($1,200)
-      - JAX Trainee Travel Award, The Jackson Laboratory ($500)
+      - Top Oral Presentation Award, The Jackson Laboratory Scientific Symposium
+      - Trainee Travel Scholarship, International Mammalian Genome Society
+      - JAX Trainee Travel Award, The Jackson Laboratory
   - year: "2022"
     items:
       - Honorable Mention, Ford Foundation Predoctoral Fellowship
@@ -176,8 +176,8 @@ awards:
       - Community Science Fellow, Science, Policy, and Engagement Cohort
   - year: "2019"
     items:
-      - Attendance Funding, Evolutionary Dynamics of Cancer, Mathematical Biosciences Institute and NISS ($375)
-      - Attendance Funding, American Geophysical Union 2019, ESIP Data Stewardship Committee ($2,000)
+      - Attendance Funding, Evolutionary Dynamics of Cancer, Mathematical Biosciences Institute and NISS
+      - Attendance Funding, American Geophysical Union 2019, ESIP Data Stewardship Committee
   - year: "2018"
     items:
       - Science Alliance Leadership Training Fellow, New York Academy of Sciences

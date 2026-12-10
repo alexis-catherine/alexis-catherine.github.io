@@ -1,7 +1,7 @@
 **2026–present** · T32 Genomic Medicine Training Program Fellowship\
 **2024–2028** · NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)\
-**2022–2025** · Computational & Data Science Fellowship ($45,000)\
+**2022–2025** · Computational & Data Science Fellowship\
 **2019–2024** · NSF Graduate Research Fellowship\
-**2024** · Traineeship in Advanced Data Analysis ($10,000)\
-**2023** · Robert G. Raskin Scholarship ($5,000)\
-**2022** · Dean's Fellow ($40,000)
+**2024** · Traineeship in Advanced Data Analysis\
+**2023** · Robert G. Raskin Scholarship\
+**2022** · Dean's Fellow
