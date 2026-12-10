@@ -3,6 +3,42 @@ title: "Research"
 description: "Statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
 ---
 
+## Current projects
+
+### Genetics of stillbirth: Utah AI Moonshot
+
+Can we forecast stillbirth risk for an individual pregnancy before it is too late to act?
+I am project lead on this Utah AI Moonshot Award (PI: Aaron Quinlan, 2026–2028), with the
+University of Utah's Stillbirth Center of Excellence and Renew Biotechnologies. We are building
+an explainable model that combines maternal and fetal genomes, Utah Population Database records,
+and air-quality data, along with a clinical decision-support prototype. The project began in 2026.
+
+### Heritability of germline mutagenesis in pedigrees
+
+Do families differ in how quickly their genomes mutate, and is that difference inherited?
+I lead the statistical genetics analysis of germline mutation across 40 large four-generation
+pedigrees, estimating how much of the variation in mutation rate is heritable. Because the
+same processes that protect the germline also guard against cancer, this work asks whether
+genome instability runs in families. I presented it at Mutations in Time and Space and SMBE
+in 2026, and the manuscript is in preparation.
+
+### Compositional methods for blood and aging
+
+Many aging-related genomic traits are measured in whole blood, whose mix of cell types
+shifts with age and health. I am developing Bayesian multivariate mixed models that treat
+cell-type composition as a compositional trait, so that heritable aging signals can be
+separated from changes in blood makeup in multigenerational pedigrees. These methods matter
+for any blood-based measure of aging or cancer risk, and I presented them at Probabilistic
+Modeling in Genomics and PEQG in 2026.
+
+### Fertility, women's health, and reproductive aging in pedigrees
+
+Why does reproductive function decline at different ages in different families, and how
+does that decline relate to health later in life? I am using large pedigrees to estimate
+the heritability of fertility and reproductive aging and to connect them to germline
+mutation and other aging traits. This work builds on my NICHD Loan Repayment Program award
+on germline mutation rates in reproductive decline, and is in early stages.
+
 ## Vision
 
 I use **statistical genetics in pedigrees** to study **cancer predisposition**, and how it
