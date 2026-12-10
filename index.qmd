@@ -33,9 +33,8 @@ listing:
   date-format: "MMM YYYY"
 ---
 
-I am a statistical geneticist. I use **statistical genetics in pedigrees** to study how
-genome stability, gene-environment interactions, and cancer predisposition connect to aging
-conditions including cancers and fertility. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
+I am a statistical geneticist studying how genome stability and gene-environment
+interactions shape reproductive decline and cancer risk across the lifespan. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
 the University of Utah in [Aaron Quinlan's lab](http://quinlanlab.org/), and a T32 Fellow
 in Genomic Medicine. My work moves from genetically diverse mouse populations to large
 human families, and includes building the computational tools to analyze them at scale.
