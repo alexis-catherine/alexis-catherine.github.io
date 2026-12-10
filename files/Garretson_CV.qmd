@@ -30,11 +30,11 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Education}
 
-\cvitem{2025}{\textbf{Ph.D., Mammalian Genetics}\\ The Jackson Laboratory, Bar Harbor, ME, and Tufts University, Boston, MA\\ \small Advisor: Dr. Beth Dumont. Committee: Dr. Gary Churchill (Chair), Dr. Lenore Cowen, Dr. Mary Ann Handel, Dr. Elissa Chesler, Dr. Steve Munger.\\ Thesis: The Genetic Architecture of Fertility and Germline Mutation Rates in Laboratory Mice.}
+\cvitem{2025}{\textbf{Ph.D., Mammalian Genetics}\\ The Jackson Laboratory, Bar Harbor, ME, and Tufts University, Boston, MA\\ \small Advisor: Dr. Beth Dumont.\\ Committee: Dr. Gary Churchill (Chair), Dr. Lenore Cowen, Dr. Mary Ann Handel, Dr. Elissa Chesler, Dr. Steve Munger.\\ Thesis: The Genetic Architecture of Fertility and Germline Mutation Rates in Laboratory Mice.}
 
-\cvitem{2020}{\textbf{M.S., Biology (Evolutionary Biology)}\\ George Mason University, Fairfax, VA\\ \small Advisor: Dr. Rebecca Forkner. Committee: Dr. Rebecca Dikow, Dr. Lorelei Crerar.\\ Thesis: Identifying and Projecting Novel and Long-Term Phenological Trends: Integrating Heterogeneous Data Sources.}
+\cvitem{2020}{\textbf{M.S., Biology (Evolutionary Biology)}\\ George Mason University, Fairfax, VA\\ \small Advisor: Dr. Rebecca Forkner.\\ Committee: Dr. Rebecca Dikow, Dr. Lorelei Crerar.\\ Thesis: Identifying and Projecting Novel and Long-Term Phenological Trends: Integrating Heterogeneous Data Sources.}
 
-\cvitem{2018}{\textbf{B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major}\\ George Mason University, Fairfax, VA\\ \small Minors: Economics, Public Health, and Applied Global Conservation. Advisor: Dr. Michael von Fricken.\\ Thesis: Agent-Based Modeling of Tick-Borne Diseases in Mongolian Livestock and Herding Communities.}
+\cvitem{2018}{\textbf{B.S., Biology (Environmental and Conservation Biology), cum laude with Honors in the Major}\\ George Mason University, Fairfax, VA\\ \small Minors: Economics, Public Health, and Applied Global Conservation.\\ Advisor: Dr. Michael von Fricken.\\ Thesis: Agent-Based Modeling of Tick-Borne Diseases in Mongolian Livestock and Herding Communities.}
 
 \cvsection{External Study and Training}
 
