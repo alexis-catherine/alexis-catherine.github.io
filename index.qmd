@@ -41,8 +41,7 @@ interactions shape reproductive decline and cancer risk across the lifespan. I u
 human pedigrees and genetically diverse animal models to connect inherited variation to
 these outcomes. I am a Postdoctoral Research Fellow in the Department of Human Genetics at
 the University of Utah in [Aaron Quinlan's lab](http://quinlanlab.org/), and a T32 Fellow
-in Genomic Medicine. I also build computational tools to analyze
-genomic data at cohort scale.
+in Genomic Medicine. I also am developing and contributing to computational tools to analyze data at cohort scale.
 [More about my research →](research.qmd)
 
 I completed my PhD in Mammalian Genetics in 2025 at The Jackson Laboratory and Tufts
