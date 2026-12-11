@@ -3,9 +3,8 @@
 # Add "selected: true" to feature a paper in Selected publications on the home page.
 # HOW TO ADD A PAPER: copy any entry below, paste it, and edit the fields.
 # section: one of "Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"
-# topic (optional, Earlier work only): "Environmental health" or "Reproductive biology".
+# topic (optional, Earlier work only): "Environmental health".
 #   Earlier papers without a topic are listed under "Ecology, community science, and collections".
-# cv_section (optional): put the paper in a different CV group than its web section.
 # The page groups by section and sorts by year automatically.
 
 # ---- Preprints and in revision ----
@@ -129,9 +128,7 @@
   year: 2023
   venue: "Development 150(4): dev201313"
   link: https://doi.org/10.1242/dev.201313
-  section: Earlier work and collaborations
-  cv_section: Genetics and genomics
-  topic: Reproductive biology
+  section: Genetics and genomics
   selected: true
 - title: "Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus"
   authors: "Garretson, A., Cuddy, T.*, Duffy, A., Forkner, R."

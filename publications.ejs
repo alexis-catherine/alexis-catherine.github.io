@@ -1,5 +1,5 @@
 <% const sections = ["Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"]; %>
-<% const topics = ["Environmental health", "Reproductive biology", "Ecology, community science, and collections"]; %>
+<% const topics = ["Environmental health", "Ecology, community science, and collections"]; %>
 <% const pubItem = (item) => { %>
   <li <%= metadataAttrs(item) %>>
     <span class="pub-title"><% if (item.link) { %><a href="<%- item.link %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></span><br>

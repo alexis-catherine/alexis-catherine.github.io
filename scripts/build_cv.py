@@ -58,7 +58,7 @@ def pub_tex(p):
     return " ".join(x for x in parts if x)
 
 def by_section(name):
-    return sorted([p for p in pubs if p.get("cv_section", p.get("section")) == name], key=lambda p: -int(p.get("year") or 0))
+    return sorted([p for p in pubs if p.get("section") == name], key=lambda p: -int(p.get("year") or 0))
 
 # ---------------------------------------------------------------- the CV
 L = []
