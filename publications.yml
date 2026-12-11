@@ -3,6 +3,8 @@
 # Add "selected: true" to feature a paper in Selected publications on the home page.
 # HOW TO ADD A PAPER: copy any entry below, paste it, and edit the fields.
 # section: one of "Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"
+# topic (optional, Earlier work only): "Environmental health".
+#   Earlier papers without a topic are listed under "Ecology, community science, and collections".
 # The page groups by section and sorts by year automatically.
 
 # ---- Preprints and in revision ----
@@ -105,12 +107,14 @@
   venue: "Maine Policy Review"
   link: https://doi.org/10.53558/znox3244
   section: Earlier work and collaborations
+  topic: Environmental health
 - title: "Examining Potential PFAS Contamination of Private Wells from a High School in Rural Maine"
   authors: "Moran Sosa, L.*, Taylor, A., Garretson, A., Backus, A., Richards, K., Graber, J. H., Hilliard, R. F., & Disney, J. E."
   year: 2024
   venue: "Environmental Health Perspectives 132(12), 127701"
   link: https://doi.org/10.1289/EHP14653
   section: Earlier work and collaborations
+  topic: Environmental health
 - title: "A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water"
   authors: "Taylor, A., Garretson, A., Bieluch, K., Buckman, K., Lust, H., Bailey, C., Farrell, A., Jackson, B., Lincoln, R., Arneson, E., Hall, S., Stanton, B., Disney, J."
   year: 2024
@@ -118,6 +122,7 @@
   link: https://doi.org/10.1289/EHP13421
   pdf: files/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf
   section: Earlier work and collaborations
+  topic: Environmental health
 - title: "Reproductive genomics of the mouse: implications for human fertility and infertility"
   authors: "Garretson, A., Dumont, B. L., Handel, M. A."
   year: 2023

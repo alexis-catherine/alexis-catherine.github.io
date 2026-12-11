@@ -1,13 +1,24 @@
 <% const sections = ["Genetics and genomics", "In the pipeline", "Earlier work and collaborations", "Consortium contributions"]; %>
-<% for (const section of sections) { const its = items.filter(i => (i.section || "Genetics and genomics") === section).sort((a, b) => b.year - a.year); if (!its.length) continue; %>
-<h2 class="pub-section"><%= section %></h2>
-<ul class="pub-list">
-<% for (const item of its) { %>
+<% const topics = ["Environmental health", "Ecology, community science, and collections"]; %>
+<% const pubItem = (item) => { %>
   <li <%= metadataAttrs(item) %>>
     <span class="pub-title"><% if (item.link) { %><a href="<%- item.link %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></span><br>
-    <span class="pub-authors"><% for (const part of (item.authors || '').split(/(Garretson, A\.(?: C\.)?)/)) { if (/^Garretson, A\./.test(part)) { %><strong><%- part %></strong><% } else { %><%- part %><% } } %></span><br>
+    <span class="pub-authors"><% for (const part of (item.authors || '').split(/(Garretson, A\.(?: C\.)?)/)) { if (/^Garretson, A\./.test(part)) { %><strong><%- part %></strong><% } else { %><%- part.replace(/\*/g, "\\*") %><% } } %></span><br>
     <span class="pub-venue"><em><%= item.venue %></em>, <%= item.year %><% if (item.status) { %> · <strong><%= item.status %></strong><% } %></span><% if (item.pdf) { %> · <a href="<%- item.pdf %>">PDF</a><% } %>
   </li>
-<% } %>
+<% }; %>
+<% for (const section of sections) { const its = items.filter(i => (i.section || "Genetics and genomics") === section).sort((a, b) => b.year - a.year); if (!its.length) continue; %>
+<h2 class="pub-section"><%= section %></h2>
+<% if (section === "Earlier work and collaborations") { %>
+<% for (const topic of topics) { const tits = its.filter(i => (i.topic || "Ecology, community science, and collections") === topic); if (!tits.length) continue; %>
+<h3 class="pub-subsection"><%= topic %></h3>
+<ul class="pub-list">
+<% for (const item of tits) pubItem(item); %>
 </ul>
+<% } %>
+<% } else { %>
+<ul class="pub-list">
+<% for (const item of its) pubItem(item); %>
+</ul>
+<% } %>
 <% } %>
