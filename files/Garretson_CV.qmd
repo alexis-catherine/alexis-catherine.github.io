@@ -18,7 +18,7 @@ format:
 
 \cvsection{Current Research}
 
-I am a statistical geneticist studying how genome stability and gene-environment interactions shape reproductive decline and cancer risk across the lifespan, using large multigenerational pedigrees. In the Quinlan Lab I am estimating the heritability of germline mutagenesis across 40 four-generation pedigrees and developing Bayesian models that account for cell-type composition when measuring heritable, aging-related genomic traits. My PhD work mapped the genetic architecture of germline mutation rates and fertility in genetically diverse mice.\par
+I am a statistical geneticist studying how genome stability and gene-environment interactions shape reproductive decline and cancer risk across the lifespan, using large multigenerational pedigrees. In the Quinlan Lab I am estimating the heritability of germline mutagenesis across 40 four-generation pedigrees and developing models that account for cell-type composition when measuring heritable, aging-related genomic traits. My PhD work mapped the genetic architecture of germline mutation rates and fertility in genetically diverse mice.\par
 
 \cvsection{Employment}
 

@@ -23,8 +23,7 @@ in 2026, and the manuscript is in preparation.
 ### Compositional methods for blood and aging
 
 Many aging-related genomic traits are measured in whole blood, whose mix of cell types
-shifts with age and health. I am developing Bayesian generalized linear mixed models for
-compositional data that separate heritable aging signals from changes in blood makeup,
+shifts with age and health. I am developing compositional statistical models that separate heritable aging signals from changes in blood makeup,
 and applying them to the CEPH/Utah pedigrees and to Diversity Outbred mice. I presented this work at
 Probabilistic Modeling in Genomics and PEQG in 2026.
 
