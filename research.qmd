@@ -8,7 +8,7 @@ description: "Statistical genetics in pedigrees to study cancer predisposition, 
 ### Genetics of stillbirth: Utah AI Moonshot
 
 Can we identify the mix of genetic, environmental, and health history that contributes to stillbirth risk?
-I am project lead on this Utah AI Moonshot Award (PI: Aaron Quinlan), awarded in 2026, with the
+I am project lead on this Utah AI Moonshot Award (PI: Aaron Quinlan, 2027–2029; awarded in 2026), with the
 University of Utah's Stillbirth Center of Excellence and Renew Biotechnologies. We are building
 an explainable model that combines maternal and fetal genomes, Utah Population Database records,
 and air-quality data, along with a clinical decision-support prototype. Funding begins in 2027.
