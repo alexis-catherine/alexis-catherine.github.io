@@ -30,6 +30,9 @@ about:
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/alexis-garretson
+    - icon: bluesky
+      text: Bluesky
+      href: https://bsky.app/profile/alexisgarretson.bsky.social
     - icon: people
       text: Quinlan Lab
       href: http://quinlanlab.org/team.html#x-alexis-garretson-bio
