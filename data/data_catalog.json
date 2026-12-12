@@ -576,5 +576,57 @@
     "Occurrence"
    ]
   }
- }
+ },
+ "orcid": [
+  {
+   "title": "Data from \"Examining potential PFAS Contamination of Private Wells from a High School in Rural Maine\"",
+   "year": 2024,
+   "doi": "10.6073/pasta/5932555c7810ca4746a5db5c7529340f",
+   "url": null,
+   "description": "Data from \"Schools as Sources of PFAS Contamination of private wells in Rural Maine communities\" In a community-engaged research project near Mount Desert Island High School in Bar Harbor, Maine, efforts were made to understand potential well contamination. This involved attending public meetings, distributing PFAS drinking water sample kits to homeowners, and collaborating on sample collection protocols. Surface water samples were collected from wetlands adjacent to the school, while drinking water samples were obtained from eight property owners, with careful adherence to sampling procedures to prevent contamination. Samples were analyzed for PFAS content and data are reported here.",
+   "published": 2024,
+   "start": null,
+   "end": null,
+   "publisher_name": "Environmental Data Initiative"
+  },
+  {
+   "title": "Data from “A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water”",
+   "year": 2024,
+   "doi": "10.6073/pasta/f51d09f89902ff4096b5e5d46e50b886",
+   "url": null,
+   "description": "Objectives We have approached the problem of low well water testing rates in Maine and New Hampshire communities by developing the All About Arsenic (AAA) project, which engages secondary school teachers and students as citizen scientists in collecting well water samples for analysis of arsenic and other toxic metals and supports their outreach efforts to their communities. Methods We assessed this project’s public health impact by analyzing student data relative to existing well water quality datasets in both states. In addition, we surveyed private well owners who contributed well water samples to the project to determine the actions taken to mitigate arsenic in well water. Data The data presented here are used in the analyses performed for the publication: \"A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water.” Additional data may be available at: The Anecdata Project Page: https://anecdata.org/projects/view/299 The project website: https://www.allaboutarsenic.org/",
+   "published": 2024,
+   "start": null,
+   "end": null,
+   "publisher_name": "Environmental Data Initiative"
+  },
+  {
+   "title": "Mohonk Preserve Forest Health Monitoring Data",
+   "year": 2022,
+   "doi": "10.15468/3myrkp",
+   "url": null,
+   "description": "In 2018, the Mohonk Preserve’s Daniel Smiley Research Center implemented a long-term research project aimed at inventorying forest vegetation and monitoring forest health. The protocol was adapted from the National Park Service’s Northeast Temperate Network (https://www.nps.gov/im/netn/forest-health.htm). This project monitors the composition and structure of the Mohonk Preserve forests, and collects data for assessing forest soil condition, impacts of white-tailed deer herbivory, and land cover. In 2018, 24 plots were established in four habitat types: Eastern hemlock forest (n = 6), white ash forest (n = 6), historic prescribed burn forest (n = 6), and randomly selected forest (n = 6). In 2021, an additional 14 plots were established in two historic Breeding Bird Survey research areas: Eastern hemlock forest (n = 8) and pitch pine forest (n = 6). All data collection occurred between the months of June through August. Plots are scheduled to be resampled every four years.",
+   "published": 2022,
+   "start": null,
+   "end": null,
+   "publisher_name": "Mohonk Preserve"
+  },
+  {
+   "title": "Mohonk Preserve Stream Water Quality Invasive Species and Macroinvertebrate Sampling in from 2015-Present",
+   "year": 2020,
+   "doi": "10.6073/pasta/068e4a6fa99628c6a01f4a739d5dd2d6",
+   "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.399.2",
+   "description": "The mission of the Mohonk Preserve is to protect the Shawangunk Mountains region and inspire people to care for, enjoy, and explore their natural world. Among these 8,000 acres are the vernal pools, permanent springs, tributaries, Humpo Marsh, and the Humpo Kill, and parts of the Kleine Kill and Coxing Kill watersheds within the Hudson River Drainage Basin. Not only are the areas around the Shawangunks established habitats for New York State (NYS) protected species, including an Audubon-designated Important Bird Area, but the watershed also encapsulates more than one agricultural land use area, as well as Rondout Creek, which is an important waterway for the New York City water supply. A conservation plan must be implemented in these areas in particular, keeping in line with the Mohonk Preserves goal to conserve the Shawangunk region for both humans and the greater ecosystem within it. Recognizing the immediate and long-term conservation needs of the streams in this region by employing volunteer data collection will be a catalyst to the Preserves understanding of which environmental threats of this area should be prioritized. The StreamWatch citizen science program will be the newest addition to an array of volunteer research areas, which include collection of weather data, phenology observations, monitoring of peregrine falcon breeding activities, and monitoring of fall hawk migration. Using concise stream monitoring protocol designed for volunteer safety and maximum data accuracy, StreamWatch will evaluate water quality using an array of parameters. Following thorough observation and assessment (which will include analyzing appearance and smell of the water, shape of the stream, canopy cover, nearby land uses, recent weather, and presence of riparian vegetation including invasive species) water quality will be evaluated by means of temperature, dissolved oxygen, pH, and turbidity measurements, in addition to a macroinvertebrate count. Width and depth will also be measured, being indirect contributors to stream quality. The StreamWatch protocol aims to follow a simple procedure that will yield accurate and useful data from all of these aforementioned parameters in order to confirm relevant needs for riparian buffers, changes in nearby agricultural practices (some of which directly affect portions of the watershed), protection against invasive species, and any other potential solutions to problems these watersheds may be afflicted by presently or in the future. Volunteer involvement in this stream water sampling process will encourage the concept of stewardship among visitors of the preserve, while simultaneously honing in on and pursuing various conservation goals.",
+   "published": 2020,
+   "start": null,
+   "end": null,
+   "publisher_name": "Environmental Data Initiative"
+  },
+  {
+   "title": "Genome-scale data reveal the role of hybridization in lichen-forming fungi",
+   "year": 2019,
+   "doi": "10.1038/s41598-020-58279-x",
+   "url": "https://figshare.com/articles/Genome-scale_data_reveal_the_role_of_hybridization_in_lichen-forming_fungi_Item/11299040/2"
+  }
+ ]
 }
