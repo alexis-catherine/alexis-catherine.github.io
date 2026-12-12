@@ -7,6 +7,9 @@ youtu\.be
 eartharxiv\.org
 linkedin\.com
 scholar\.google\.com
+# Genome Research sends automated checkers to a login page.
+doi\.org/10\.1101/gr\.
+genome\.cshlp\.org
 # Font and script servers the site loads in the background, not real links.
 fonts\.googleapis\.com
 fonts\.gstatic\.com
