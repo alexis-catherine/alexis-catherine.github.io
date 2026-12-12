@@ -44,3 +44,21 @@ It appears automatically on the News page and in "Recent news" on the home page.
 
 Install Quarto and TinyTeX (`quarto install tinytex`) and run `pip install pyyaml`,
 then run `quarto preview` in this folder.
+
+## Broken-link check
+
+On the 1st of every month, GitHub Actions builds the site and checks every link
+("Monthly link check" on the Actions tab; the "Run workflow" button runs it now).
+If anything is broken it opens one issue, "Broken links on the website", assigned to
+me, saying which link failed, which page it is on, and which file to edit. The issue
+updates itself each month and closes itself once everything works. Sites that block
+automated checkers are listed in `.lycheeignore`.
+
+## Visitor stats
+
+The site counts visits with [GoatCounter](https://www.goatcounter.com), which uses no
+cookies and collects no personal data, so no cookie banner is needed. The dashboard is at
+https://alexisgarretson.goatcounter.com and shows pages viewed and where visitors came
+from (Google, Google Scholar, other sites). To see who arrives from a talk, put a link
+with `?ref=` on the slide, e.g. `alexisgarretson.com/?ref=ashg-2027`; it shows up as
+the referrer. To turn stats off, delete the `include-after-body` line in `_quarto.yml`.
