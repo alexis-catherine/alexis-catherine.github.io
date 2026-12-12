@@ -77,8 +77,8 @@ website:
 format:
   html:
     theme:
-      light: cosmo
-      dark: darkly
+      light: [cosmo, fonts.scss]
+      dark: [darkly, fonts.scss]
     css: styles.css
     # Privacy-friendly visitor stats (GoatCounter). Delete this line to turn them off.
     include-after-body: _includes/analytics.html

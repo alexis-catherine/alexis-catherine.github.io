@@ -20,8 +20,10 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
    taken from their first paragraph, so search results show a real snippet.
 7. Removes role="menu" from the mobile navbar toggle button (Quarto sets it,
    but a button that opens a collapse is not a menu).
-8. Adds preconnect hints for Google Fonts, which the Bootstrap themes import
-   from inside their CSS, so the font connection starts earlier.
+8. Speed on phones: preloads the main text font (served from this site, see
+   fonts.scss), lets the Quarto scripts download without holding up the
+   first paint (defer), and keeps the dark-mode stylesheet from blocking the
+   page for visitors in light mode. Nothing changes visually.
 9. Adds the full favicon set (48px+ PNGs, which Google Search needs, an
    Apple touch icon and a web manifest) next to Quarto's favicon.ico link.
 """
@@ -37,9 +39,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site")
 BASE = "https://alexisgarretson.com/"
-FONT_PRECONNECT = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+# Quarto copies the self-hosted fonts named in fonts.scss here.
+FONT_PRELOAD = (
+    '<link rel="preload" href="/site_libs/bootstrap/fonts/source-sans-pro-400.woff2"'
+    ' as="font" type="font/woff2" crossorigin>\n'
 )
 ICON_LINKS = (
     '<link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png">\n'
@@ -143,6 +146,53 @@ def fix_listing_accessibility(html: str) -> str:
     return html
 
 
+# Runs right after the dark-mode <link>s. They start with media="not all", so
+# they download in the background instead of blocking the first paint. Quarto's
+# colour-scheme script (start of <body>) switches sheets on and off through
+# their rel attribute; this puts media back as soon as a dark sheet is switched
+# on, straight away for visitors who chose dark mode, otherwise when they
+# press the toggle.
+DARK_CSS_SCRIPT = """<script>/* dark-css-nonblocking */
+(function () {
+  var dark = false;
+  try { dark = window.localStorage.getItem("quarto-color-scheme") === "alternate"; } catch (e) {}
+  document.querySelectorAll("link.quarto-color-alternate[media='not all']").forEach(function (l) {
+    if (dark) { l.removeAttribute("media"); return; }
+    new MutationObserver(function (changes, obs) {
+      if (l.rel === "stylesheet") { l.removeAttribute("media"); obs.disconnect(); }
+    }).observe(l, { attributes: true, attributeFilter: ["rel"] });
+  });
+})();
+</script>
+"""
+
+
+def speed_up_loading(html: str) -> str:
+    if "source-sans-pro-400.woff2" not in html:
+        html = re.sub(
+            r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + FONT_PRELOAD,
+            html, count=1,
+        )
+    # Quarto puts its scripts in <head> without defer, so the page waits for
+    # all of them before showing anything. Its inline code only uses them
+    # once the page has loaded (DOMContentLoaded), which deferred scripts run
+    # before, in the same order, so defer is safe.
+    html = re.sub(
+        r'<script src="((?:\.\./)*|\./)?site_libs/([^"]+)"></script>',
+        lambda m: f'<script defer src="{m.group(1) or ""}site_libs/{m.group(2)}"></script>',
+        html,
+    )
+    if "dark-css-nonblocking" not in html and 'quarto-color-alternate"' in html:
+        html = re.sub(
+            r'(<link href="[^"]+" rel="stylesheet")( [^>]*class="[^"]*quarto-color-alternate"[^>]*>)',
+            r'\1 media="not all"\2',
+            html,
+        )
+        last = [m.end() for m in re.finditer(r'<link [^>]*quarto-color-alternate[^>]*>\n?', html)][-1]
+        html = html[:last] + DARK_CSS_SCRIPT + html[last:]
+    return html
+
+
 def add_canonical_tags() -> None:
     for path in SITE.rglob("*.html"):
         rel = str(path.relative_to(SITE))
@@ -165,8 +215,7 @@ def add_canonical_tags() -> None:
                 html,
                 count=1,
             )
-        if "fonts.gstatic.com" not in html:
-            html = html.replace("<head>", "<head>\n" + FONT_PRECONNECT, 1)
+        html = speed_up_loading(html)
         if rel == "404.html":
             tag = '<meta name="robots" content="noindex">\n'
         elif 'rel="canonical"' in html:

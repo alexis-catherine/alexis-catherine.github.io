@@ -21,3 +21,10 @@ body.quarto-light .quarto-title .quarto-categories .quarto-category { opacity: 1
 body.quarto-light .quarto-title .quarto-categories .quarto-category a { color: inherit; }
 .pub-oa { font-size: 0.85em; }
 .pub-free { font-size: 0.92em; white-space: nowrap; }
+
+/* Reserve room for the fixed navbar before Quarto's script measures it, so
+   the page doesn't jump down after it first appears. The script still sets
+   the exact value; these match what it sets at each width. */
+body.nav-fixed { padding-top: 60px; }
+@media (min-width: 992px) { body.nav-fixed { padding-top: 86px; } }
+@media (min-width: 1200px) { body.nav-fixed { padding-top: 62px; } }

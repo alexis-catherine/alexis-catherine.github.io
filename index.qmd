@@ -11,6 +11,8 @@ twitter-card:
 include-in-header: _includes/person-schema.html
 about:
   template: trestles
+  # Smaller copy for the page; avatar.jpg stays the link-preview image.
+  image: images/avatar-640.webp
   image-shape: round
   links:
     - icon: envelope
