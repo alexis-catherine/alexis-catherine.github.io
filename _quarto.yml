@@ -47,6 +47,8 @@ website:
             text: Software and methods
           - href: research.qmd#earlier-work
             text: Earlier work
+          - href: data-impact.qmd
+            text: Data reuse tracker
       - href: publications.qmd
         text: Publications
       - href: talks.qmd

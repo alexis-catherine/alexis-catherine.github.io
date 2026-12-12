@@ -1,0 +1,44 @@
+# Settings for the GBIF data reuse tracker (scripts/gbif_impact.py).
+#
+# Every dataset these publishers have on GBIF is tracked, except the ones
+# listed under exclude_datasets (use the dataset key from its GBIF URL,
+# gbif.org/dataset/<key>). extra_datasets adds datasets published elsewhere.
+
+publishers:
+  - key: 63d79f4e-4d40-4f14-a793-e545140c4920
+    name: Community Environmental Health Laboratory (MDI Biological Laboratory)
+    short: CEHL
+  - key: 90c5397a-6f94-4396-8e9c-cdcf6f59ef69
+    name: Mohonk Preserve
+    short: Mohonk
+
+exclude_datasets: []
+extra_datasets: []
+
+# A paper counts as "direct use" when it cites one of these datasets by DOI,
+# or cites a GBIF download that includes one of them and draws on no more
+# than this many datasets in total. Bigger downloads (often thousands of
+# datasets) count as "part of a large analysis".
+direct_use_max_datasets: 100
+
+# Papers with more cited downloads than this are counted as large analyses
+# without checking each download, to keep the monthly run short.
+max_downloads_checked_per_paper: 25
+
+# Themes counted from each paper's title, abstract and keywords. A paper
+# counts when any pattern matches. Patterns are regular expressions matched
+# at the start of a word, ignoring case: 'coast' also matches 'coastal',
+# and '\b' marks a word end ('sea\b' matches 'sea' but not 'season').
+# Edit freely; run `python3 scripts/gbif_impact.py --render` to rebuild.
+themes:
+  - name: Marine & coastal
+    patterns: ['marine', 'coast', 'ocean', 'sea\b', 'seas\b', 'seaweed', 'kelp',
+               'macroalga', 'estuar', 'intertidal', 'tidal', 'salt ?marsh',
+               'seagrass', 'eelgrass', 'shellfish', 'plankton', 'phytoplankton',
+               'reefs?\b', 'shore', 'gulf of maine', 'littoral', 'mussel', 'oyster',
+               'clams?\b', 'crabs?\b', 'fish', 'benthic', 'pelagic', 'seabird']
+  - name: Disease & public health
+    patterns: ['disease', 'pathogen', 'parasit', 'infect', 'epidemi', 'zoono',
+               'vector.?borne', 'ticks?\b', 'lyme', 'mosquito', 'malaria',
+               'public health', 'human health', 'health risk', 'virus', 'viral',
+               'toxin', 'toxic', 'harmful algal', 'allergen', 'venom']

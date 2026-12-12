@@ -6,6 +6,7 @@ aliases:
 ---
 
 Open datasets I have published or co-curated, from long-term ecological monitoring,
-natural history collections, and community science.
+natural history collections, and community science. See the
+[data reuse tracker](data-impact.qmd) for publications that use the GBIF datasets.
 
 {{< include _generated/datasets.md >}}
