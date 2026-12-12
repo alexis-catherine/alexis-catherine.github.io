@@ -59,6 +59,7 @@ website:
         aria-label: Email
       - icon: github
         href: https://github.com/alexis-catherine
+        aria-label: GitHub
       - icon: mortarboard-fill
         href: https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en
         aria-label: Google Scholar
@@ -76,3 +77,5 @@ format:
       dark: darkly
     css: styles.css
     toc: false
+    # No page uses math; this stops listing pages loading MathJax from a CDN.
+    html-math-method: plain

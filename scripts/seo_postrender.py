@@ -10,8 +10,21 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
 3. Writes redirect pages for old Hugo URLs listed in data/redirects.yml, and
    lower-case copies of the /post/<Name>/ aliases (Hugo served lower case).
 4. Copies the CV to old PDF paths that are still linked from elsewhere.
+5. Accessibility fixes for Quarto listings: the category thumbnails get
+   empty alt text (they are decorative; the post title names the link), the
+   duplicate thumbnail links on the News page are hidden from screen readers
+   and the tab order, and listing titles get an aria-level so heading levels
+   don't skip (grid cards are <h5> under an h2; News page titles are <h3>
+   under the h1). Nothing changes visually.
+6. Gives pages without a description-meta (news posts) a meta description
+   taken from their first paragraph, so search results show a real snippet.
+7. Removes role="menu" from the mobile navbar toggle button (Quarto sets it,
+   but a button that opens a collapse is not a menu).
+8. Adds preconnect hints for Google Fonts, which the Bootstrap themes import
+   from inside their CSS, so the font connection starts earlier.
 """
 
+import html as htmllib
 import os
 import re
 import shutil
@@ -22,6 +35,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site")
 BASE = "https://alexis-catherine.github.io/"
+FONT_PRECONNECT = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+)
 OLD_CV_PATHS = ["uploads/Garretson_CV.pdf", "uploads/resume.pdf"]
 
 REDIRECT_TEMPLATE = """<!DOCTYPE html>
@@ -73,6 +90,50 @@ def match_share_description(html: str) -> str:
     return html
 
 
+def add_missing_description(html: str) -> str:
+    """Fill <meta name="description"> from the first paragraph of the page."""
+    if 'name="description"' in html:
+        return html
+    main = html.find('id="quarto-document-content"')
+    if main < 0:
+        return html
+    start = html.find("</header>", main)
+    start = main if start < 0 else start
+    m = re.search(r"<p>(.*?)</p>", html[start:], flags=re.S)
+    if not m:
+        return html
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) < 40:
+        return html
+    if len(text) > 160:
+        text = text[:157].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    tag = f'<meta name="description" content="{htmllib.escape(text, quote=True)}">\n'
+    return html.replace("</head>", tag + "</head>", 1)
+
+
+def fix_listing_accessibility(html: str) -> str:
+    html = re.sub(
+        r'<img(?![^>]*\balt=)([^>]*class="thumbnail-image[^"]*"[^>]*)>',
+        r'<img alt=""\1>',
+        html,
+    )
+    html = html.replace(
+        '<div class="thumbnail"><a href=',
+        '<div class="thumbnail"><a aria-hidden="true" tabindex="-1" href=',
+    )
+    html = html.replace(
+        '<h5 class="no-anchor card-title listing-title">',
+        '<h5 class="no-anchor card-title listing-title" aria-level="3">',
+    )
+    if "<h2" not in html:
+        html = html.replace(
+            '<h3 class="no-anchor listing-title">',
+            '<h3 class="no-anchor listing-title" aria-level="2">',
+        )
+    return html
+
+
 def add_canonical_tags() -> None:
     for path in SITE.rglob("*.html"):
         rel = str(path.relative_to(SITE))
@@ -81,7 +142,15 @@ def add_canonical_tags() -> None:
         html = path.read_text(encoding="utf-8")
         if is_redirect_page(html) or "</head>" not in html:
             continue  # skips redirects and verification files like google*.html
+        if rel != "404.html":
+            html = add_missing_description(html)
         html = match_share_description(html)
+        html = fix_listing_accessibility(html)
+        html = re.sub(
+            r'(<button class="navbar-toggler"[^>]*?) role="menu"', r"\1", html
+        )
+        if "fonts.gstatic.com" not in html:
+            html = html.replace("<head>", "<head>\n" + FONT_PRECONNECT, 1)
         if rel == "404.html":
             tag = '<meta name="robots" content="noindex">\n'
         elif 'rel="canonical"' in html:
