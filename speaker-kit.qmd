@@ -12,9 +12,9 @@ photo below. Questions or updates:
 ## Headshot {#headshot}
 
 ::: {.headshot-block}
-![](images/avatar.jpg){.headshot fig-alt="Headshot of Alexis Garretson"}
+![](images/headshot-web.jpg){.headshot fig-alt="Headshot of Alexis Garretson"}
 
-[Download headshot (JPG, 736 × 800 px)](images/avatar.jpg){download="Alexis-Garretson-headshot.jpg" .btn .btn-outline-primary .btn-sm}
+[Download high-resolution headshot (JPG, 2479 × 2479 px)](images/Alexis-Garretson-headshot.jpg){download="Alexis-Garretson-headshot.jpg" .btn .btn-outline-primary .btn-sm}
 :::
 
 ## Short bio {#short-bio}
