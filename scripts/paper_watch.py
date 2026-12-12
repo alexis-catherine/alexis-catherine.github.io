@@ -89,6 +89,21 @@ def norm_doi(s):
     return s if s.startswith("10.") else ""
 
 
+def clean(s):
+    """Title text without HTML tags or runs of whitespace."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def other_version_known(msg, doi, dois):
+    """True if the preprint or journal version of this work is already listed."""
+    rel = msg.get("relation") or {}
+    for k in ("is-preprint-of", "has-preprint", "is-version-of", "has-version"):
+        for r in rel.get(k, []):
+            if r.get("id-type") == "doi" and norm_doi(r["id"]) in dois:
+                return True
+    return is_preprint(doi) and published_version(doi) in dois
+
+
 def norm_title(s):
     s = re.sub(r"<[^>]+>", "", s or "")
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
@@ -236,7 +251,7 @@ def draft_entry(msg, doi, orcid, why):
     n = len(msg.get("author") or [])
     section = ("In the pipeline" if pre else
                "Consortium contributions" if mine is None or n > 100 else "Genetics and genomics")
-    lines = [f"- title: {q(re.sub(r'<[^>]+>', '', (msg.get('title') or ['(no title)'])[0]))}",
+    lines = [f"- title: {q(clean((msg.get('title') or ['(no title)'])[0]))}",
              f"  authors: {q(authors)}",
              f"  year: {year_of(msg) or ''}",
              f"  venue: {q(venue_of(msg, doi))}"]
@@ -347,8 +362,8 @@ def run_new(cfg, dry):
         msg = crossref(doi)
         if not msg or msg.get("type") in SKIP_TYPES or (year_of(msg) or 0) < min_year:
             continue
-        title = (msg.get("title") or [""])[0]
-        if title_match(title, titles):
+        title = clean((msg.get("title") or [""])[0])
+        if title_match(title, titles) or other_version_known(msg, doi, dois):
             continue
         drafts.append(draft_entry(msg, doi, orcid, why))
         seen.append(doi)
