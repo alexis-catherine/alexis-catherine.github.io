@@ -78,6 +78,8 @@ format:
       light: cosmo
       dark: darkly
     css: styles.css
+    # Privacy-friendly visitor stats (GoatCounter). Delete this line to turn them off.
+    include-after-body: _includes/analytics.html
     toc: false
     # No page uses math; this stops listing pages loading MathJax from a CDN.
     html-math-method: plain

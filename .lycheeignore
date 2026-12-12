@@ -1,0 +1,14 @@
+# Web addresses the monthly link check skips (one pattern per line).
+# These sites block automated checkers, so they would show up as
+# "broken" even when they work fine in a browser.
+proquest\.com
+youtube\.com
+youtu\.be
+eartharxiv\.org
+linkedin\.com
+scholar\.google\.com
+# Font and script servers the site loads in the background, not real links.
+fonts\.googleapis\.com
+fonts\.gstatic\.com
+gc\.zgo\.at
+goatcounter\.com
