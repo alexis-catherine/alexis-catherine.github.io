@@ -185,6 +185,9 @@ def fetch(old):
             extra = dict(pool.map(doi_details, [w["doi"] for w in works if w["doi"]]))
         for w in works:
             w.update(extra.get(w["doi"], {}) if w["doi"] else {})
+        # A DOI that neither GBIF nor DataCite knows is a paper filed as a data
+        # set on ORCID (e.g. a journal article), not a data package.
+        works = [w for w in works if not w["doi"] or extra.get(w["doi"])]
     log(f"ORCID: {len(works)} more datasets")
     return {"updated": dt.date.today().isoformat(), "gbif": details, "orcid": works}
 
@@ -202,7 +205,8 @@ def program_of(title, publisher=None):
     t = title.lower()
     if "mohonk" in t or "shawangunk" in t:
         return "Mohonk"
-    if "frenchman bay" in t or "community environmental health" in t or "anecdata" in t:
+    if any(k in t for k in ("frenchman bay", "community environmental health", "anecdata",
+                            "private well", "arsenic", "pfas")):
         return "CEHL"
     return "Other"
 
