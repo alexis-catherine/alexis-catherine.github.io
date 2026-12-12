@@ -21,7 +21,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site")
-BASE = "https://alexis-catherine.github.io/"
+BASE = "https://alexisgarretson.com/"
 OLD_CV_PATHS = ["uploads/Garretson_CV.pdf", "uploads/resume.pdf"]
 
 REDIRECT_TEMPLATE = """<!DOCTYPE html>
