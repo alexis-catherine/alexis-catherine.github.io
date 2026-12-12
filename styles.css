@@ -102,3 +102,34 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
 .impact-datasets .sort-btn::after { content: "\00a0↕"; opacity: 0.35; font-weight: 400; }
 .impact-datasets th[aria-sort="ascending"] .sort-btn::after { content: "\00a0↑"; opacity: 1; }
 .impact-datasets th[aria-sort="descending"] .sort-btn::after { content: "\00a0↓"; opacity: 1; }
+
+/* Home page: "Contact" group under the research-profile links
+   (split out by scripts/seo_postrender.py). */
+.about-contact {
+  width: 100%;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+.about-contact-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+  margin: 0 0 0.25rem;
+  border: 0;
+  padding: 0;
+}
+.quarto-about-trestles .about-contact .about-links {
+  margin-top: 0;
+}
+@media (max-width: 991.98px) {
+  /* Quarto stacks the buttons full width here and pads below each group;
+     pull the Contact heading up so it reads as part of the same block. */
+  .about-contact {
+    margin-top: 0;
+  }
+  .about-contact-heading {
+    margin-bottom: 0.5rem;
+  }
+}
