@@ -47,8 +47,12 @@ website:
             text: Earlier work
       - href: publications.qmd
         text: Publications
-      - href: talks.qmd
-        text: Talks
+      - text: Talks
+        menu:
+          - href: talks.qmd
+            text: Talks and posters
+          - href: speaker-kit.qmd
+            text: Speaker kit (bios and headshot)
       - href: teaching.qmd
         text: Teaching & Mentoring
       - href: news.qmd

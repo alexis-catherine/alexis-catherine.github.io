@@ -3,4 +3,6 @@ title: "Talks"
 description: "Talks and posters by Alexis Garretson on germline mutation, pedigree statistical genetics, aging, and cancer risk."
 ---
 
+Introducing a talk? Bios and a headshot are on the [speaker kit](speaker-kit.qmd) page.
+
 {{< include _generated/talks.md >}}
