@@ -155,6 +155,8 @@ for s in cv["service"]:
 A(r"\cvsection{Additional Fellowships and Scholarships}")
 A(r"{\small %s\par}" % ("; ".join(
     "%s (%s)" % (tex(i.split(", ")[0]), g["year"]) for g in cv["other_fellowships"] for i in g["items"]) + "."))
+if cv.get("earlier_fellowships"):
+    A(r"\cvnote{%s}" % tex(cv["earlier_fellowships"]))
 
 A(r"\cvsection{Professional Development}")
 for s in cv["professional_development"]:
