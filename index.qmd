@@ -27,6 +27,9 @@ about:
     - icon: person-badge
       text: ORCID
       href: https://orcid.org/0000-0002-7260-0131
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/alexis-garretson
     - icon: people
       text: Quinlan Lab
       href: http://quinlanlab.org/team.html#x-alexis-garretson-bio

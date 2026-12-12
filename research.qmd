@@ -94,4 +94,5 @@ Before genomics, I worked on climate-driven shifts in phenology, community scien
 and natural history collections with partners in Maine and the
 Hudson Valley. These papers are listed under
 [Earlier work and collaborations](publications.qmd), and the datasets I published are
-in my [data packages](data-packages.qmd).
+in my [data packages](data-packages.qmd). The [data reuse tracker](data-impact.qmd)
+counts the publications that use my GBIF datasets.

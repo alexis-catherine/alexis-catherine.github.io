@@ -22,7 +22,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Employment}
 
-\cvitem{2025--}{\textbf{Postdoctoral Research Associate}\\ University of Utah, Department of Human Genetics\\ \small Laboratory of Aaron Quinlan}
+\cvitem{2025--}{\textbf{Postdoctoral Research Fellow}\\ University of Utah, Department of Human Genetics\\ \small Laboratory of Aaron Quinlan}
 
 \cvitem{2026--}{\textbf{T32 Fellow, Genomic Medicine Training Program}\\ University of Utah Center for Genomic Medicine}
 
