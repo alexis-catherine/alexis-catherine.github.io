@@ -37,6 +37,9 @@ listing:
   fields: [image, date, title, categories]
   image-placeholder: images/avatar.jpg
   max-items: 6
+  # Larger than the number of news posts, so no pagination script runs
+  # (with max-items it has no page links to attach to and throws an error).
+  page-size: 100
   sort-ui: false
   filter-ui: false
   date-format: "MMM YYYY"
