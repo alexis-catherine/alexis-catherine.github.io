@@ -319,10 +319,15 @@ def published_version(doi):
             return norm_doi(rel["id"])
     if doi.startswith(("10.1101/", "10.64898/")):
         for server in ("biorxiv", "medrxiv"):
-            r = get(f"https://api.biorxiv.org/pubs/{server}/{doi}")
-            for c in (r or {}).get("collection", []):
-                if norm_doi(c.get("published_doi")):
-                    return norm_doi(c["published_doi"])
+            r = get(f"https://api.biorxiv.org/details/{server}/{doi}")
+            for c in reversed((r or {}).get("collection", [])):
+                if norm_doi(c.get("published")):
+                    return norm_doi(c["published"])
+    # OpenAlex often merges a preprint into its journal version.
+    w = openalex("works/doi:" + doi, select="doi") or {}
+    merged = norm_doi(w.get("doi"))
+    if merged and merged != doi and not is_preprint(merged):
+        return merged
     return ""
 
 
