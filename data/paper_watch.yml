@@ -1,0 +1,27 @@
+# Settings for the monthly paper check (.github/workflows/paper-watch.yml,
+# scripts/paper_watch.py). It looks for papers that aren't in publications.yml
+# yet and for new free versions of papers that are, and opens a pull request
+# for each kind of change. Nothing goes on the site until you merge.
+
+orcid: 0000-0002-7260-0131
+
+# Only look for new papers from this many years back (older ones are already
+# on the site or were left off on purpose).
+years_back: 2
+
+# PubMed name search: papers by "Garretson A" count as a possible match only if
+# an author affiliation contains one of these words. Possible matches are
+# listed in the pull request for you to check, never added on their own.
+pubmed_name: Garretson A
+affiliations:
+  - Utah
+  - Jackson Laboratory
+  - Tufts
+  - George Mason
+  - MDI Biological
+  - Mount Desert Island
+
+# Papers the check has already proposed. It won't propose them again, whether
+# you kept them or deleted them from the pull request. Remove a line here to
+# have that paper proposed again. You can also add DOIs to keep something out.
+seen: []

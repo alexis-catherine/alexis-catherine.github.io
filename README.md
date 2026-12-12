@@ -54,6 +54,17 @@ me, saying which link failed, which page it is on, and which file to edit. The i
 updates itself each month and closes itself once everything works. Sites that block
 automated checkers are listed in `.lycheeignore`.
 
+## New-paper and free-version check
+
+On the 1st of every month, "Monthly paper check" (Actions tab) looks for papers
+linked to my ORCID iD that aren't in `publications.yml` yet, for preprints on the
+list that have since been published, and for new free copies (open access, PubMed
+Central, preprints) of listed papers. It opens a pull request for each kind of
+change, assigned to me; nothing goes on the site until I merge. Draft entries need a
+quick check (section, student co-author `*`). Papers it already proposed are listed
+under `seen:` in `data/paper_watch.yml` so they don't come back. It never adds
+citation counts.
+
 ## Visitor stats
 
 The site counts visits with [GoatCounter](https://www.goatcounter.com), which uses no
