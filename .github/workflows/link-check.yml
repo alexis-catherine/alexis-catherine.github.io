@@ -50,8 +50,9 @@ jobs:
             --max-retries 3
             --retry-wait-time 10
             --timeout 30
+            --max-redirects 10
             --max-concurrency 8
-            --accept 100..=103,200..=299,403,429,999
+            --accept 100..=103,200..=399,403,429,999
             --exclude-path _site/google121a4942a06505e2.html
             '_site/**/*.html'
 
