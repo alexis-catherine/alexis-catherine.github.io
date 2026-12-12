@@ -23,8 +23,26 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: research.qmd
-        text: Research
+      - text: Research
+        menu:
+          - href: research.qmd
+            text: Overview
+          - href: research.qmd#current-projects
+            text: Current projects
+          - href: research.qmd#vision
+            text: Vision
+          - href: research.qmd#cancer
+            text: Cancer, mutation, and aging
+          - href: research.qmd#reproduction
+            text: Reproduction and fitness
+          - href: research.qmd#genome-environment
+            text: Genome structure and environment
+          - href: research.qmd#exposures
+            text: Arsenic and PFAS in wells
+          - href: research.qmd#software
+            text: Software and methods
+          - href: research.qmd#earlier-work
+            text: Earlier work
       - href: publications.qmd
         text: Publications
       - href: talks.qmd

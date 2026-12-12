@@ -10,3 +10,7 @@ body.quarto-dark { --accent: #8DB8E2; }
 h1.title, main h2, main h3, main h4 { color: var(--accent); }
 main h2 { border-bottom: 1px solid var(--accent); padding-bottom: 0.2rem; margin-top: 2.2rem; }
 main a { color: var(--accent); }
+
+/* Research dropdown: keep jumped-to headings clear of the fixed navbar. */
+main section.level2 { scroll-margin-top: 4.5rem; }
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus { color: var(--accent); }
