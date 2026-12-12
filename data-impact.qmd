@@ -2,6 +2,8 @@
 title: "Data Reuse"
 description-meta: "How the biodiversity datasets Alexis Garretson published on GBIF through the Community Environmental Health Lab and Mohonk Preserve are used in research."
 toc: true
+image: images/data-impact-card.png
+image-alt: "Chart of publications per year that cite Alexis Garretson's GBIF datasets, with totals for publications, direct use and student theses."
 ---
 
 I published long-term monitoring and community science datasets on GBIF while

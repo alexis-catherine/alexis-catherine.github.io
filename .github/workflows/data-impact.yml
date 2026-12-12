@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml pillow
       - name: Ask GBIF for publications citing the datasets
         run: python3 scripts/gbif_impact.py
         env:
@@ -51,7 +51,7 @@ jobs:
       - name: Commit if anything changed
         id: commit
         run: |
-          git add data/gbif_impact.json _generated/data-impact.md data/data_catalog.json _generated/catalog.md
+          git add data/gbif_impact.json _generated/data-impact.md images/data-impact-card.png data/data_catalog.json _generated/catalog.md
           # The date line in each JSON changes every run; only commit real changes.
           changed=$(git diff --cached --numstat -- data/gbif_impact.json data/data_catalog.json | awk '{s+=$1+$2} END {print s+0}')
           files=$(git diff --cached --name-only -- data/gbif_impact.json data/data_catalog.json | wc -l)
