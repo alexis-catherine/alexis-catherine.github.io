@@ -47,10 +47,14 @@ website:
             text: Software and methods
           - href: research.qmd#earlier-work
             text: Earlier work
+      - text: Publications
+        menu:
+          - href: publications.qmd
+            text: Papers
+          - href: data-packages.qmd
+            text: Data packages
           - href: data-impact.qmd
-            text: Data reuse tracker
-      - href: publications.qmd
-        text: Publications
+            text: Data reuse
       - href: talks.qmd
         text: Talks
       - href: teaching.qmd
