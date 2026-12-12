@@ -388,7 +388,7 @@ def render(data, cfg):
                f'{limit} datasets or fewer that includes it; the rest cite large downloads, often '
                f'thousands of datasets, where these records are a small part of the whole. '
                f'Topics are tagged by GBIF and a paper can have several. '
-               + (f'The {e(theme_names)} counts come from keyword rules applied to titles, abstracts '
+               + (f'The {e(theme_names)} {"count comes" if len(themes) == 1 else "counts come"} from keyword rules applied to titles, abstracts '
                   f'and keywords (listed in <code>data/gbif_impact.yml</code>).' if themes else "")
                + "</p>\n")
 
