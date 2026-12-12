@@ -79,8 +79,8 @@ def add_canonical_tags() -> None:
         if rel.startswith("site_libs"):
             continue
         html = path.read_text(encoding="utf-8")
-        if is_redirect_page(html):
-            continue
+        if is_redirect_page(html) or "</head>" not in html:
+            continue  # skips redirects and verification files like google*.html
         html = match_share_description(html)
         if rel == "404.html":
             tag = '<meta name="robots" content="noindex">\n'

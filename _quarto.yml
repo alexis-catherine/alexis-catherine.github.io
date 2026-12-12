@@ -8,6 +8,8 @@ project:
     - "news-archive/**/*.qmd"
     - "files/Garretson_CV.qmd"
   output-dir: _site
+  resources:
+    - google121a4942a06505e2.html
 
 website:
   title: "Alexis Garretson"
