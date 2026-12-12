@@ -77,8 +77,8 @@ website:
 format:
   html:
     theme:
-      light: cosmo
-      dark: darkly
+      light: [cosmo, fonts.scss]
+      dark: [darkly, fonts.scss]
     css: styles.css
     toc: false
     # No page uses math; this stops listing pages loading MathJax from a CDN.
