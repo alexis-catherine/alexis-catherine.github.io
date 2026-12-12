@@ -321,6 +321,35 @@ def paper_li(p, titles):
     return f"<li>{who + '. ' if who else ''}{title}.{venue}{data}</li>"
 
 
+# Click a column heading in the By dataset table to sort by it; click again to reverse.
+SORT_SCRIPT = """<script>
+(function () {
+  document.querySelectorAll('table.impact-datasets').forEach(function (table) {
+    var heads = table.querySelectorAll('thead th'), body = table.tBodies[0], cur = -1, dir = 1;
+    heads.forEach(function (th, col) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sort-btn'; btn.textContent = th.textContent;
+      th.textContent = ''; th.appendChild(btn);
+      btn.addEventListener('click', function () {
+        var numeric = col >= 2;          // Records, Downloads, Publications, Direct use
+        dir = (col === cur) ? -dir : (numeric ? -1 : 1);   // numbers start largest first
+        cur = col;
+        heads.forEach(function (h) { h.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = a.cells[col].textContent.trim(), y = b.cells[col].textContent.trim();
+          return dir * (numeric ? parseFloat(x.replace(/,/g, '')) - parseFloat(y.replace(/,/g, ''))
+                                : x.localeCompare(y));
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      });
+    });
+  });
+})();
+</script>"""
+
+
 def raw(s):
     return "```{=html}\n" + s + "\n```\n"
 
@@ -398,7 +427,7 @@ def render(data, cfg):
         ["Dataset", "Publisher", "Records", "Downloads", "Publications", "Direct use"],
         [[f'<a href="https://www.gbif.org/dataset/{d["key"]}">{e(d["title"])}</a>', e(d["publisher"]),
           f'{d["records"]:,}', f'{d["downloads"]:,}', d["papers"], d["direct"]] for d in cited],
-        "impact-datasets")))
+        "impact-datasets") + SORT_SCRIPT))
     rest = len(datasets) - len(cited)
     if rest:
         out.append(f"{rest} other datasets have no tracked publications yet.\n")

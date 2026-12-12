@@ -367,46 +367,4 @@ I am a statistical geneticist studying how genome stability and gene-environment
 \cvitem{2019}{Bioinformatics for Conservation Genomics, Smithsonian-Mason School of Conservation}
 
 \cvitem{2016--2019}{Short courses in epidemiology and biostatistics (Harvard T.H. Chan School of Public Health), conservation genetics and spatial analysis (American Museum of Natural History), geospatial analysis (SESYNC), data publishing (EDI), and collective behavior (MBI)}
-
-\cvsection{Data Packages}
-
-\cvnote{GBIF-mediated data cited 1,027 times (as of November 2026).}
-
-\begin{enumerate}[label=\arabic*.]
-
-\item Garretson A, Mohonk Preserve Director of Conservation Science, Napoli M, Feldsine N, Long EC (2022). Mohonk Preserve Phenology Observations. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/b6zrtg}{doi:10.15468/b6zrtg}
-
-\item Director of Conservation Science, Napoli M, Garretson A, Feldsine N, Long EC, et al. (2022). Mohonk Preserve Grassland Field Monitoring 2017--2021. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/w2xbdx}{doi:10.15468/w2xbdx}
-
-\item Garretson A, Williams J, Adler-Colvin P, Napoli M, Feldsine N, Long E, et al. (2022). Mohonk Preserve Herbarium. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/e9zucc}{doi:10.15468/e9zucc}
-
-\item Garretson A, Mohonk Preserve Director of Conservation Science, Napoli M, Feldsine N, Long EC, et al. (2022). Mohonk Preserve Forest Health Monitoring Data. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/gukkks}{doi:10.15468/gukkks}
-
-\item Garretson A, Disney J, Maniscalco MA, Farrell A, Bailey C, et al. (2022). Harmful algal bloom monitoring data near Frenchman Bay from 2004--2022. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/11e3a827670392047a08155cb6128a76}{doi:10.6073/pasta/11e3a827670392047a08155cb6128a76}
-
-\item Garretson A, Napoli M, Feldsine N, Long E, Huth P, Smiley D, et al. (2021). Mohonk Preserve Historical Observational Biodiversity Data. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/tckm2a}{doi:10.15468/tckm2a}
-
-\item Mohonk Preserve, Citizen Scientists, Feldsine NA, Kathe JJ, Long EC, Montoya AJ, Napoli MM, Garretson A, Wander H (2021). Mohonk Preserve Riparian Invasive Vegetation Species Sampling. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/nw2vj4}{doi:10.15468/nw2vj4}
-
-\item Mohonk Preserve, Feldsine N, Forester A, Garretson A, et al. (2021). Mohonk Preserve Vernal Pool Amphibian Breeding Ecology Monitoring from 1931 to Present. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/dypfbs}{doi:10.15468/dypfbs}
-
-\item Garretson A, Forkner RE (2021). Data from Herbarium Specimens Reveal Delays in Autumn Maple Coloration in the Northeastern United States Over the Past 150 Years. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/fa6ecc44fa123e83dff8f169a8cea230}{doi:10.6073/pasta/fa6ecc44fa123e83dff8f169a8cea230}
-
-\item Young AM, van Mantgem EF, Garretson A, Morelli T, iNaturalist Citizen Scientists (2021). Data from Translational Science Education Through Citizen Science. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/ead637f72df3efc6300d508840bdef7b}{doi:10.6073/pasta/ead637f72df3efc6300d508840bdef7b}
-
-\item Mohonk Preserve, Belardo C, Feldsine N, Forester A, Garretson A, et al. (2021). History of Acid Precipitation on the Shawangunk Ridge: Mohonk Preserve Precipitation Depths and pH, 1976 to Present. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/1cfbeb51493023913deeb7927fa5687b}{doi:10.6073/pasta/1cfbeb51493023913deeb7927fa5687b}
-
-\item Mohonk Preserve, Feldsine N, Garretson A, Long EC, Napoli M, et al. (2021). Mohonk Preserve Groundwater Springs Data, 1991 to Present. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/2592a2141bb6b6258a0e1def2a70f48f}{doi:10.6073/pasta/2592a2141bb6b6258a0e1def2a70f48f}
-
-\item Garretson A, Crerar L, Rockwood L (2020). Forest Community Dynamics in Hemlock Overlook, Virginia: A Ten-Year Student-Collected Forest Plot Dataset. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/9c10f7834c8772ce295789133131c009}{doi:10.6073/pasta/9c10f7834c8772ce295789133131c009}
-
-\item Garretson A (2020). Research-Grade iNaturalist Observations Recorded by Alexis Garretson. \textit{Global Biodiversity Information Facility}. \href{https://doi.org/10.15468/dl.ck8ck2}{doi:10.15468/dl.ck8ck2}
-
-\item Buffington M, Garretson A, Kula RR, Gates MW, Carpenter R, Smith DR, Kula AAR (2020). Hymenoptera Species and Counts in a Maryland Forest Clearing Using Multiple Colored Pan Traps. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/7344f282a665e0b7555818803ed354c9}{doi:10.6073/pasta/7344f282a665e0b7555818803ed354c9}
-
-\item Mohonk Preserve, Feldsine N, Garretson A, Kathe J, Long E, Montoya A, Napoli M, Wander H, Citizen Science Volunteers (2020). Mohonk Preserve Stream Water Quality, Invasive Species and Macroinvertebrate Sampling from 2017--Present. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/068e4a6fa99628c6a01f4a739d5dd2d6}{doi:10.6073/pasta/068e4a6fa99628c6a01f4a739d5dd2d6}
-
-\item Mohonk Preserve, Feldsine N, Forester A, Garretson A, Huth P, Long E, Napoli M, et al. (2019). Mohonk Preserve Amphibian and Water Quality Monitoring Dataset at 11 Vernal Pools from 1931--Present. \textit{Environmental Data Initiative}. \href{https://doi.org/10.6073/pasta/864aea25998b73c5d1a5b5f36cb6583e}{doi:10.6073/pasta/864aea25998b73c5d1a5b5f36cb6583e}
-
-\end{enumerate}
 ```
