@@ -50,6 +50,11 @@ NEW_HEADER = "# ---- Added by the monthly paper check: review, then delete this 
 
 
 # --------------------------------------------------------------------- fetching
+def warn(msg):
+    # On GitHub Actions this shows as a warning annotation on the run.
+    print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "warning: ") + msg, file=sys.stderr)
+
+
 def get(url, params=None, headers=None):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
@@ -62,11 +67,11 @@ def get(url, params=None, headers=None):
             if e.code == 404:
                 return None
             if attempt == 3 or e.code not in (429, 500, 502, 503, 504):
-                print(f"warning: {url} -> HTTP {e.code}", file=sys.stderr)
+                warn(f"{url} -> HTTP {e.code}")
                 return None
         except (urllib.error.URLError, TimeoutError) as e:
             if attempt == 3:
-                print(f"warning: {url} -> {e}", file=sys.stderr)
+                warn(f"{url} -> {e}")
                 return None
         time.sleep(3 * (attempt + 1))
 

@@ -65,6 +65,8 @@ jobs:
           count=$(python3 scripts/paper_watch.py ${{ matrix.mode }} report.md $DRY)
           echo "count=$count" >> "$GITHUB_OUTPUT"
           { echo "## ${{ matrix.title }}: $count"; echo; cat report.md; } >> "$GITHUB_STEP_SUMMARY"
+          # Also as an annotation, which shows on the pull request's checks.
+          echo "::notice title=${{ matrix.mode }}: $count change(s)::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' report.md | cut -c1-3900)"
 
       - name: Regenerate the CV
         if: steps.run.outputs.count != '0' && github.event_name != 'pull_request'
