@@ -21,6 +21,7 @@ Download sizes never change, so they are cached in the JSON between runs.
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -28,6 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -37,6 +39,7 @@ CONFIG = ROOT / "data" / "gbif_impact.yml"
 DATA = ROOT / "data" / "gbif_impact.json"
 OUT = ROOT / "_generated" / "data-impact.md"
 API = "https://api.gbif.org/v1"
+VERBOSE = bool(os.environ.get("GBIF_VERBOSE"))
 
 
 # --------------------------------------------------------------------------
@@ -48,18 +51,22 @@ def get(path, **params):
     if params:
         url += "?" + urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(url, headers={"User-Agent": "personal-site-data-reuse-tracker/1.0"})
+    if VERBOSE:
+        log(f"GET {url}")
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
             if attempt == 4:
                 raise
-        except (urllib.error.URLError, TimeoutError):
+            log(f"HTTP {e.code} for {url}, retrying")
+        except (urllib.error.URLError, TimeoutError) as err:
             if attempt == 4:
                 raise
+            log(f"{err} for {url}, retrying")
         time.sleep(2 ** attempt)
 
 
@@ -72,6 +79,30 @@ def paged(path, limit=200, **params):
         offset += len(results)
         if page.get("endOfRecords", True) or not results:
             break
+
+
+def log(msg):
+    print(msg, file=sys.stderr, flush=True)
+
+
+def new_paper(p):
+    return {
+        "id": p["id"],
+        "title": (p.get("title") or "").strip(),
+        "authors": short_authors(p.get("authors")),
+        "year": p.get("year"),
+        "source": p.get("source") or "",
+        "type": p.get("literatureType") or "UNKNOWN",
+        "peer_review": bool(p.get("peerReview")),
+        "topics": p.get("topics") or [],
+        "keywords": p.get("keywords") or [],
+        "abstract": (p.get("abstract") or "").strip(),
+        "countries": p.get("countriesOfResearcher") or [],
+        "doi": (p.get("identifiers") or {}).get("doi"),
+        "url": (p.get("websites") or [None])[0],
+        "download_keys": p.get("gbifDownloadKey") or [],
+        "datasets": [],
+    }
 
 
 def short_authors(authors):
@@ -100,41 +131,50 @@ def fetch(cfg, old):
         if d:
             datasets[key] = {"key": key, "title": d.get("title", ""),
                              "doi": d.get("doi"), "publisher": "Other"}
-    print(f"{len(datasets)} datasets", file=sys.stderr)
+    log(f"{len(datasets)} datasets")
+
+    def dataset_info(d):
+        key = d["key"]
+        occ = get("occurrence/search", datasetKey=key, limit=0) or {}
+        dl = get(f"occurrence/download/dataset/{key}", limit=1) or {}
+        lit = list(paged("literature/search", limit=500, gbifDatasetKey=key))
+        return d, occ.get("count", 0), dl.get("count", 0), lit
 
     papers = {}
-    for key, d in datasets.items():
-        occ = get("occurrence/search", datasetKey=key, limit=0) or {}
-        d["records"] = occ.get("count", 0)
-        dl = get(f"occurrence/download/dataset/{key}", limit=1) or {}
-        d["downloads"] = dl.get("count", 0)
-        for p in paged("literature/search", limit=500, gbifDatasetKey=key):
-            entry = papers.setdefault(p["id"], {
-                "id": p["id"],
-                "title": (p.get("title") or "").strip(),
-                "authors": short_authors(p.get("authors")),
-                "year": p.get("year"),
-                "source": p.get("source") or "",
-                "type": p.get("literatureType") or "UNKNOWN",
-                "peer_review": bool(p.get("peerReview")),
-                "topics": p.get("topics") or [],
-                "keywords": p.get("keywords") or [],
-                "abstract": (p.get("abstract") or "").strip(),
-                "countries": p.get("countriesOfResearcher") or [],
-                "doi": (p.get("identifiers") or {}).get("doi"),
-                "url": (p.get("websites") or [None])[0],
-                "download_keys": p.get("gbifDownloadKey") or [],
-                "datasets": [],
-            })
-            entry["datasets"].append(key)
-    print(f"{len(papers)} papers", file=sys.stderr)
+    with ThreadPoolExecutor(8) as pool:
+        for i, (d, records, downloads, lit) in enumerate(pool.map(dataset_info, datasets.values()), 1):
+            d["records"], d["downloads"] = records, downloads
+            for p in lit:
+                entry = papers.setdefault(p["id"], new_paper(p))
+                entry["datasets"].append(d["key"])
+            if i % 25 == 0 or i == len(datasets):
+                log(f"  {i}/{len(datasets)} datasets, {len(papers)} papers so far")
+    log(f"{len(papers)} papers")
 
     # Sort papers into direct use vs part of a large analysis.
     cache = old.get("download_cache", {})
     ours = set(datasets)
     limit = cfg.get("direct_use_max_datasets", 100)
     max_keys = cfg.get("max_downloads_checked_per_paper", 25)
-    fetched = 0
+
+    def download_info(k):
+        info = get(f"occurrence/download/{k}") or {}
+        n = info.get("numberDatasets")
+        entry = {"n": n}
+        if n is not None and n <= limit:
+            entry["datasets"] = [r["datasetKey"] for r in
+                                 paged(f"occurrence/download/{k}/datasets", limit=limit + 1)]
+        return k, entry
+
+    todo = sorted({k for p in papers.values() if len(p["download_keys"]) <= max_keys
+                   for k in p["download_keys"]} - set(cache))
+    log(f"checking {len(todo)} new downloads ({len(cache)} cached)")
+    with ThreadPoolExecutor(8) as pool:
+        for i, (k, entry) in enumerate(pool.map(download_info, todo), 1):
+            cache[k] = entry
+            if i % 200 == 0:
+                log(f"  {i}/{len(todo)} downloads")
+
     for p in papers.values():
         keys = p["download_keys"]
         if not keys:
@@ -143,21 +183,10 @@ def fetch(cfg, old):
         p["use"] = "broad"
         if len(keys) > max_keys:
             continue
-        for k in keys:
-            if k not in cache:
-                info = get(f"occurrence/download/{k}") or {}
-                n = info.get("numberDatasets")
-                entry = {"n": n}
-                if n is not None and n <= limit:
-                    entry["datasets"] = [r["datasetKey"] for r in
-                                         paged(f"occurrence/download/{k}/datasets", limit=limit + 1)]
-                cache[k] = entry
-                fetched += 1
-            c = cache[k]
-            if c.get("datasets") and ours.intersection(c["datasets"]):
-                p["use"] = "direct"
-                p.setdefault("direct_via", []).append(k)
-    print(f"checked {fetched} new downloads", file=sys.stderr)
+        via = [k for k in keys if ours.intersection(cache.get(k, {}).get("datasets") or [])]
+        if via:
+            p["use"] = "direct"
+            p["direct_via"] = via
 
     for d in datasets.values():
         linked = [p for p in papers.values() if d["key"] in p["datasets"]]

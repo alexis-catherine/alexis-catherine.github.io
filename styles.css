@@ -38,15 +38,15 @@ body.nav-fixed { padding-top: 60px; }
 .impact-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; align-items: start; }
 .impact-fig { margin: 0; --c-direct: #1F4E79; --c-broad: #A9C1DA; --c-thesis: #E0702B; }
 body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB8E2; --c-broad: #3E5F80; --c-thesis: #EE8A4C; }
-.impact-fig figcaption { font-weight: 600; margin-bottom: 0.3rem; }
+.impact-fig figcaption { font-weight: 600; font-size: 1.05rem; color: inherit; margin-bottom: 0.3rem; }
 .impact-fig svg { width: 100%; height: auto; display: block; overflow: visible; }
 .impact-fig .bar-direct, .impact-fig .bar-main { fill: var(--c-direct); }
 .impact-fig .bar-broad { fill: var(--c-broad); }
 .impact-fig .bar-thesis { fill: var(--c-thesis); }
 .impact-fig rect:hover { opacity: 0.8; }
 .impact-fig .grid { stroke: rgba(127,127,127,0.25); stroke-width: 1; }
-.impact-fig .axis { font-size: 11px; fill: currentColor; opacity: 0.75; }
-.impact-fig .val { font-size: 11px; fill: currentColor; }
+.impact-fig .axis { font-size: 12px; fill: currentColor; opacity: 0.75; }
+.impact-fig .val { font-size: 12px; fill: currentColor; }
 .impact-legend { --c-direct: #1F4E79; --c-broad: #A9C1DA; display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 0.82em; font-weight: 400; }
 .impact-legend i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.35em; vertical-align: -0.05em; }
 .impact-legend .bar-direct { background: var(--c-direct); }
