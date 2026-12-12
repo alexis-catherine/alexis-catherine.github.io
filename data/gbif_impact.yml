@@ -32,13 +32,12 @@ max_downloads_checked_per_paper: 25
 # Edit freely; run `python3 scripts/gbif_impact.py --render` to rebuild.
 themes:
   - name: Marine & coastal
-    patterns: ['marine', 'coast', 'ocean', 'sea\b', 'seas\b', 'seaweed', 'kelp',
-               'macroalga', 'estuar', 'intertidal', 'tidal', 'salt ?marsh',
-               'seagrass', 'eelgrass', 'shellfish', 'plankton', 'phytoplankton',
-               'reefs?\b', 'shore', 'gulf of maine', 'littoral', 'mussel', 'oyster',
-               'clams?\b', 'crabs?\b', 'fish', 'benthic', 'pelagic', 'seabird']
+    patterns: ['marine', 'coastal', 'ocean', 'sea\b', 'seas\b', 'seaweed', 'kelp',
+               'macroalga', 'estuar', 'intertidal', 'salt ?marsh', 'seagrass',
+               'eelgrass', 'shellfish', 'plankton', 'phytoplankton', 'coral',
+               'gulf of maine', 'littoral', 'mussel', 'oyster', 'pelagic', 'seabird']
   - name: Disease & public health
-    patterns: ['disease', 'pathogen', 'parasit', 'infect', 'epidemi', 'zoono',
+    patterns: ['disease', 'pathogen', 'parasite', 'infect', 'epidemi', 'zoono',
                'vector.?borne', 'ticks?\b', 'lyme', 'mosquito', 'malaria',
                'public health', 'human health', 'health risk', 'virus', 'viral',
-               'toxin', 'toxic', 'harmful algal', 'allergen', 'venom']
+               'harmful algal']

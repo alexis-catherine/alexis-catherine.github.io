@@ -162,8 +162,10 @@ def fetch(cfg, old):
         n = info.get("numberDatasets")
         entry = {"n": n}
         if n is not None and n <= limit:
-            entry["datasets"] = [r["datasetKey"] for r in
-                                 paged(f"occurrence/download/{k}/datasets", limit=limit + 1)]
+            # Only our datasets are kept. A download is a fixed snapshot, so
+            # datasets published later can never be in it.
+            entry["ours"] = sorted(ours.intersection(
+                r["datasetKey"] for r in paged(f"occurrence/download/{k}/datasets", limit=limit + 1)))
         return k, entry
 
     todo = sorted({k for p in papers.values() if len(p["download_keys"]) <= max_keys
@@ -183,7 +185,7 @@ def fetch(cfg, old):
         p["use"] = "broad"
         if len(keys) > max_keys:
             continue
-        via = [k for k in keys if ours.intersection(cache.get(k, {}).get("datasets") or [])]
+        via = [k for k in keys if cache.get(k, {}).get("ours")]
         if via:
             p["use"] = "direct"
             p["direct_via"] = via
@@ -278,12 +280,12 @@ def column_chart(title, labels, series, label):
 
 def bar_chart(title, items, label):
     """Horizontal bars, items: list of (name, value), largest first."""
-    row, left, right, top_pad, bottom = 24, 150, 34, 4, 26
-    w = 380
+    row, left, right, top_pad, bottom = 24, 140, 34, 4, 26
+    w = 440
     h = top_pad + row * len(items) + bottom
     top, ticks = axis_ticks(max([v for _, v in items] or [0]))
     x = lambda v: left + v * (w - left - right) / top
-    out = [f'<figure class="impact-fig"><figcaption>{e(title)}</figcaption>'
+    out = [f'<figure class="impact-fig impact-wide"><figcaption>{e(title)}</figcaption>'
            f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}">']
     for t in ticks:
         out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top_pad}" y2="{h - bottom}" class="grid"/>'
@@ -330,6 +332,8 @@ def render(data, cfg):
     global CURRENT_YEAR
     papers, datasets = data["papers"], data["datasets"]
     themes = cfg.get("themes") or []
+    for d in datasets:
+        d["title"] = re.sub(r"\s*-\s*Powered by Anecdata\.org\s*$", "", d["title"])
     titles = {d["key"]: d["title"] for d in datasets}
     for p in papers:
         p["themes"] = themes_for(p, themes)
