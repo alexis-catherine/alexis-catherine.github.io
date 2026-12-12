@@ -14,6 +14,27 @@ main a { color: var(--accent); }
 /* Research dropdown: keep jumped-to headings clear of the fixed navbar. */
 main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item:hover, .navbar .dropdown-item:focus { color: var(--accent); }
+/* Research areas sit under "Current projects" in the menu: indent them with a
+   guide line so they read as a sub-list on desktop and in the mobile menu. */
+.navbar .dropdown-item[href$="#cancer"],
+.navbar .dropdown-item[href$="#reproduction"],
+.navbar .dropdown-item[href$="#genome-environment"],
+.navbar .dropdown-item[href$="#exposures"] {
+  padding-left: 2rem;
+  font-size: 0.92em;
+  position: relative;
+}
+.navbar .dropdown-item[href$="#cancer"]::before,
+.navbar .dropdown-item[href$="#reproduction"]::before,
+.navbar .dropdown-item[href$="#genome-environment"]::before,
+.navbar .dropdown-item[href$="#exposures"]::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid rgba(31, 78, 121, 0.3);
+}
 
 /* Category tags at the top of news posts: Quarto fades them with opacity,
    which fails WCAG contrast on white. Use a solid grey of similar tone. */
