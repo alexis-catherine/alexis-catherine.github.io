@@ -1,6 +1,7 @@
 name: Monthly data reuse update
 
 # Asks the GBIF API which publications cite the CEHL and Mohonk datasets,
+# refreshes the data catalog on the Data packages page (GBIF + EDI),
 # saves the result (data/gbif_impact.json and _generated/data-impact.md),
 # and redeploys the site if anything changed. Settings and the list of
 # publishers are in data/gbif_impact.yml.
@@ -17,6 +18,8 @@ on:
       - .github/workflows/data-impact.yml
       - scripts/gbif_impact.py
       - data/gbif_impact.yml
+      - scripts/data_catalog.py
+      - data/data_catalog.yml
 
 permissions:
   contents: write
@@ -44,20 +47,23 @@ jobs:
         run: python3 scripts/gbif_impact.py
         env:
           GBIF_VERBOSE: ${{ github.event_name == 'pull_request' && '1' || '' }}
+      - name: Update the data catalog (Data packages page)
+        run: python3 scripts/data_catalog.py
       - name: Commit if anything changed
         id: commit
         run: |
-          git add data/gbif_impact.json _generated/data-impact.md
-          # The date line changes every run; only commit real changes.
-          if git diff --cached --quiet -- data/gbif_impact.json \
-             || [ "$(git diff --cached --numstat -- data/gbif_impact.json | awk '{print $1+$2}')" = "2" ]; then
+          git add data/gbif_impact.json _generated/data-impact.md data/data_catalog.json _generated/catalog.md
+          # The date line in each JSON changes every run; only commit real changes.
+          changed=$(git diff --cached --numstat -- data/gbif_impact.json data/data_catalog.json | awk '{s+=$1+$2} END {print s+0}')
+          files=$(git diff --cached --name-only -- data/gbif_impact.json data/data_catalog.json | wc -l)
+          if [ "$changed" -le $((files * 2)) ]; then
             echo "No new publications or download counts."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update data reuse numbers from GBIF"
+          git commit -m "Update data reuse numbers and data catalog"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Redeploy the site

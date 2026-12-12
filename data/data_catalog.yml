@@ -1,0 +1,8 @@
+# Settings for the data catalog on the Data packages page (scripts/data_catalog.py).
+# GBIF datasets come from the data reuse tracker (data/gbif_impact.yml).
+
+# EDI search (Solr query on the EDI portal).
+edi_query: "author:garretson"
+
+# EDI package ids (e.g. edi.123.4) or DOIs to leave out of the catalog.
+exclude: []
