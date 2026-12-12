@@ -10,6 +10,8 @@ project:
   output-dir: _site
   resources:
     - google121a4942a06505e2.html
+    - site.webmanifest
+    - images/icons/
 
 website:
   title: "Alexis Garretson"

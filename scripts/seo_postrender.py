@@ -22,6 +22,8 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
    but a button that opens a collapse is not a menu).
 8. Adds preconnect hints for Google Fonts, which the Bootstrap themes import
    from inside their CSS, so the font connection starts earlier.
+9. Adds the full favicon set (48px+ PNGs, which Google Search needs, an
+   Apple touch icon and a web manifest) next to Quarto's favicon.ico link.
 """
 
 import html as htmllib
@@ -38,6 +40,13 @@ BASE = "https://alexis-catherine.github.io/"
 FONT_PRECONNECT = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+)
+ICON_LINKS = (
+    '<link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png">\n'
+    '<link rel="icon" type="image/png" sizes="96x96" href="/images/icons/favicon-96.png">\n'
+    '<link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png">\n'
+    '<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">\n'
+    '<link rel="manifest" href="/site.webmanifest">\n'
 )
 OLD_CV_PATHS = ["uploads/Garretson_CV.pdf", "uploads/resume.pdf"]
 
@@ -149,6 +158,13 @@ def add_canonical_tags() -> None:
         html = re.sub(
             r'(<button class="navbar-toggler"[^>]*?) role="menu"', r"\1", html
         )
+        if "/images/icons/favicon-48.png" not in html:
+            html = re.sub(
+                r'(<link href="[^"]*favicon\.ico" rel="icon">\n?)',
+                lambda m: m.group(1).rstrip("\n") + "\n" + ICON_LINKS,
+                html,
+                count=1,
+            )
         if "fonts.gstatic.com" not in html:
             html = html.replace("<head>", "<head>\n" + FONT_PRECONNECT, 1)
         if rel == "404.html":
