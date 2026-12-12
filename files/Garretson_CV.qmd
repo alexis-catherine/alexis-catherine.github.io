@@ -98,7 +98,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.}, Blanco-Berdugo, L., Roberts, A., Dumont, B. L. (2026). Benchmarking Genomic Variant Calling Tools in Inbred Mouse Strains: Recommendations and Considerations. \textit{Genetics 233(3), iyag131.} \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}
 
-\item Blanco-Berdugo, L., \textbf{Garretson, A.}, Dumont, B. L. (2026). Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction. \textit{Genome Research 36(1).} \href{https://doi.org/10.1101/gr.281180.125}{doi:10.1101/gr.281180.125}
+\item Blanco-Berdugo, L., \textbf{Garretson, A.}, Dumont, B. L. (2026). Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction. \textit{Genome Research 36(1), 50--60.} \href{https://doi.org/10.1101/gr.281180.125}{doi:10.1101/gr.281180.125}
 
 \item Baumgart, L. A., Greenblum, S. I., Morales-Cruz, A., Wang, P., Zhang, Y., Yang, L., Chen, C., Dilworth, D. J., \textbf{Garretson, A. C.}, Grosjean, N., He, G., Savage, E., Yoshinaga, Y., Blaby, I. K., Daum, C. G., O'Malley, R. C. (2025). Recruitment, rewiring and deep conservation in flowering plant gene regulation. \textit{Nature Plants 11, 1514--1527.} \href{https://doi.org/10.1038/s41477-025-02047-0}{doi:10.1038/s41477-025-02047-0}
 

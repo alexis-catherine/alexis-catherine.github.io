@@ -8,3 +8,5 @@ categories: [Milestones]
 I started as a Postdoctoral Research Associate in the Department of Human Genetics at the
 University of Utah, in [Aaron Quinlan's lab](http://quinlanlab.org/). I'm using statistical
 genetics in large human pedigrees to study cancer predisposition, mutation, and aging.
+
+[Read the UCGD welcome post](https://ucgd.genetics.utah.edu/?p=4761)

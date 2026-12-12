@@ -1,0 +1,11 @@
+---
+title: "AIM-AHEAD awards for data analysis and visual presentation"
+date: 2024-09-01
+image: /images/news-award.png
+categories: [Awards and Fellowships]
+---
+
+At the end of the AIM-AHEAD and NIH NCATS Traineeship in Advanced Data Analysis, I received
+the Outstanding Data Analysis and Communication Award, and our team received the
+Outstanding Visual Presentation Award. My project looked at thromboembolic risk for people
+with COVID-19 receiving estrogenic therapies.

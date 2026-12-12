@@ -1,0 +1,10 @@
+---
+title: "Top Oral Presentation Award at the JAX Scientific Symposium"
+date: 2023-05-15
+image: /images/news-award.png
+categories: [Awards and Fellowships]
+---
+
+I received the Top Oral Presentation Award at the 7th Annual JAX Scientific Symposium for
+my talk on how somatic mutation rates and spectra vary by tissue and genetic background in
+healthy mice.
