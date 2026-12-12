@@ -10,6 +10,9 @@ scholar\.google\.com
 # Genome Research sends automated checkers to a login page.
 doi\.org/10\.1101/gr\.
 genome\.cshlp\.org
+# UCGD's news site answers automated checkers with "not found", but the
+# welcome post opens fine in a browser (checked Dec 2026).
+ucgd\.genetics\.utah\.edu/\?p=4761
 # Font and script servers the site loads in the background, not real links.
 fonts\.googleapis\.com
 fonts\.gstatic\.com
