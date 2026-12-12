@@ -380,7 +380,8 @@ def run_new(cfg, dry):
     aff = " OR ".join(f'"{a}"[ad]' for a in cfg.get("affiliations", []))
     maybe = []
     for doi, d in pubmed_dois(f'{cfg["pubmed_name"]}[au] AND ({aff}) AND {min_year}:3000[dp]').items():
-        if doi not in dois and not title_match(d["title"], titles):
+        if (doi not in dois and not title_match(d["title"], titles)
+                and not (is_preprint(doi) and published_version(doi) in dois)):
             maybe.append(f"- {d['title']} ({d['year']}), [PubMed {d['pmid']}]"
                          f"(https://pubmed.ncbi.nlm.nih.gov/{d['pmid']}/)")
 
