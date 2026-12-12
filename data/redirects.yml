@@ -1,0 +1,65 @@
+# Old URLs from the Hugo site (2020-2024) that search engines and other sites
+# still link to. scripts/seo_postrender.py writes a redirect page for each one.
+# Keys are old paths; values are pages on the current site.
+# Old /post/<Name>/ links are handled automatically from the `aliases` in each
+# news item (a lower-case copy is added, since Hugo served lower-case URLs).
+
+# Hugo section and taxonomy pages
+/authors/admin/: /
+/project/: research.html
+/talk/: talks.html
+/event/: talks.html
+/visualization/: /
+/visualization/inaturalist-invasive-bubble-plot/: /
+/visualization/inaturalist-sankey-diagram/: /
+/category/media-coverage/: news.html
+/tag/genomics/: research.html
+/tag/bioinformatics/: research.html
+/tag/lichen/: publications.html
+/tag/infertility-and-reproduction/: research.html
+/tag/dei/: teaching.html
+/tag/data/: data-packages.html
+/tag/ecology/: publications.html
+/tag/data-stewardship/: data-packages.html
+/publication-type/: publications.html
+/publication-type/1/: publications.html
+/publication-type/2/: publications.html
+/publication-type/3/: publications.html
+/publication-type/4/: publications.html
+/publication-type/5/: publications.html
+/publication-type/6/: publications.html
+/publication-type/7/: publications.html
+/publication-type/8/: publications.html
+
+# Old project pages
+/project/bioinformatics-education/: teaching.html
+/project/biology-education/: teaching.html
+/project/community-science/: research.html
+/project/comparative-reproductive-biology/: research.html
+/project/evolutionary-genomics/: research.html
+/project/infertility-and-reproduction/: research.html
+/project/mohonk-preserve-data-publishing/: data-packages.html
+/project/mutation-rates/: research.html
+/project/natural-history-collections/: research.html
+/project/phenology/: research.html
+/project/science-accessibility/: research.html
+
+# Old publication pages
+/publication/agent-based-modeling-evolution/: publications.html
+/publication/digital_data_2020_oral_presentation/: talks.html
+/publication/digital_data_2020_poster_herbarium/: talks.html
+/publication/digital_data_2020_poster_milkweed/: talks.html
+/publication/ecological-and-evolutionary-modeling/: publications.html
+/publication/genome-scale-data-reveal-the-role-of-hybridization-in-lichen-forming-fungi/: publications.html
+/publication/institutional-differences/: publications.html
+/publication/mcn-chapter/: publications.html
+/publication/mohonk-preserve-amphibian-and-water-quality-monitoring-dataset-at-11-vernal-pools-from-1932-present/: data-packages.html
+/publication/mohonk-preserve-stream-water-quality-invasive-species-and-macroinvertebrate-sampling-from-2017-present/: data-packages.html
+/publication/natural-selection-and-camouflage/: publications.html
+/publication/pan-trap-color-preference-across-hymenoptera-in-a-forest-clearing/: publications.html
+/publication/phenological-networks/: publications.html
+/publication/phenology-climate-change-and-citizen-science/: publications.html
+/publication/risk-assessment-for-scientific-data/: publications.html
+/publication/translational-science-education/: publications.html
+/publication/twitter-alt-text/: publications.html
+/publication/vernal-pool-amphibian/: data-packages.html

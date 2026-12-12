@@ -1,0 +1,7 @@
+---
+title: "Page not found"
+---
+
+This page doesn't exist. The site was rebuilt in 2026, so some older links have moved.
+
+Try the [home page](/), [research](/research.html), [publications](/publications.html), or [news](/news.html).

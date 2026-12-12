@@ -4,3 +4,5 @@ _site/
 .DS_Store
 files/*.tex
 files/*.log
+
+**/*.quarto_ipynb

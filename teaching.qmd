@@ -1,5 +1,6 @@
 ---
 title: "Teaching and mentoring"
+description-meta: "Teaching and mentoring by Alexis Garretson, including Black in AI and Carpentries workshops."
 ---
 
 {{< include _generated/teaching.md >}}
