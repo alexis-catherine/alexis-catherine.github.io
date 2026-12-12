@@ -36,7 +36,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site")
-BASE = "https://alexis-catherine.github.io/"
+BASE = "https://alexisgarretson.com/"
 FONT_PRECONNECT = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
