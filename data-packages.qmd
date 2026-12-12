@@ -1,12 +1,12 @@
 ---
 title: "Data Packages"
-description-meta: "Open datasets published or co-curated by Alexis Garretson."
+description-meta: "Searchable catalog of the open datasets Alexis Garretson published or co-curated on GBIF and EDI."
 aliases:
   - /data-packages/
 ---
 
 Open datasets I have published or co-curated, from long-term ecological monitoring,
-natural history collections, and community science. See the
-[data reuse tracker](data-impact.qmd) for publications that use the GBIF datasets.
+natural history collections, and community science. See
+[data reuse](data-impact.qmd) for the publications that use the GBIF datasets.
 
-{{< include _generated/datasets.md >}}
+{{< include _generated/catalog.md >}}
