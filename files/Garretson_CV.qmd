@@ -14,7 +14,7 @@ format:
 ---
 
 ```{=latex}
-\cvheader{Alexis Garretson, PhD}{Statistical Genetics | Genome Stability | Cancer Risk | Reproductive Aging}{alexis.garretson@genetics.utah.edu}{alexis-catherine.github.io}{0000-0002-7260-0131}{alexis-catherine}
+\cvheader{Alexis Garretson, PhD}{Statistical Genetics | Genome Stability | Cancer Risk | Reproductive Aging}{alexis.garretson@genetics.utah.edu}{alexisgarretson.com}{0000-0002-7260-0131}{alexis-catherine}
 
 \cvsection{Current Research}
 

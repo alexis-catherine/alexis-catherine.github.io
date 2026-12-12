@@ -10,12 +10,14 @@ project:
   output-dir: _site
   resources:
     - google121a4942a06505e2.html
+    - CNAME
+    - robots.txt
     - site.webmanifest
     - images/icons/
 
 website:
   title: "Alexis Garretson"
-  site-url: https://alexis-catherine.github.io/
+  site-url: https://alexisgarretson.com/
   description: "Alexis Garretson, University of Utah: statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
   open-graph: true
   twitter-card: true
