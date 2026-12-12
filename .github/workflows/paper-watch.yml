@@ -1,0 +1,110 @@
+name: Monthly paper check
+
+# 1. New papers: looks for papers linked to Alexis's ORCID iD (ORCID, OpenAlex,
+#    Crossref, PubMed) that aren't in publications.yml, and for preprints on the
+#    list that have since been published. Opens a pull request with draft
+#    entries and the regenerated CV.
+# 2. Free versions: looks for new legal free copies (journal open access,
+#    PubMed Central, preprints) of papers already on the list. Opens a
+#    separate pull request.
+# Nothing changes on the site until a pull request is merged. If a check finds
+# nothing, it does nothing. Settings: data/paper_watch.yml. Script:
+# scripts/paper_watch.py.
+#
+# On a pull request that changes the check itself, it only reports what it
+# would do (in the run's summary) and opens nothing.
+
+on:
+  schedule:
+    - cron: "0 15 1 * *"   # 1st of each month, 8 AM Utah time
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  pull_request:
+    paths:
+      - .github/workflows/paper-watch.yml
+      - scripts/paper_watch.py
+      - data/paper_watch.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: paper-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - mode: new
+            branch: paper-check/new-papers
+            title: "New papers found by the monthly check"
+            commit: "Add new papers found by the monthly check"
+          - mode: free
+            branch: paper-check/free-versions
+            title: "Free versions found by the monthly check"
+            commit: "Add free-version links found by the monthly check"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+
+      - name: Run the check
+        id: run
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          DRY: ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
+        run: |
+          count=$(python3 scripts/paper_watch.py ${{ matrix.mode }} report.md $DRY)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          { echo "## ${{ matrix.title }}: $count"; echo; cat report.md; } >> "$GITHUB_STEP_SUMMARY"
+          # Also as an annotation, which shows on the pull request's checks.
+          echo "::notice title=${{ matrix.mode }}: $count change(s)::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' report.md | cut -c1-3900)"
+
+      - name: Regenerate the CV
+        if: steps.run.outputs.count != '0' && github.event_name != 'pull_request'
+        run: python3 scripts/build_cv.py
+
+      - name: Open or update the pull request
+        if: steps.run.outputs.count != '0' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ matrix.branch }}
+          TITLE: ${{ matrix.title }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add publications.yml data/paper_watch.yml files/Garretson_CV.qmd _generated
+          git commit -m "${{ matrix.commit }}"
+          # The branch belongs to this check; each run replaces it.
+          git push --force origin "$BRANCH"
+          {
+            cat report.md
+            echo
+            echo "---"
+            echo "Opened by the monthly paper check (\`.github/workflows/paper-watch.yml\`)."
+            echo "Edit \`publications.yml\` on this branch if anything needs fixing, then merge."
+            echo "Close without merging to skip these changes."
+          } > body.md
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file body.md
+          elif ! gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" \
+                 --body-file body.md --assignee "$OWNER"; then
+            # Happens if "Allow GitHub Actions to create and approve pull
+            # requests" is off in Settings > Actions > General. Fall back to
+            # an issue that links the branch.
+            url="${{ github.server_url }}/${{ github.repository }}/compare/$BASE...$BRANCH?expand=1"
+            { echo "The check couldn't open a pull request itself. [Open it here]($url)."; echo; cat body.md; } > issue.md
+            gh issue create --title "$TITLE" --body-file issue.md --assignee "$OWNER"
+          fi
