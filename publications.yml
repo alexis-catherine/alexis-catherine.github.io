@@ -6,6 +6,11 @@
 # topic (optional, Earlier work only): "Environmental health".
 #   Earlier papers without a topic are listed under "Ecology, community science, and collections".
 # The page groups by section and sorts by year automatically.
+# Free versions (optional; only post versions the publisher allows, usually the accepted manuscript):
+#   open_access: true  -> the main link is already free to read (shows "Open access")
+#   free: <url>        -> a legal free copy elsewhere (PMC, bioRxiv preprint, repository)
+#   free_label: "..."  -> text for that link (default "Free version")
+#   pdf: files/<name>.pdf  and  pdf_label: "..." -> a PDF hosted on this site (default "PDF")
 
 # ---- Preprints and in revision ----
 - title: "Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis"
@@ -81,6 +86,7 @@
   year: 2026
   venue: "Genetics 233(3), iyag131"
   link: https://doi.org/10.1093/genetics/iyag131
+  open_access: true
   section: Genetics and genomics
   selected: true
 - title: "Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction"
@@ -88,24 +94,30 @@
   year: 2026
   venue: "Genome Research 36(1), 50–60"
   link: https://doi.org/10.1101/gr.281180.125
+  free: https://pmc.ncbi.nlm.nih.gov/articles/PMC12758394/
+  free_label: Free full text (PMC)
   section: Genetics and genomics
 - title: "An individual-based model of basking sharks in Ireland"
   authors: "Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., Garretson, A."
   year: 2026
   venue: "Individual-based Ecology, e176474"
   link: https://doi.org/10.3897/ibe.2.176474
+  open_access: true
   section: Earlier work and collaborations
 - title: "Recruitment, rewiring and deep conservation in flowering plant gene regulation"
   authors: "Baumgart, L. A., Greenblum, S. I., Morales-Cruz, A., Wang, P., Zhang, Y., Yang, L., Chen, C., Dilworth, D. J., Garretson, A. C., Grosjean, N., He, G., Savage, E., Yoshinaga, Y., Blaby, I. K., Daum, C. G., O'Malley, R. C."
   year: 2025
   venue: "Nature Plants 11, 1514–1527"
   link: https://doi.org/10.1038/s41477-025-02047-0
+  free: https://doi.org/10.1101/2024.10.08.617089
+  free_label: Free preprint (bioRxiv)
   section: Genetics and genomics
 - title: "Public Health Concerns at the Intersection of Drinking Water Contamination and Low Healthcare Access in Maine"
   authors: "Garretson, A. C., Duffy, A., Hilliard, R., Taylor, A., Oliver-Olsen, C., Karns, M.*, & Disney, J."
   year: 2025
   venue: "Maine Policy Review"
   link: https://doi.org/10.53558/znox3244
+  open_access: true
   section: Earlier work and collaborations
   topic: Environmental health
 - title: "Examining Potential PFAS Contamination of Private Wells from a High School in Rural Maine"
@@ -113,6 +125,7 @@
   year: 2024
   venue: "Environmental Health Perspectives 132(12), 127701"
   link: https://doi.org/10.1289/EHP14653
+  open_access: true
   section: Earlier work and collaborations
   topic: Environmental health
 - title: "A Mixed Method Approach to Understanding the Public Health Impact of a School-Based Citizen Science Program to Reduce Arsenic in Private Well Water"
@@ -120,6 +133,7 @@
   year: 2024
   venue: "Environmental Health Perspectives"
   link: https://doi.org/10.1289/EHP13421
+  open_access: true
   pdf: files/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf
   section: Earlier work and collaborations
   topic: Environmental health
@@ -128,6 +142,8 @@
   year: 2023
   venue: "Development 150(4): dev201313"
   link: https://doi.org/10.1242/dev.201313
+  free: https://pmc.ncbi.nlm.nih.gov/articles/PMC10836652/
+  free_label: Free full text (PMC)
   section: Genetics and genomics
   selected: true
 - title: "Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus"
@@ -135,18 +151,21 @@
   year: 2023
   venue: "Ecology and Evolution 13(7), e10213"
   link: https://doi.org/10.1002/ece3.10213
+  open_access: true
   section: Earlier work and collaborations
 - title: "Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org"
   authors: "Garretson, A., Bailey, C., Taylor, A., Dabulewicz, A.*, Bisson, B., Dorn, N.*, Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J."
   year: 2023
   venue: "Maine Policy Review 32(2): 239–247"
   link: https://journals.maine.edu/mpr/article/view/2522
+  open_access: true
   section: Earlier work and collaborations
 - title: "Taxonomic assessment of two wild house mouse subspecies using whole-genome sequencing"
   authors: "Lawal, R. A., Mathis, V., Barter, M., Charette, J., Garretson, A., Dumont, B. L."
   year: 2022
   venue: "Scientific Reports 12, 20866"
   link: https://doi.org/10.1038/s41598-022-25420-x
+  open_access: true
   section: Genetics and genomics
 - title: "Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed"
   authors: "Garretson, A., Mohney, S.*, Silarszka, R.*, Cahill, M.*, Griffin, L.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E."
@@ -159,42 +178,50 @@
   year: 2022
   venue: "In Institutions and Incentives in Public Policy (Candela, Fike & Herzberg, eds.)"
   link: https://doi.org/10.5771/9781538160947
+  free: https://doi.org/10.1101/2021.01.07.425759
+  free_label: Free preprint (bioRxiv)
   section: Earlier work and collaborations
 - title: "Herbaria reveal herbivory and pathogen increases and shifts in senescence for northeastern United States maples over 150 years"
   authors: "Garretson, A., Forkner, R."
   year: 2021
   venue: "Frontiers in Forests and Global Change"
   link: https://doi.org/10.3389/ffgc.2021.664763
+  open_access: true
   section: Earlier work and collaborations
 - title: "Translational science education through citizen science"
   authors: "Young, A. M., van Mantgem, E. F., Garretson, A., Noel, C., Morelli, T."
   year: 2021
   venue: "Frontiers in Environmental Science"
   link: https://doi.org/10.3389/fenvs.2021.800433
+  open_access: true
   section: Earlier work and collaborations
 - title: "Citizen Science Can Improve Visitor Experience and Research Outcomes in Museums and Cultural Institutions"
   authors: "Garretson, A."
   year: 2021
   venue: "In Digital Museums: What's emerging in the field? Museum Computer Network"
-  link: ""
+  link: https://publications.mcn.edu/2020-scholars/citizen-science/
+  open_access: true
   section: Earlier work and collaborations
 - title: "Moths and frogs and E. coli, oh my!: Agent-based modeling of evolutionary systems"
   authors: "Garretson, A., Crerar, L."
   year: 2021
   venue: "CourseSource"
   link: https://doi.org/10.24918/cs.2021.35
+  open_access: true
   section: Earlier work and collaborations
 - title: "Genome-scale data reveal the role of hybridization in lichen-forming fungi"
   authors: "Keuler, R., Garretson, A., Saunders, T., et al."
   year: 2020
   venue: "Scientific Reports"
   link: https://doi.org/10.1038/s41598-020-58279-x
+  open_access: true
   section: Genetics and genomics
 - title: "Vernal pool amphibian breeding ecology monitoring from 1931 to present: A harmonised historical and ongoing observational ecology dataset"
   authors: "Garretson, A., Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E."
   year: 2020
   venue: "Biodiversity Data Journal"
   link: https://doi.org/10.3897/BDJ.8.e50121
+  open_access: true
   section: Earlier work and collaborations
 - title: "Pan trap color preference across Hymenoptera in a forest clearing"
   authors: "Buffington, M. L., Garretson, A., Kula, R., Gates, M. W., Carpenter, R., Smith, D. R., Kula, A. A."
@@ -209,16 +236,19 @@
   year: 2026
   venue: "Nature 649(8099), 1139–1146"
   link: https://doi.org/10.1038/s41586-025-09962-4
+  open_access: true
   section: Consortium contributions
 - title: "Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology"
   authors: "Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., … Garretson, A., … Whelan, S."
   year: 2025
   venue: "BMC Biology 23(1), 35"
   link: https://doi.org/10.1186/s12915-024-02101-x
+  open_access: true
   section: Consortium contributions
 - title: "Risk Assessment for Scientific Data"
   authors: "Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., Garretson, A., Hou, C.-Y., EDGI, ESIP"
   year: 2020
   venue: "Data Science Journal"
   link: https://doi.org/10.5334/dsj-2020-010
+  open_access: true
   section: Consortium contributions
