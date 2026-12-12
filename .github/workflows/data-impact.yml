@@ -1,7 +1,7 @@
 name: Monthly data reuse update
 
 # Asks the GBIF API which publications cite the CEHL and Mohonk datasets,
-# refreshes the data catalog on the Data packages page (GBIF + EDI),
+# refreshes the data catalog on the Data packages page (GBIF details),
 # saves the result (data/gbif_impact.json and _generated/data-impact.md),
 # and redeploys the site if anything changed. Settings and the list of
 # publishers are in data/gbif_impact.yml.
@@ -19,7 +19,6 @@ on:
       - scripts/gbif_impact.py
       - data/gbif_impact.yml
       - scripts/data_catalog.py
-      - data/data_catalog.yml
 
 permissions:
   contents: write

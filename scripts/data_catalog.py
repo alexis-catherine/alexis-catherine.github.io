@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Build the searchable data catalog on the Data packages page.
 
-    python3 scripts/data_catalog.py            # fetch details from GBIF and EDI, then render
+    python3 scripts/data_catalog.py            # fetch details from GBIF, then render
     python3 scripts/data_catalog.py --render   # only rebuild the page from saved data
 
-Datasets come from three places:
+Datasets come from two places:
   - GBIF: every dataset tracked by the data reuse tracker (data/gbif_impact.json,
     i.e. everything published through CEHL and Mohonk), with descriptions and
     dates from the GBIF API.
-  - EDI: packages on the Environmental Data Initiative portal with Garretson as
-    an author (data/data_catalog.yml sets the search and any exclusions).
-  - data/cv.yml: any EDI or GBIF dataset on the CV that the searches missed.
+  - data/cv.yml: the EDI packages (and any other GBIF dataset) in the CV's
+    Data Packages section. EDI's search API turns away GitHub's servers, so
+    add new EDI packages to the CV.
 
 Saved data: data/data_catalog.json. Page content: _generated/catalog.md.
 Runs monthly with the data reuse update (.github/workflows/data-impact.yml).
@@ -22,16 +22,13 @@ import json
 import re
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = ROOT / "data" / "data_catalog.yml"
 IMPACT = ROOT / "data" / "gbif_impact.json"
 CV = ROOT / "data" / "cv.yml"
 DATA = ROOT / "data" / "data_catalog.json"
@@ -97,52 +94,14 @@ def gbif_details(key):
     }
 
 
-def edi_search(cfg):
-    params = {"q": cfg.get("edi_query", "author:garretson"), "rows": 200,
-              "fl": "packageid,title,doi,pubdate,begindate,enddate,abstract,author,keyword"}
-    raw = fetch_url("https://pasta.lternet.edu/package/search/eml?" + urllib.parse.urlencode(params))
-    if not raw:
-        return None
-    out = []
-    for doc in ET.fromstring(raw).iter("document"):
-        def text(tag):
-            el = doc.find(tag)
-            return (el.text or "").strip() if el is not None else ""
-        authors = [a.text.strip() for a in doc.iter("author") if a.text]
-        keywords = [k.text.strip() for k in doc.iter("keyword") if k.text]
-        doi = text("doi").removeprefix("doi:")
-        out.append({
-            "id": text("packageid"),
-            "repo": "EDI",
-            "title": plain(text("title")),
-            "doi": doi or None,
-            "url": f"https://doi.org/{doi}" if doi else
-                   f"https://portal.edirepository.org/nis/mapbrowse?packageid={text('packageid')}",
-            "description": plain(text("abstract")),
-            "published": year_of(text("pubdate")),
-            "start": year_of(text("begindate")),
-            "end": year_of(text("enddate")),
-            "authors": authors,
-            "keywords": keywords[:12],
-        })
-    return out
-
-
-def fetch(cfg, old):
+def fetch():
     impact = json.loads(IMPACT.read_text())
     keys = [d["key"] for d in impact["datasets"]]
     with ThreadPoolExecutor(8) as pool:
         details = dict(pool.map(gbif_details, keys))
     log(f"GBIF: {sum(bool(v) for v in details.values())}/{len(keys)} datasets")
 
-    edi = edi_search(cfg)
-    if edi is None:
-        log("EDI search failed; keeping the EDI list from the last run")
-        edi = old.get("edi", [])
-    exclude = set(cfg.get("exclude") or [])
-    edi = [p for p in edi if p["id"] not in exclude and (p.get("doi") or "") not in exclude]
-    log(f"EDI: {len(edi)} packages")
-    return {"updated": dt.date.today().isoformat(), "gbif": details, "edi": edi}
+    return {"updated": dt.date.today().isoformat(), "gbif": details}
 
 
 # --------------------------------------------------------------------------
@@ -172,8 +131,10 @@ def build_entries(data):
     entries = []
     for d in impact["datasets"]:
         det = data["gbif"].get(d["key"], {})
+        # Some datasets are published on EDI and mirrored to GBIF under EDI's DOI.
+        both = "10.6073/pasta" in (d.get("doi") or "")
         entries.append({
-            "repo": "GBIF",
+            "repo": "GBIF EDI" if both else "GBIF",
             "program": program_of(d["title"], d["publisher"]),
             "title": re.sub(r"\s*-\s*Powered by Anecdata\.org\s*$", "", d["title"]),
             "url": f"https://doi.org/{d['doi']}" if d.get("doi") else f"https://www.gbif.org/dataset/{d['key']}",
@@ -184,10 +145,8 @@ def build_entries(data):
             "records": d.get("records"),
             "kind": det.get("type", ""),
         })
-    for p in data["edi"]:
-        entries.append({**p, "program": program_of(p["title"])})
-
-    # Anything on the CV the searches missed.
+    # EDI packages, and any GBIF dataset not published through CEHL or Mohonk,
+    # come from the Data Packages section of the CV.
     seen = {norm_doi(x.get("doi")) for x in entries} | {x["title"].lower() for x in entries}
     cv = yaml.safe_load(CV.read_text())
     for x in cv.get("datasets", []):
@@ -201,7 +160,7 @@ def build_entries(data):
             "description": "", "published": x.get("year"), "start": None, "end": None,
         })
     order = {"Mohonk": 0, "CEHL": 1, "Other": 2}
-    entries.sort(key=lambda x: (order[x["program"]], x["repo"], x["title"].lower()))
+    entries.sort(key=lambda x: (order[x["program"]], x["title"].lower()))
     return entries
 
 
@@ -214,7 +173,7 @@ def card(x):
         years = f"{x['start']}–{x['end']}"
     elif x.get("start") or x.get("end"):
         years = str(x.get("start") or x.get("end"))
-    meta = [f'<span class="cat-badge cat-{x["repo"].lower()}">{x["repo"]}</span>',
+    meta = [" ".join(f'<span class="cat-badge">{r}</span>' for r in x["repo"].split()),
             e(PROGRAM_NAMES[x["program"]])]
     if years:
         meta.append(f"Covers {years}")
@@ -247,7 +206,7 @@ SCRIPT = """<script>
   function update() {
     var words = q.value.toLowerCase().split(/\\s+/).filter(Boolean), n = 0;
     items.forEach(function (li) {
-      var ok = (!repo.value || li.dataset.repo === repo.value) &&
+      var ok = (!repo.value || li.dataset.repo.split(' ').indexOf(repo.value) !== -1) &&
                (!prog.value || li.dataset.program === prog.value) &&
                words.every(function (w) { return li.dataset.search.indexOf(w) !== -1; });
       li.hidden = !ok; if (ok) n++;
@@ -263,7 +222,7 @@ SCRIPT = """<script>
 def render(data):
     entries = build_entries(data)
     programs = [p for p in ("Mohonk", "CEHL", "Other") if any(x["program"] == p for x in entries)]
-    repos = [r for r in ("GBIF", "EDI") if any(x["repo"] == r for x in entries)]
+    repos = [r for r in ("GBIF", "EDI") if any(r in x["repo"].split() for x in entries)]
     controls = (
         '<div class="cat-controls" role="search">'
         '<label class="visually-hidden" for="cat-q">Search datasets</label>'
@@ -277,22 +236,21 @@ def render(data):
         '</div><p id="cat-count" class="cat-count" aria-live="polite"></p>')
     listing = '<ul class="cat-list">' + "".join(card(x) for x in entries) + "</ul>"
     updated = dt.date.fromisoformat(data["updated"]).strftime("%B %-d, %Y")
-    counts = ", ".join(f"{sum(x['repo'] == r for x in entries)} on {r}" for r in repos)
-    out = (f"*{len(entries)} datasets ({counts}). Details from GBIF and EDI, updated {updated}.*\n\n"
+    counts = ", ".join(f"{sum(r in x['repo'].split() for x in entries)} on {r}" for r in repos)
+    out = (f"*{len(entries)} datasets ({counts}). Details from GBIF, updated {updated}.*\n\n"
            "```{=html}\n" + controls + listing + SCRIPT + "\n```\n")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(out)
 
 
 def main():
-    cfg = yaml.safe_load(CONFIG.read_text()) if CONFIG.exists() else {}
     old = json.loads(DATA.read_text()) if DATA.exists() else {}
     if "--render" in sys.argv:
         if not old:
             sys.exit("No saved data yet; run without --render first.")
         data = old
     else:
-        data = fetch(cfg, old)
+        data = fetch()
         DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     render(data)
 
