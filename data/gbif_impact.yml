@@ -30,9 +30,7 @@ max_downloads_checked_per_paper: 25
 # at the start of a word, ignoring case: 'coast' also matches 'coastal',
 # and '\b' marks a word end ('sea\b' matches 'sea' but not 'season').
 # Edit freely; run `python3 scripts/gbif_impact.py --render` to rebuild.
-themes:
-  - name: Disease & public health
-    patterns: ['disease', 'pathogen', 'parasite', 'infect', 'epidemi', 'zoono',
-               'vector.?borne', 'ticks?\b', 'lyme', 'mosquito', 'malaria',
-               'public health', 'human health', 'health risk', 'virus', 'viral',
-               'harmful algal']
+themes: []
+# Example:
+#  - name: Disease & public health
+#    patterns: ['disease', 'pathogen', 'parasite', 'infect', 'public health']
