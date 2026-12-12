@@ -26,9 +26,6 @@ about:
     - icon: github
       text: GitHub
       href: https://github.com/alexis-catherine
-    - icon: people
-      text: Quinlan Lab
-      href: http://quinlanlab.org/team.html#x-alexis-garretson-bio
     - icon: envelope
       text: Email
       href: mailto:alexis.garretson@genetics.utah.edu
