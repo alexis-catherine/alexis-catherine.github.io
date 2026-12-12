@@ -1,5 +1,6 @@
 ---
 title: "Publications"
+description-meta: "Publications by Alexis Garretson on germline mutation, cancer predisposition, fertility, and statistical genetics."
 listing:
   contents: publications.yml
   template: publications.ejs

@@ -1,5 +1,6 @@
 ---
 title: "News archive"
+description-meta: "Older news from Alexis Garretson."
 listing:
   contents: news-archive
   sort: "date desc"

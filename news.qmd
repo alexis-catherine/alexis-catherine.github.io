@@ -1,5 +1,6 @@
 ---
 title: "News"
+description-meta: "News from Alexis Garretson: papers, awards, talks, and fellowships."
 listing:
   contents: news
   sort: "date desc"

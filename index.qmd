@@ -3,6 +3,12 @@ title: "Alexis Garretson"
 subtitle: "Genome Stability · Statistical genetics · University of Utah"
 description-meta: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
 image: images/avatar.jpg
+image-alt: "Photo of Alexis Garretson"
+open-graph:
+  description: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
+twitter-card:
+  description: "Alexis Garretson is a postdoctoral fellow at the University of Utah using statistical genetics in pedigrees to study cancer predisposition, aging, and reproduction."
+include-in-header: _includes/person-schema.html
 about:
   template: trestles
   image-shape: round

@@ -1,12 +1,15 @@
 project:
   type: website
   pre-render: python3 scripts/build_cv.py
+  post-render: python3 scripts/seo_postrender.py
   render:
     - "*.qmd"
     - "news/**/*.qmd"
     - "news-archive/**/*.qmd"
     - "files/Garretson_CV.qmd"
   output-dir: _site
+  resources:
+    - google121a4942a06505e2.html
 
 website:
   title: "Alexis Garretson"
@@ -15,6 +18,7 @@ website:
   open-graph: true
   twitter-card: true
   favicon: favicon.ico
+  image: images/avatar.jpg
   navbar:
     left:
       - href: index.qmd

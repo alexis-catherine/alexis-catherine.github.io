@@ -1,5 +1,6 @@
 ---
 title: "Data Packages"
+description-meta: "Open datasets published or co-curated by Alexis Garretson."
 aliases:
   - /data-packages/
 ---
