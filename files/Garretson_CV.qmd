@@ -86,7 +86,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.}, \& Dumont, B. L. (2023). Genetic background shapes the fitness consequences of communal breeding in house mice. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2023.02.13.526889}{doi:10.1101/2023.02.13.526889}
 
-\item \textbf{Garretson, A.}, Feldsine, N., Napoli, M., Long, E. C., \& Forkner, R. E. (2022). Networks of Phenological Synchrony Reveal a Highly Interconnected Ecosystem and Potential Vulnerability to Climate-Driven Mismatches. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2022.07.11.49934}{doi:10.1101/2022.07.11.49934}
+\item \textbf{Garretson, A.}, Feldsine, N., Napoli, M., Long, E. C., \& Forkner, R. E. (2022). Networks of Phenological Synchrony Reveal a Highly Interconnected Ecosystem and Potential Vulnerability to Climate-Driven Mismatches. \textit{bioRxiv.} \textsc{in revision}. \href{https://doi.org/10.1101/2022.07.11.499341}{doi:10.1101/2022.07.11.499341}
 
 \item Gum, J., Blake, R. E., Wyborn, L., Nurnberger, A., Choi, J., Crall, A., Duerr, R., Koren, G., \textbf{Garretson, A.}, Broadhurst, R., ten Brink, T., \& Berys-Gonzalez, C. (2022). Can a Data Repository Survive a Crisis? Development of the Repository Crisis Scorecards. \textit{EarthArXiv.} \textsc{in submission}. \href{https://doi.org/10.31223/X57F7Q}{doi:10.31223/X57F7Q}
 
@@ -124,7 +124,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.}, Cuddy, T.*, Duffy, A., Forkner, R. (2023). Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus. \textit{Ecology and Evolution 13(7), e10213.} \href{https://doi.org/10.1002/ece3.10213}{doi:10.1002/ece3.10213}
 
-\item \textbf{Garretson, A.}, Bailey, C., Taylor, A., Dabulewicz, A.*, Bisson, B., Dorn, N.*, Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J. (2023). Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org. \textit{Maine Policy Review 32(2): 239--247.} \href{https://digitalcommons.library.umaine.edu/mpr/vol32/iss2/43}{digitalcommons.library.umaine.edu}
+\item \textbf{Garretson, A.}, Bailey, C., Taylor, A., Dabulewicz, A.*, Bisson, B., Dorn, N.*, Kaczor, K., Nahf, M. A., Webber, H., Whiting, M., Disney, J. (2023). Citizen and Community Science Approaches to Understanding Changes in Coastal Habitats Using Anecdata.org. \textit{Maine Policy Review 32(2): 239--247.} \href{https://journals.maine.edu/mpr/article/view/2522}{journals.maine.edu}
 
 \item \textbf{Garretson, A.}, Mohney, S.*, Silarszka, R.*, Cahill, M.*, Griffin, L.*, Mohonk Preserve Stream Watch Citizen Scientists, Feldsine, N., Napoli, M., Long, E. (2022). Citizen science and land use data provide insight into the invasive riparian plant composition of the Hudson River Valley Watershed. \textit{Invasive Plant Science and Management.} \href{https://doi.org/10.1017/inp.2022.26}{doi:10.1017/inp.2022.26}
 

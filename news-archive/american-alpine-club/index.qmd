@@ -7,4 +7,4 @@ date: '2020-05-26'
 image: featured.jpg
 ---
 
-My collaborator [Rachel Keuler](http://rachelkeuler.com/) and I were selected to recieve a grant from the American Alpine Club to investigate the impacts of rock climbing on smooth rock tripe lichen.
+My collaborator Rachel Keuler and I were selected to recieve a grant from the American Alpine Club to investigate the impacts of rock climbing on smooth rock tripe lichen.
