@@ -98,8 +98,8 @@ A(r"\cvsection{Publications}")
 A(r"\cvnote{\textbf{Bold}: me. *: student co-author.}")
 groups = [("Preprints and manuscripts under review", "In the pipeline"),
           ("Genetics and genomics", "Genetics and genomics"),
-          ("Other peer-reviewed publications", "Earlier work and collaborations"),
-          ("Consortium and community contributions", "Consortium contributions")]
+          ("Consortium and community contributions", "Consortium contributions"),
+          ("Other peer-reviewed publications", "Earlier work and collaborations")]
 first = True
 for label, sec in groups:
     ps = by_section(sec)

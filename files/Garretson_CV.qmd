@@ -110,6 +110,18 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \end{enumerate}
 
+\cvsubsection{Consortium and community contributions}
+
+\begin{enumerate}[resume*=pubs]
+
+\item Center for AI Safety, Scale AI, HLE Contributors Consortium. (2026). A benchmark of expert-level academic questions to assess AI capabilities. \textit{Nature 649(8099), 1139--1146.} \href{https://doi.org/10.1038/s41586-025-09962-4}{doi:10.1038/s41586-025-09962-4}
+
+\item Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., \ldots{} \textbf{Garretson, A.}, \ldots{} Whelan, S. (2025). Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology. \textit{BMC Biology 23(1), 35.} \href{https://doi.org/10.1186/s12915-024-02101-x}{doi:10.1186/s12915-024-02101-x}
+
+\item Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., \textbf{Garretson, A.}, Hou, C.-Y., EDGI, ESIP. (2020). Risk Assessment for Scientific Data. \textit{Data Science Journal.} \href{https://doi.org/10.5334/dsj-2020-010}{doi:10.5334/dsj-2020-010}
+
+\end{enumerate}
+
 \cvsubsection{Other peer-reviewed publications}
 
 \begin{enumerate}[resume*=pubs]
@@ -141,18 +153,6 @@ I am a statistical geneticist studying how genome stability and gene-environment
 \item \textbf{Garretson, A.}, Napoli, M., Feldsine, N., Adler-Colvin, P.*, Long, E. (2020). Vernal pool amphibian breeding ecology monitoring from 1931 to present: A harmonised historical and ongoing observational ecology dataset. \textit{Biodiversity Data Journal.} \href{https://doi.org/10.3897/BDJ.8.e50121}{doi:10.3897/BDJ.8.e50121}
 
 \item Buffington, M. L., \textbf{Garretson, A.}, Kula, R., Gates, M. W., Carpenter, R., Smith, D. R., Kula, A. A. (2020). Pan trap color preference across Hymenoptera in a forest clearing. \textit{Entomologia Experimentalis et Applicata.} \href{https://doi.org/10.1111/eea.13008}{doi:10.1111/eea.13008}
-
-\end{enumerate}
-
-\cvsubsection{Consortium and community contributions}
-
-\begin{enumerate}[resume*=pubs]
-
-\item Center for AI Safety, Scale AI, HLE Contributors Consortium. (2026). A benchmark of expert-level academic questions to assess AI capabilities. \textit{Nature 649(8099), 1139--1146.} \href{https://doi.org/10.1038/s41586-025-09962-4}{doi:10.1038/s41586-025-09962-4}
-
-\item Gould, E., Fraser, H. S., Parker, T. H., Nakagawa, S., Griffith, S. C., \ldots{} \textbf{Garretson, A.}, \ldots{} Whelan, S. (2025). Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology. \textit{BMC Biology 23(1), 35.} \href{https://doi.org/10.1186/s12915-024-02101-x}{doi:10.1186/s12915-024-02101-x}
-
-\item Mayernik, M. S., Breseman, K., Downs, R. R., Duerr, R., \textbf{Garretson, A.}, Hou, C.-Y., EDGI, ESIP. (2020). Risk Assessment for Scientific Data. \textit{Data Science Journal.} \href{https://doi.org/10.5334/dsj-2020-010}{doi:10.5334/dsj-2020-010}
 
 \end{enumerate}
 
