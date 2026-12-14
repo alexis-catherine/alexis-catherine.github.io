@@ -39,6 +39,8 @@
 /project/evolutionary-genomics/: research.html
 /project/infertility-and-reproduction/: research.html
 /project/mohonk-preserve-data-publishing/: data-packages.html
+/project/data-publishing/: data-packages.html
+/project/diversity-and-inclusion/: teaching.html
 /project/mutation-rates/: research.html
 /project/natural-history-collections/: research.html
 /project/phenology/: research.html
@@ -64,4 +66,16 @@
 /publication/twitter-alt-text/: publications.html
 /publication/vernal-pool-amphibian/: data-packages.html
 /publication/maine-policy/: publications.html
+/publication/aaa/: publications.html
+/publication/atlas-plant/: publications.html
+/publication/bactrianus/: publications.html
+/publication/herbarium-maple/: publications.html
+/publication/humanities-last-exam/: publications.html
+/publication/invasive-plants/: publications.html
+/publication/milkweed-bugs/: publications.html
+/publication/mouse-distribution/: publications.html
+/publication/pfas/: publications.html
+/publication/reproductive-genomics/: publications.html
+/publication/same-data/: publications.html
+/publication/trios-pairs/: publications.html
 /tags/leadership/: news.html

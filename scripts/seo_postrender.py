@@ -9,7 +9,9 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
 2. Rewrites sitemap.xml to use the same clean URLs.
 3. Writes redirect pages for old Hugo URLs listed in data/redirects.yml, and
    lower-case copies of the /post/<Name>/ aliases (Hugo served lower case).
-4. Copies the CV to old PDF paths that are still linked from elsewhere.
+4. Copies the CV to old PDF paths that are still linked from elsewhere, and
+   copies the papers, slides and handouts the Hugo site kept in its page
+   folders back to their old paths (data/legacy_files.yml).
 5. Accessibility fixes for Quarto listings: the category thumbnails get
    empty alt text (they are decorative; the post title names the link), the
    duplicate thumbnail links on the News page are hidden from screen readers
@@ -320,6 +322,17 @@ def copy_old_cv_paths() -> None:
         shutil.copyfile(cv, dest)
 
 
+def copy_legacy_files() -> None:
+    data = yaml.safe_load((ROOT / "data" / "legacy_files.yml").read_text()) or {}
+    for old, src in data.items():
+        source = ROOT / src
+        if not source.is_file():
+            raise SystemExit(f"data/legacy_files.yml: {src} not found")
+        dest = SITE / old.strip("/")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+
+
 if __name__ == "__main__":
     split_home_links()
     add_canonical_tags()
@@ -327,3 +340,4 @@ if __name__ == "__main__":
     lowercase_post_aliases()
     apply_redirect_file()
     copy_old_cv_paths()
+    copy_legacy_files()
