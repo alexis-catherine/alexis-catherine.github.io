@@ -14,6 +14,9 @@ I wrote it for the [blood and aging project](../research.qmd#current-projects),
 where shifts in blood cell makeup with age confound heritable aging signals in
 whole-blood sequencing.
 
+compQG and [rrQG](rrqg.qmd) are sibling packages: compQG for compositional
+traits, rrQG for single or multiple non-compositional traits.
+
 ## Install
 
 ```r

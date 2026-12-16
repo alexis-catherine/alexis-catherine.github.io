@@ -56,6 +56,14 @@ website:
             text: Data packages
           - href: data-impact.qmd
             text: Data reuse
+      - text: Software
+        menu:
+          - href: research.qmd#software
+            text: Overview
+          - href: https://alexisgarretson.com/compQG/
+            text: compQG docs
+          - href: https://alexisgarretson.com/rrQG/
+            text: rrQG docs
       - href: talks.qmd
         text: Talks
       - href: teaching.qmd

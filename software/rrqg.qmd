@@ -1,0 +1,29 @@
+---
+title: "rrQG"
+description: "An R package for random regression animal models in MCMCglmm."
+---
+
+rrQG fits random regression animal models in
+[MCMCglmm](https://CRAN.R-project.org/package=MCMCglmm): genetic and permanent
+environment curves over age with Legendre polynomials. It reports additive
+genetic variance, heritability and repeatability at each age, on the latent
+scale and, for Poisson and binary traits, on the observed scale via
+[QGglmm](https://CRAN.R-project.org/package=QGglmm). It handles Poisson offsets,
+sex-specific curves and their cross-sex genetic correlation, several traits at
+once, and a pedigree, relationship matrix or phylogeny.
+
+rrQG and [compQG](compqg.qmd) are sibling packages: compQG for compositional
+traits, rrQG for single or multiple non-compositional traits.
+
+## Install
+
+```r
+# install.packages("remotes")
+remotes::install_github("alexis-catherine/rrQG")
+```
+
+## Documentation
+
+- [Get started](https://alexisgarretson.com/rrQG/articles/rrQG.html)
+- [Function reference](https://alexisgarretson.com/rrQG/reference/)
+- [Source on GitHub](https://github.com/alexis-catherine/rrQG)
