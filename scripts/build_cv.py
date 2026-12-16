@@ -98,8 +98,8 @@ A(r"\cvsection{Publications}")
 A(r"\cvnote{\textbf{Bold}: me. *: student co-author.}")
 groups = [("Preprints and manuscripts under review", "In the pipeline"),
           ("Genetics and genomics", "Genetics and genomics"),
-          ("Other peer-reviewed publications", "Earlier work and collaborations"),
-          ("Consortium and community contributions", "Consortium contributions")]
+          ("Consortium and community contributions", "Consortium contributions"),
+          ("Other peer-reviewed publications", "Earlier work and collaborations")]
 first = True
 for label, sec in groups:
     ps = by_section(sec)
@@ -155,19 +155,15 @@ for s in cv["service"]:
 A(r"\cvsection{Additional Fellowships and Scholarships}")
 A(r"{\small %s\par}" % ("; ".join(
     "%s (%s)" % (tex(i.split(", ")[0]), g["year"]) for g in cv["other_fellowships"] for i in g["items"]) + "."))
+if cv.get("earlier_fellowships"):
+    A(r"\cvnote{%s}" % tex(cv["earlier_fellowships"]))
 
 A(r"\cvsection{Professional Development}")
 for s in cv["professional_development"]:
     A(item(s["years"], tex(s["item"])))
 
-A(r"\cvsection{Data Packages}")
-A(r"\cvnote{%s}" % tex(cv["datasets_note"]))
-A(r"\begin{enumerate}[label=\arabic*.]")
-for d in cv["datasets"]:
-    A(r"\item %s (%s). %s \textit{%s}. %s" % (me_tex(d["authors"]), d["year"], end(tex(d["title"])),
-      {"GBIF": "Global Biodiversity Information Facility", "EDI": "Environmental Data Initiative"}[d["repo"]],
-      link_tex("https://doi.org/" + d["doi"], "doi:" + d["doi"])))
-A(r"\end{enumerate}")
+# Data packages are left off the PDF CV (Alexis's choice, Dec 2026); they are
+# listed on the website's Data packages page (scripts/data_catalog.py).
 
 body = "\n\n".join(L)
 qmd = """---
@@ -214,14 +210,6 @@ t.append("\n## Published curricula\n")
 t += ["- " + c for c in cv["curricula"]]
 write("_generated/teaching.md", "\n".join(t) + "\n")
 
-d = [cv["datasets_note"] + "\n"]
-for repo, name in [("GBIF", "Global Biodiversity Information Facility (GBIF)"), ("EDI", "Environmental Data Initiative (EDI)")]:
-    d.append("## %s\n" % name)
-    for x in cv["datasets"]:
-        if x["repo"] == repo:
-            d.append("- **%s** (%s). %s. [doi:%s](https://doi.org/%s)" % (x["title"], x["year"], x["authors"], x["doi"], x["doi"]))
-    d.append("")
-write("_generated/datasets.md", "\n".join(d) + "\n")
 def pres_md(t):
     authors = t["authors"].replace("*", "\\*")
     authors = ME.sub(lambda m: "**" + m.group(1) + "**", authors)

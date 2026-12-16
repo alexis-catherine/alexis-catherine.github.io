@@ -1,0 +1,33 @@
+# Files the old Hugo site (2020-2025) served inside its page folders, such as
+# /publication/natural-selection-and-camouflage/Natural-selection-and-camouflage.pdf.
+# Google and other sites still link to these addresses, and GitHub Pages can't
+# redirect a PDF, so scripts/seo_postrender.py copies each file back to its old
+# path after every render. Keys are old paths (Hugo lower-cased the folder
+# names, not the file names); values are files in this repository.
+"/project/biology-education/Comparisons_between_groups.pdf": "files/legacy/Comparisons_between_groups.pdf"
+"/project/biology-education/Descriptive_Statistics.pdf": "files/legacy/Descriptive_Statistics.pdf"
+"/project/biology-education/R_Regression.pdf": "files/legacy/R_Regression.pdf"
+"/project/biology-education/R_Regression_exercise.pdf": "files/legacy/R_Regression_exercise.pdf"
+"/publication/aaa/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf": "files/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf"
+"/publication/agent-based-modeling-evolution/Agent-Based-Modeling-Evolution.pdf": "files/Agent-Based-Modeling-Evolution.pdf"
+"/publication/digital_data_2020_oral_presentation/Digital_Data_2020_Oral_Presentation.pdf": "files/Digital_Data_2020_Oral_Presentation.pdf"
+"/publication/digital_data_2020_poster_herbarium/Digital_Data_2020_Poster_Herbarium.pdf": "files/Digital_Data_2020_Poster_Herbarium.pdf"
+"/publication/digital_data_2020_poster_milkweed/Digital_Data_2020_Poster_Milkweed.pptx": "files/legacy/Digital_Data_2020_Poster_Milkweed.pptx"
+"/publication/ecological-and-evolutionary-modeling/AgentBasedModeling_308.pdf": "files/AgentBasedModeling_308.pdf"
+"/publication/ecological-and-evolutionary-modeling/Ecological-and-evolutionary-modeling.pdf": "files/legacy/Ecological-and-evolutionary-modeling.pdf"
+"/publication/herbarium-maple/Herbarium-Maple.pdf": "files/Herbarium-Maple.pdf"
+"/publication/institutional-differences/Garretson_2021.pdf": "files/Garretson_2021.pdf"
+"/publication/mcn-chapter/MCN-Chapter.pdf": "files/MCN-Chapter.pdf"
+"/publication/maine-policy/Citizen and Community Science Approaches to Understanding Changes.pdf": "files/Citizen and Community Science Approaches to Understanding Changes.pdf"
+"/publication/milkweed-bugs/10.1002-ece3.10213Figure3102130001.pptx": "files/legacy/10.1002-ece3.10213Figure3102130001.pptx"
+"/publication/mouse-distribution/2024.07.09.602589v2.full.pdf": "files/2024.07.09.602589v2.full.pdf"
+"/publication/natural-selection-and-camouflage/Data_Sheet_Bug_Hunt.xlsx": "files/legacy/Data_Sheet_Bug_Hunt.xlsx"
+"/publication/natural-selection-and-camouflage/Natural-selection-and-camouflage.pdf": "files/Natural-selection-and-camouflage.pdf"
+"/publication/natural-selection-and-camouflage/Natural_Selection_and_Camouflage_Powerpoint.pdf": "files/legacy/Natural_Selection_and_Camouflage_Powerpoint.pdf"
+"/publication/pan-trap-color-preference-across-hymenoptera-in-a-forest-clearing/Pan-trap-color-preference-across-Hymenoptera-in-a-forest-clearing.pdf": "files/Pan-trap-color-preference-across-Hymenoptera-in-a-forest-clearing.pdf"
+"/publication/phenological-networks/Mohonk Phenology Manuscript Document.pdf": "files/Mohonk Phenology Manuscript Document.pdf"
+"/publication/phenology-climate-change-and-citizen-science/Phenology-climate-change-and-citizen-science.pdf": "files/Phenology-climate-change-and-citizen-science.pdf"
+"/publication/phenology-climate-change-and-citizen-science/Phenology_Lab_Spring_2018.pdf": "files/legacy/Phenology_Lab_Spring_2018.pdf"
+"/publication/phenology-climate-change-and-citizen-science/StreamWatch_Data.csv": "files/legacy/StreamWatch_Data.csv"
+"/publication/translational-science-education/Translational-Science-Education.pdf": "files/Translational-Science-Education.pdf"
+"/publication/twitter-alt-text/Twitter-Alt-Text.pdf": "files/Twitter-Alt-Text.pdf"

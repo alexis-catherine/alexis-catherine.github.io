@@ -9,7 +9,9 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
 2. Rewrites sitemap.xml to use the same clean URLs.
 3. Writes redirect pages for old Hugo URLs listed in data/redirects.yml, and
    lower-case copies of the /post/<Name>/ aliases (Hugo served lower case).
-4. Copies the CV to old PDF paths that are still linked from elsewhere.
+4. Copies the CV to old PDF paths that are still linked from elsewhere, and
+   copies the papers, slides and handouts the Hugo site kept in its page
+   folders back to their old paths (data/legacy_files.yml).
 5. Accessibility fixes for Quarto listings: the category thumbnails get
    empty alt text (they are decorative; the post title names the link), the
    duplicate thumbnail links on the News page are hidden from screen readers
@@ -26,6 +28,10 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
    page for visitors in light mode. Nothing changes visually.
 9. Adds the full favicon set (48px+ PNGs, which Google Search needs, an
    Apple touch icon and a web manifest) next to Quarto's favicon.ico link.
+10. Home page: splits the link buttons under the photo into research
+    profiles and a separate "Contact" group (Email, LinkedIn, Bluesky).
+    Quarto's about template only has one list of links, so the split
+    happens here; which links count as contact is set in CONTACT_LINKS.
 """
 
 import html as htmllib
@@ -51,6 +57,8 @@ ICON_LINKS = (
     '<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">\n'
     '<link rel="manifest" href="/site.webmanifest">\n'
 )
+# Home-page links (about.links in index.qmd) that go under "Contact".
+CONTACT_LINKS = ("mailto:", "linkedin.com/", "bsky.app/")
 OLD_CV_PATHS = ["uploads/Garretson_CV.pdf", "uploads/resume.pdf"]
 
 REDIRECT_TEMPLATE = """<!DOCTYPE html>
@@ -193,6 +201,28 @@ def speed_up_loading(html: str) -> str:
     return html
 
 
+def split_home_links() -> None:
+    page = SITE / "index.html"
+    if not page.exists():
+        return
+    html = page.read_text(encoding="utf-8")
+    m = re.search(r'<div class="about-links">(.*?)</div>', html, re.S)
+    if not m or "about-contact" in html:
+        return
+    links = re.findall(r'\s*<a [^>]*class="about-link".*?</a>', m.group(1), re.S)
+    contact = [a for a in links if any(k in a for k in CONTACT_LINKS)]
+    profiles = [a for a in links if a not in contact]
+    if not contact or not profiles:
+        return
+    new = (
+        '<div class="about-links">' + "".join(profiles) + "\n</div>\n"
+        '<section class="about-contact" aria-labelledby="about-contact-heading">\n'
+        '<h2 id="about-contact-heading" class="about-contact-heading">Contact</h2>\n'
+        '<div class="about-links">' + "".join(contact) + "\n</div>\n</section>"
+    )
+    page.write_text(html[: m.start()] + new + html[m.end():], encoding="utf-8")
+
+
 def add_canonical_tags() -> None:
     for path in SITE.rglob("*.html"):
         rel = str(path.relative_to(SITE))
@@ -292,9 +322,22 @@ def copy_old_cv_paths() -> None:
         shutil.copyfile(cv, dest)
 
 
+def copy_legacy_files() -> None:
+    data = yaml.safe_load((ROOT / "data" / "legacy_files.yml").read_text()) or {}
+    for old, src in data.items():
+        source = ROOT / src
+        if not source.is_file():
+            raise SystemExit(f"data/legacy_files.yml: {src} not found")
+        dest = SITE / old.strip("/")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+
+
 if __name__ == "__main__":
+    split_home_links()
     add_canonical_tags()
     clean_sitemap()
     lowercase_post_aliases()
     apply_redirect_file()
     copy_old_cv_paths()
+    copy_legacy_files()

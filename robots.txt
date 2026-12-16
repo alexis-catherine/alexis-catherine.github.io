@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://alexisgarretson.com/sitemap.xml
+Sitemap: https://alexisgarretson.com/compQG/sitemap.xml
+Sitemap: https://alexisgarretson.com/rrQG/sitemap.xml

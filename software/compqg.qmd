@@ -1,0 +1,32 @@
+---
+title: "compQG"
+description: "An R package for the quantitative genetics of compositional traits."
+---
+
+compQG estimates heritabilities, repeatabilities and genetic correlations of
+compositional traits, such as white blood cell differentials, milk composition or
+microbiome relative abundances. It fits a multivariate animal model to the
+isometric log-ratio coordinates of the parts with
+[MCMCglmm](https://CRAN.R-project.org/package=MCMCglmm), and reports results on
+two scales that do not depend on the choice of basis: log-ratios and proportions.
+
+I wrote it for the [blood and aging project](../research.qmd#current-projects),
+where shifts in blood cell makeup with age confound heritable aging signals in
+whole-blood sequencing.
+
+compQG and [rrQG](rrqg.qmd) are sibling packages: compQG for compositional
+traits, rrQG for single or multiple non-compositional traits.
+
+## Install
+
+```r
+# install.packages("remotes")
+remotes::install_github("alexis-catherine/compQG")
+```
+
+## Documentation
+
+- [Get started](https://alexisgarretson.com/compQG/articles/compQG.html)
+- [Function reference](https://alexisgarretson.com/compQG/reference/)
+- [All articles](https://alexisgarretson.com/compQG/articles/)
+- [Source on GitHub](https://github.com/alexis-catherine/compQG)

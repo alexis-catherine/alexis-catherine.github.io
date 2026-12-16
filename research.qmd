@@ -51,6 +51,7 @@ families and tissues are at higher cancer risk than others.
 - **Garretson**, Goldberg, Goclowski, Sasani, Happ, Ostrander, Neklason, & Quinlan. Heritability of germline mutagenesis in 40 large four-generation pedigrees. *Talks at Mutations in Time and Space and SMBE, 2026*.
 - Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
 - **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
+- **Garretson** & Dumont. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. *Talks at RECOMB-Seq and the JAX Scientific Symposium, 2023–2024*.
 - Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.
 
 ## Reproduction and fitness {#reproduction}
@@ -83,6 +84,8 @@ where testing is voluntary and exposure goes largely unmeasured. Arsenic damages
 
 ## Software and methods {#software}
 
+- **compQG**: R package for the quantitative genetics of compositional traits, such as blood cell proportions. [Project page](software/compqg.qmd) · [documentation](https://alexisgarretson.com/compQG/).
+- **rrQG**: R package for random regression animal models of single or multiple non-compositional traits, such as age-specific heritability and repeatability. Sibling of compQG. [Project page](software/rrqg.qmd) · [documentation](https://alexisgarretson.com/rrQG/).
 - **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
 - **Variant-calling benchmarks for inbred mice**: recommendations for choosing and tuning variant callers. **Garretson**, Blanco-Berdugo, Roberts, & Dumont (2026). [*Genetics*](https://doi.org/10.1093/genetics/iyag131).
 - Code on [GitHub](https://github.com/alexis-catherine).

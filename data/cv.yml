@@ -113,34 +113,12 @@ other_fellowships:
     items:
       - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University
       - Humane Studies Fellowship, Institute for Humane Studies
-  - year: "2020"
-    items:
-      - Loewy-Mohonk Preserve Liaison Fellowship, Mohonk Preserve and Loewy Family Foundation
-      - FUNding Friday, Earth Science Information Partners Lab Funding
-      - Dan Searle Fellow, Institute for Humane Studies
-      - Graduate Supplemental Scholarship, George Mason University
-      - American Alpine Club Research Grant
-      - Don Lavoie Fellowship, Mercatus Center at George Mason University
-      - Global Discovery Scholarship, George Mason University
-      - Museum Computer Network Scholar, MCN and Kress Foundation
-  - year: "2019"
-    items:
-      - Data Stewardship Community Fellow (Returning), Earth Science Information Partners
-      - Environmental Data Initiative Summer Fellow, EDI and Mohonk Preserve
-      - Frédéric Bastiat Research Sequence Fellow, Mercatus Center at George Mason University
-      - ACTIVATE AI and Search Diversity and Inclusion Scholar, Lucidworks and Salesforce
-      - Olami Inspire Online Fellow, Olami
-      - Science Ambassador, Science Gateways Community Institute
-      - Ryan Kelley Memorial Research Fellowship, International Women's Fishing Association Scholarship Trust
-  - year: "2018"
-    items:
-      - Data Stewardship and Research Object Citation Community Fellow, Earth Science Information Partners
-      - Post-Baccalaureate Internship, Harvard T.H. Chan School of Public Health, Department of Biostatistics
-      - Frédéric Bastiat Fellow, Mercatus Center at George Mason University
-      - Undergraduate Research Scholars Program, George Mason University
-      - Kennedy Research Fellowship, David M. Kennedy Center for International Studies
-      - Ridge to Reef Summer Trainee, Climate and Life Summer Institute, UC Davis and NSF
-      - Ocean Discovery Fellowship, MIT Media Lab and All Hands on Deck
+
+# Pre-PhD fellowships (2018-2020) are summarized in one line instead of listed.
+earlier_fellowships: >-
+  Twenty-two fellowships and scholarships during undergraduate and M.S. study
+  (2018–2020), including Earth Science Information Partners data stewardship
+  fellowships and George Mason University research scholarships.
 
 awards:
   - year: "2026"

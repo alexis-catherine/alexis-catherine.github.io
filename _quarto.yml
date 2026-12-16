@@ -14,6 +14,7 @@ project:
     - robots.txt
     - site.webmanifest
     - images/icons/
+    - images/data-impact-card.png
 
 website:
   title: "Alexis Garretson"
@@ -33,8 +34,6 @@ website:
             text: Overview
           - href: research.qmd#current-projects
             text: Current projects
-          - href: research.qmd#vision
-            text: Vision
           - href: research.qmd#cancer
             text: Cancer, mutation, and aging
           - href: research.qmd#reproduction
@@ -43,6 +42,8 @@ website:
             text: Genome structure and environment
           - href: research.qmd#exposures
             text: Arsenic and PFAS in wells
+          - href: research.qmd#vision
+            text: Vision
           - href: research.qmd#software
             text: Software and methods
           - href: research.qmd#earlier-work
@@ -55,6 +56,14 @@ website:
             text: Data packages
           - href: data-impact.qmd
             text: Data reuse
+      - text: Software
+        menu:
+          - href: research.qmd#software
+            text: Overview
+          - href: https://alexisgarretson.com/compQG/
+            text: compQG docs
+          - href: https://alexisgarretson.com/rrQG/
+            text: rrQG docs
       - text: Talks
         menu:
           - href: talks.qmd

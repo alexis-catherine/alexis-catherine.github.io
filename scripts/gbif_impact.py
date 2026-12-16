@@ -321,8 +321,94 @@ def paper_li(p, titles):
     return f"<li>{who + '. ' if who else ''}{title}.{venue}{data}</li>"
 
 
+# Click a column heading in the By dataset table to sort by it; click again to reverse.
+SORT_SCRIPT = """<script>
+(function () {
+  document.querySelectorAll('table.impact-datasets').forEach(function (table) {
+    var heads = table.querySelectorAll('thead th'), body = table.tBodies[0], cur = -1, dir = 1;
+    heads.forEach(function (th, col) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sort-btn'; btn.textContent = th.textContent;
+      th.textContent = ''; th.appendChild(btn);
+      btn.addEventListener('click', function () {
+        var numeric = col >= 2;          // Records, Downloads, Publications, Direct use
+        dir = (col === cur) ? -dir : (numeric ? -1 : 1);   // numbers start largest first
+        cur = col;
+        heads.forEach(function (h) { h.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = a.cells[col].textContent.trim(), y = b.cells[col].textContent.trim();
+          return dir * (numeric ? parseFloat(x.replace(/,/g, '')) - parseFloat(y.replace(/,/g, ''))
+                                : x.localeCompare(y));
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      });
+    });
+  });
+})();
+</script>"""
+
+
 def raw(s):
     return "```{=html}\n" + s + "\n```\n"
+
+CARD = ROOT / "images" / "data-impact-card.png"
+
+
+def social_card(papers, direct, theses, span, per_year, updated):
+    """Link-preview image (og:image) for the Data Reuse page: headline numbers
+    and the publications-per-year chart, in the site's navy. Needs Pillow; the
+    page still builds without it."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        log("Pillow not installed; skipping the preview image")
+        return
+    W, H, S = 1200, 630, 2                      # draw at 2x, then downsample
+    img = Image.new("RGB", (W * S, H * S), "white")
+    d = ImageDraw.Draw(img)
+    font = lambda w, size: ImageFont.truetype(str(ROOT / "fonts" / f"source-sans-pro-{w}.woff2"), size * S)
+    navy, light, grey, ink = "#1F4E79", "#A9C1DA", "#6c757d", "#212529"
+    P = 64 * S
+    d.text((P, 48 * S), "How my GBIF datasets are used in research", font=font(700, 46), fill=navy)
+    d.text((P, 108 * S), f"Datasets from the Community Environmental Health Lab and Mohonk Preserve · "
+           f"updated {updated.strftime('%B %Y')}", font=font(400, 24), fill=grey)
+    # Headline numbers down the left.
+    y = 180 * S
+    for value, label in ((papers, "publications cite the data"), (direct, "use it directly"),
+                         (theses, "student theses")):
+        d.text((P, y), f"{value:,}", font=font(700, 72), fill=navy)
+        d.text((P, y + 80 * S), label, font=font(400, 24), fill=ink)
+        y += 135 * S
+    # Publications per year, stacked: direct use (navy) under large analyses (light).
+    x0, x1, y0, y1 = 470 * S, (W - 64) * S, 245 * S, (H - 80) * S
+    totals = [a + b for a, b in zip(per_year["direct"], per_year["broad"])]
+    top, ticks = axis_ticks(max(totals or [1]))
+    yy = lambda v: y1 - v * (y1 - y0) / top
+    for t in ticks:
+        d.line([(x0, yy(t)), (x1, yy(t))], fill="#e3e6ea", width=S)
+        d.text((x0 - 10 * S, yy(t)), str(t), font=font(400, 18), fill=grey, anchor="rm")
+    slot = (x1 - x0) / max(len(totals), 1)
+    bw = min(70 * S, slot * 0.6)
+    for i, year in enumerate(span):
+        bx = x0 + i * slot + (slot - bw) / 2
+        dv, bv = per_year["direct"][i], per_year["broad"][i]
+        if dv:
+            d.rounded_rectangle([bx, yy(dv), bx + bw, y1], radius=3 * S, fill=navy)
+        if bv:
+            d.rounded_rectangle([bx, yy(dv + bv), bx + bw, yy(dv) - (2 * S if dv else 0)], radius=3 * S, fill=light)
+        d.text((bx + bw / 2, yy(totals[i]) - 8 * S), str(totals[i]), font=font(400, 20), fill=ink, anchor="md")
+        label = f"{year}" + (" (to date)" if year == CURRENT_YEAR else "")
+        d.text((bx + bw / 2, y1 + 12 * S), label, font=font(400, 18), fill=grey, anchor="mt")
+    d.text((x0, y0 - 80 * S), "Publications per year", font=font(700, 24), fill=ink)
+    lx = x0 + 260 * S
+    for color, name in ((navy, "Direct use"), (light, "Part of a large analysis")):
+        d.rounded_rectangle([lx, y0 - 72 * S, lx + 16 * S, y0 - 56 * S], radius=2 * S, fill=color)
+        d.text((lx + 24 * S, y0 - 64 * S), name, font=font(400, 20), fill=ink, anchor="lm")
+        lx += (24 + 14 * len(name) // 1.6 + 40) * S
+    d.text((P, (H - 40) * S), "alexisgarretson.com/data-impact", font=font(400, 20), fill=grey, anchor="lm")
+    img.resize((W, H), Image.LANCZOS).save(CARD, optimize=True)
 
 
 CURRENT_YEAR = dt.date.today().year
@@ -363,6 +449,7 @@ def render(data, cfg):
     per_year = {k: [sum(p["year"] == y and p["use"] == k for p in papers) for y in span]
                 for k in ("direct", "broad")}
     theses_year = [sum(p["year"] == y for p in theses) for y in span]
+    social_card(len(papers), len(direct), len(theses), list(span), per_year, updated)
     topics = Counter(tp for p in papers for tp in p["topics"]).most_common(10)
     topics = [(TOPIC_NAMES.get(k, k.replace("_", " ").capitalize()), v) for k, v in topics]
     legend = ('<div class="impact-legend"><span><i class="bar-direct"></i>Direct use</span>'
@@ -398,7 +485,7 @@ def render(data, cfg):
         ["Dataset", "Publisher", "Records", "Downloads", "Publications", "Direct use"],
         [[f'<a href="https://www.gbif.org/dataset/{d["key"]}">{e(d["title"])}</a>', e(d["publisher"]),
           f'{d["records"]:,}', f'{d["downloads"]:,}', d["papers"], d["direct"]] for d in cited],
-        "impact-datasets")))
+        "impact-datasets") + SORT_SCRIPT))
     rest = len(datasets) - len(cited)
     if rest:
         out.append(f"{rest} other datasets have no tracked publications yet.\n")

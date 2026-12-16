@@ -14,28 +14,27 @@ about:
   # Smaller copy for the page; avatar.jpg stays the link-preview image.
   image: images/avatar-640.webp
   image-shape: round
+  # Research profiles first; Email, LinkedIn and Bluesky are moved into a
+  # separate "Contact" group by scripts/seo_postrender.py (split_home_links).
   links:
-    - icon: envelope
-      text: Email
-      href: mailto:alexis.garretson@genetics.utah.edu
-    - icon: github
-      text: GitHub
-      href: https://github.com/alexis-catherine
     - icon: mortarboard-fill
       text: Google Scholar
       href: https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en
     - icon: person-badge
       text: ORCID
       href: https://orcid.org/0000-0002-7260-0131
+    - icon: github
+      text: GitHub
+      href: https://github.com/alexis-catherine
+    - icon: envelope
+      text: Email
+      href: mailto:alexis.garretson@genetics.utah.edu
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/alexis-garretson
     - icon: bluesky
       text: Bluesky
       href: https://bsky.app/profile/alexisgarretson.bsky.social
-    - icon: people
-      text: Quinlan Lab
-      href: http://quinlanlab.org/team.html#x-alexis-garretson-bio
 listing:
   id: recent-news
   contents: news
