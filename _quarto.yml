@@ -44,8 +44,6 @@ website:
             text: Arsenic and PFAS in wells
           - href: research.qmd#vision
             text: Vision
-          - href: research.qmd#software
-            text: Software and methods
           - href: research.qmd#earlier-work
             text: Earlier work
       - text: Publications
@@ -58,12 +56,12 @@ website:
             text: Data reuse
       - text: Software
         menu:
-          - href: research.qmd#software
+          - href: software.qmd
             text: Overview
-          - href: https://alexisgarretson.com/compQG/
-            text: compQG docs
-          - href: https://alexisgarretson.com/rrQG/
-            text: rrQG docs
+          - href: software/compqg.qmd
+            text: compQG
+          - href: software/rrqg.qmd
+            text: rrQG
       - text: Talks
         menu:
           - href: talks.qmd

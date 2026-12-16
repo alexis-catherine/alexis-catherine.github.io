@@ -82,15 +82,6 @@ where testing is voluntary and exposure goes largely unmeasured. Arsenic damages
 - **Garretson**, Duffy, Hilliard, Taylor, Oliver-Olsen, Karns, & Disney (2025). [Public health concerns at the intersection of drinking water contamination and low healthcare access in Maine](https://doi.org/10.53558/znox3244). *Maine Policy Review*.
 - Hilliard, …, **Garretson**, & Disney. [PFAS profiles in private wells reveal septic system sources of contamination in a rural Maine community](https://doi.org/10.64898/2026.10.06.26364605). *medRxiv, in submission*.
 
-## Software and methods {#software}
-
-- **compQG**: R package for the quantitative genetics of compositional traits, such as blood cell proportions. [Project page](software/compqg.qmd) · [documentation](https://alexisgarretson.com/compQG/).
-- **rrQG**: R package for random regression animal models of single or multiple non-compositional traits, such as age-specific heritability and repeatability. Sibling of compQG. [Project page](software/rrqg.qmd) · [documentation](https://alexisgarretson.com/rrQG/).
-- **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
-- **Variant-calling benchmarks for inbred mice**: recommendations for choosing and tuning variant callers. **Garretson**, Blanco-Berdugo, Roberts, & Dumont (2026). [*Genetics*](https://doi.org/10.1093/genetics/iyag131).
-- Code on [GitHub](https://github.com/alexis-catherine).
-- Open datasets I have published or co-curated: [data packages](data-packages.qmd).
-
 ## Earlier work {#earlier-work}
 
 Before genomics, I worked on climate-driven shifts in phenology, community science,
