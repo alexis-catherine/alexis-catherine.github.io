@@ -133,3 +133,11 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
     margin-bottom: 0.5rem;
   }
 }
+
+/* Navbar has eight items since the Software menu: on narrow desktop widths
+   tighten link padding so "Teaching & Mentoring" stays on one line and the
+   site title isn't cut off. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-expand-lg .navbar-nav .nav-link { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .navbar .menu-text { white-space: nowrap; }
+}
