@@ -344,7 +344,9 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Additional Fellowships and Scholarships}
 
-{\small Oskar Morgenstern Fellowship (2022); Tufts Institute for the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021); Loewy-Mohonk Preserve Liaison Fellowship (2020); FUNding Friday (2020); Dan Searle Fellow (2020); Graduate Supplemental Scholarship (2020); American Alpine Club Research Grant (2020); Don Lavoie Fellowship (2020); Global Discovery Scholarship (2020); Museum Computer Network Scholar (2020); Data Stewardship Community Fellow (Returning) (2019); Environmental Data Initiative Summer Fellow (2019); Frédéric Bastiat Research Sequence Fellow (2019); ACTIVATE AI and Search Diversity and Inclusion Scholar (2019); Olami Inspire Online Fellow (2019); Science Ambassador (2019); Ryan Kelley Memorial Research Fellowship (2019); Data Stewardship and Research Object Citation Community Fellow (2018); Post-Baccalaureate Internship (2018); Frédéric Bastiat Fellow (2018); Undergraduate Research Scholars Program (2018); Kennedy Research Fellowship (2018); Ridge to Reef Summer Trainee (2018); Ocean Discovery Fellowship (2018).\par}
+{\small Oskar Morgenstern Fellowship (2022); Tufts Institute for the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021).\par}
+
+\cvnote{Twenty-two fellowships and scholarships during undergraduate and M.S. study (2018--2020), including Earth Science Information Partners data stewardship fellowships and George Mason University research scholarships.}
 
 \cvsection{Professional Development}
 
