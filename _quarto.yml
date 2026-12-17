@@ -15,6 +15,7 @@ project:
     - site.webmanifest
     - images/icons/
     - images/data-impact-card.png
+    - gene-game/
 
 website:
   title: "Alexis Garretson"
@@ -41,7 +42,7 @@ website:
           - href: research.qmd#genome-environment
             text: Genome structure and environment
           - href: research.qmd#exposures
-            text: Arsenic and PFAS in wells
+            text: Environmental exposures and health
           - href: research.qmd#vision
             text: Vision
           - href: research.qmd#earlier-work
@@ -62,6 +63,10 @@ website:
             text: compQG
           - href: software/rrqg.qmd
             text: rrQG
+          - href: software/qtl2comp.qmd
+            text: qtl2comp
+          - href: software/compcore.qmd
+            text: compcore
       - text: Talks
         menu:
           - href: talks.qmd
@@ -89,7 +94,7 @@ website:
         aria-label: ORCID
   page-footer:
     left: "© Alexis Garretson · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)"
-    right: "Built with [Quarto](https://quarto.org)"
+    right: "[Gene game](/gene-game.qmd) · Built with [Quarto](https://quarto.org)"
 
 format:
   html:

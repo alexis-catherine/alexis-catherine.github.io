@@ -1,0 +1,102 @@
+---
+title: "Gene game"
+description-meta: "Name as many human genes as you can in one minute, then see what your list is enriched for."
+---
+
+<!-- DRAFT copy: Alexis to rewrite the text on this page. -->
+
+How many genes can you name in one minute? Type a gene symbol and press Enter,
+space, or comma. Official human (HGNC) and mouse (MGI) symbols both count. Mouse
+genes are matched to their human ortholog, so Trp53 and TP53 count once, and
+common old names like P53 are converted. When time runs out you'll see which
+biological processes and diseases your genes point to. Endless mode has no clock:
+keep going until you press Stop. It has its own leaderboard.
+
+```{=html}
+<div id="gene-game" data-endpoint="https://gene-game.alexisgarretson.workers.dev" data-base="gene-game/data/">
+  <div class="gg-controls">
+    <button id="gg-start" class="btn btn-primary btn-lg" type="button">Start (1 minute)</button>
+    <button id="gg-endless" class="btn btn-outline-primary btn-lg" type="button">Endless mode</button>
+    <span id="gg-status" class="gg-muted" role="status"></span>
+  </div>
+
+  <div id="gg-play" hidden>
+    <div class="gg-hud">
+      <span><span id="gg-timer" class="gg-big">60</span> <span id="gg-unit">s</span></span>
+      <button id="gg-stop" class="btn btn-outline-primary" type="button" hidden>Stop</button>
+      <span><span id="gg-count" class="gg-big">0</span> genes</span>
+    </div>
+    <div class="gg-track"><div id="gg-bar" class="gg-fill"></div></div>
+    <label for="gg-input" class="visually-hidden">Gene symbol</label>
+    <input id="gg-input" class="form-control form-control-lg" type="text"
+           autocomplete="off" autocapitalize="characters" autocorrect="off"
+           spellcheck="false" placeholder="e.g. BRCA1 or Trp53" disabled>
+    <div id="gg-feedback" class="gg-feedback" aria-live="polite"></div>
+    <div id="gg-chips" class="gg-chips"></div>
+  </div>
+
+  <section id="gg-results" hidden>
+    <h2>Your genes</h2>
+    <p id="gg-summary"></p>
+    <form id="gg-form" class="gg-form" hidden>
+      <label for="gg-name">Name for the leaderboard</label>
+      <div class="gg-formrow">
+        <input id="gg-name" class="form-control" type="text" maxlength="24" autocomplete="nickname" required>
+        <button id="gg-submit" class="btn btn-primary" type="submit">Save score</button>
+      </div>
+      <div class="gg-hp" aria-hidden="true">
+        <label for="gg-website">Leave this empty</label>
+        <input id="gg-website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <span id="gg-submit-msg" class="gg-muted" role="status"></span>
+    </form>
+    <h3>GO biological processes</h3>
+    <div id="gg-you-go"></div>
+    <h3>Diseases</h3>
+    <div id="gg-you-dis"></div>
+  </section>
+</div>
+```
+
+## Leaderboard
+
+### One minute
+
+```{=html}
+<div id="gg-board"><p class="gg-muted">Loading…</p></div>
+```
+
+### Endless
+
+```{=html}
+<div id="gg-board-endless"><p class="gg-muted">Loading…</p></div>
+```
+
+## Everyone's genes
+
+```{=html}
+<p id="gg-all-note" class="gg-muted"></p>
+<h3>Most named</h3>
+<div id="gg-all-genes"></div>
+<h3>GO biological processes</h3>
+<div id="gg-all-go"></div>
+<h3>Diseases</h3>
+<div id="gg-all-dis"></div>
+```
+
+## How it works
+
+Your list is tested against every set with a one-sided hypergeometric test
+(over-representation), with Benjamini-Hochberg correction. The background is
+every gene that has at least one annotation in that collection. Gene symbols are
+from [HGNC](https://www.genenames.org/) and [MGI](https://www.informatics.jax.org/),
+and mouse-human orthologs from [HCOP](https://www.genenames.org/tools/hcop/). A
+mouse gene is matched when it has one human ortholog backed by at least 3
+resources; mouse genes without one count toward your score but not the
+enrichment. Processes are from the [Gene Ontology](https://geneontology.org/) (release 2025-10-10, sets of 10 to 500
+genes), and diseases are from the gene-disease links in the
+[Human Phenotype Ontology](https://hpo.jax.org/) (OMIM and Orphanet, diseases
+with at least 3 genes). Everything runs in your browser. Saving a score stores
+your chosen name and gene list.
+
+<script src="gene-game/game.js" defer></script>

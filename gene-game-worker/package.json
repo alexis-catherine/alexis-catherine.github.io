@@ -1,0 +1,12 @@
+{
+  "name": "gene-game-worker",
+  "private": true,
+  "description": "Leaderboard API for the gene game on alexisgarretson.com",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}
