@@ -1,7 +1,11 @@
 // Leaderboard API for the gene game (gene-game.qmd on alexisgarretson.com).
 //
-//   GET  /board  top players (one-minute and endless), most-named genes, number of games
-//   POST /score  {name, mode, genes: [...]} -> saves a game, returns the new board
+//   GET  /board         top players (one-minute and endless), most-named genes,
+//                       species split, labs with games
+//   GET  /board?lab=X   same, but genes and species only from lab X's games
+//                       (X = "__utah" for every Utah Human Genetics lab)
+//   POST /score         {name, mode, lab, genes: [...], kinds: [...]} -> saves a
+//                       game, returns the new board
 //
 // Data lives in a D1 (SQLite) database; see schema.sql and README.md.
 
@@ -22,11 +26,22 @@ const MAX_ROWS = 50000;
 const TOP_PLAYERS = 20;
 const TOP_GENES = 500;
 const NAME_OK = /^[\p{L}\p{N} ._'-]{1,24}$/u;
+const LAB_OK = /^[\p{L}\p{N} ._'&(),-]{1,40}$/u;
+const KINDS = new Set(["shared", "human", "mouse", "zebrafish", "fly", "yeast"]);
+const UTAH = "__utah";
+// Keep in step with the lab menu in gene-game.qmd.
+const UTAH_LABS = [
+  "Justin Bosch", "Mario Capecchi", "Clement Chow", "Nels Elde", "David Jonah Grunwald",
+  "Lynn B. Jorde", "Gabrielle Kardon", "Kristen Kwan", "Ellen Leffler", "Anthea Letsou",
+  "Haley Licon", "Gabor Marth", "Mark Metzstein", "Charles Murtaugh", "Aaron Quinlan",
+  "Mo Siddiq", "Gillian Stanfield", "Louisa A. Stark", "Marina Venero Galanternik",
+  "Mitchell R. Vollger", "Robert Weiss", "Mark Yandell", "Xiaoxu Yang",
+].map((pi) => pi + " lab");
 const NAME_BLOCK =
   /(https?:|www\.|\.com|fuck|shit|cunt|nigg|fag|whore|slut|rape|nazi|hitler|porn|dick|cock|pussy)/i;
 
 let symbolCache = null; // Set of approved symbols, kept while the worker is warm
-let boardCache = null; // {at, data}
+const boardCache = new Map(); // lab filter -> {at, data}
 
 export default {
   async fetch(request, env) {
@@ -47,7 +62,10 @@ export default {
     const { pathname } = new URL(request.url);
     try {
       if (request.method === "OPTIONS") return new Response(null, { headers: cors });
-      if (request.method === "GET" && pathname === "/board") return reply(await board(env));
+      if (request.method === "GET" && pathname === "/board") {
+        const lab = new URL(request.url).searchParams.get("lab") || "";
+        return reply(await board(env, lab.slice(0, 40)));
+      }
       if (request.method === "POST" && pathname === "/score") {
         if (!allowed) return reply({ ok: false, error: "Not allowed." }, 403);
         return reply(await saveScore(request, env));
@@ -62,7 +80,7 @@ export default {
 
 async function saveScore(request, env) {
   const text = await request.text();
-  if (text.length > 60000) return { ok: false, error: "That gene list does not look right." };
+  if (text.length > 150000) return { ok: false, error: "That gene list does not look right." };
   let body;
   try {
     body = JSON.parse(text);
@@ -77,12 +95,28 @@ async function saveScore(request, env) {
   }
 
   const mode = body.mode === "endless" ? "endless" : "timed";
+  const lab = String(body.lab || "").replace(/\s+/g, " ").trim();
+  if (lab && (!LAB_OK.test(lab) || NAME_BLOCK.test(lab))) {
+    return { ok: false, error: "Please pick a different lab name (up to 40 characters)." };
+  }
+
   const raw = Array.isArray(body.genes) ? body.genes : [];
   if (raw.length === 0 || raw.length > MAX_GENES[mode]) {
     return { ok: false, error: "That gene list does not look right." };
   }
+  // kinds[i] says which species' symbol was typed for genes[i] (or "shared").
+  const rawKinds = Array.isArray(body.kinds) && body.kinds.length === raw.length ? body.kinds : [];
   const valid = await symbols(env);
-  const genes = [...new Set(raw.map(String))].filter((g) => valid.has(g));
+  const genes = [];
+  const kinds = [];
+  const seen = new Set();
+  raw.forEach((g, i) => {
+    g = String(g);
+    if (g.length > 40 || seen.has(g) || !valid.has(g)) return;
+    seen.add(g);
+    genes.push(g);
+    kinds.push(KINDS.has(rawKinds[i]) ? rawKinds[i] : "-");
+  });
   if (genes.length === 0) return { ok: false, error: "No valid genes." };
 
   // Rate limit by a hash of the visitor's IP address.
@@ -103,47 +137,68 @@ async function saveScore(request, env) {
   if (rows.results[0].n >= MAX_ROWS) return { ok: false, error: "The leaderboard is full." };
 
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO scores (name, score, genes, mode) VALUES (?, ?, ?, ?)")
-      .bind(name, genes.length, genes.join(" "), mode),
+    env.DB.prepare("INSERT INTO scores (name, score, genes, mode, lab, kinds) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(name, genes.length, genes.join(" "), mode, lab, rawKinds.length ? kinds.join(" ") : ""),
     env.DB.prepare("INSERT INTO hits (ip, at) VALUES (?, ?)").bind(ip, now),
     env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400),
   ]);
-  boardCache = null;
-  const out = await board(env);
+  boardCache.clear();
+  const out = await board(env, "");
   out.saved = { name, mode, score: genes.length };
   return out;
 }
 
-async function board(env) {
-  if (boardCache && Date.now() - boardCache.at < 30000) return boardCache.data;
+async function board(env, lab) {
+  const hit = boardCache.get(lab);
+  if (hit && Date.now() - hit.at < 30000) return hit.data;
+
   // Best game per name, separately for each mode.
   const best = (mode) =>
     env.DB.prepare(
-      `SELECT name, score, date FROM (
-         SELECT name, score, date(created) AS date,
+      `SELECT name, lab, score, date FROM (
+         SELECT name, lab, score, date(created) AS date,
                 ROW_NUMBER() OVER (PARTITION BY lower(name) ORDER BY score DESC, created) AS rn
          FROM scores WHERE hidden = 0 AND mode = ?)
        WHERE rn = 1 ORDER BY score DESC, date LIMIT ?`
     ).bind(mode, TOP_PLAYERS);
-  const [top, endless, games] = await env.DB.batch([
+  let games;
+  if (lab === UTAH) {
+    games = env.DB.prepare(
+      `SELECT genes, kinds FROM scores WHERE hidden = 0 AND lab IN (${UTAH_LABS.map(() => "?").join(",")})`
+    ).bind(...UTAH_LABS);
+  } else if (lab) {
+    games = env.DB.prepare("SELECT genes, kinds FROM scores WHERE hidden = 0 AND lab = ?").bind(lab);
+  } else {
+    games = env.DB.prepare("SELECT genes, kinds FROM scores WHERE hidden = 0");
+  }
+  const [top, endless, labs, rows] = await env.DB.batch([
     best("timed"),
     best("endless"),
-    env.DB.prepare("SELECT genes FROM scores WHERE hidden = 0"),
+    env.DB.prepare(
+      "SELECT lab, COUNT(*) AS n FROM scores WHERE hidden = 0 AND lab != '' GROUP BY lab ORDER BY n DESC, lab"
+    ),
+    games,
   ]);
+
   const counts = new Map();
-  for (const row of games.results) {
+  const kinds = {};
+  for (const row of rows.results) {
     for (const g of row.genes.split(" ")) if (g) counts.set(g, (counts.get(g) || 0) + 1);
+    for (const k of (row.kinds || "").split(" ")) if (KINDS.has(k)) kinds[k] = (kinds[k] || 0) + 1;
   }
   const genes = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   const data = {
     ok: true,
-    games: games.results.length,
+    lab,
+    games: rows.results.length,
     unique: genes.length,
     top: top.results,
     endless: endless.results,
+    labs: labs.results.map((r) => [r.lab, r.n]),
+    kinds,
     genes: genes.slice(0, TOP_GENES),
   };
-  boardCache = { at: Date.now(), data };
+  boardCache.set(lab, { at: Date.now(), data });
   return data;
 }
 

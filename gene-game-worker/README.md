@@ -57,6 +57,24 @@ deploys the worker that knows about it. Until then, endless games save to
 the one-minute board (or fail if they have more than 150 genes). (New setups don't need this:
 `schema.sql` already has the column.)
 
+## Updating to labs and more species (Dec 2026)
+
+Run these once, from this folder, right after merging the pull request that
+adds labs, zebrafish, fly and yeast genes:
+
+```sh
+git pull
+npx wrangler d1 execute gene-game --remote --file migrations/0002_add_lab_kinds.sql
+npx wrangler deploy
+```
+
+Until then, scores still save, but without the lab or species split, so do
+it soon after merging.
+
+The Utah lab list lives in two places: the menu in `gene-game.qmd` and
+`UTAH_LABS` in `src/index.js` (used for the "All Utah Human Genetics labs"
+view). Change both, then `npx wrangler deploy`.
+
 ## Looking after it
 
 See every score:
@@ -79,11 +97,11 @@ After changing `src/index.js`, run `npx wrangler deploy` again.
 ## What it guards against
 
 - Only pages on alexisgarretson.com (and localhost, for testing) can submit.
-- Genes must be approved HGNC symbols or mouse-only MGI symbols (checked against
+- Genes must be approved HGNC symbols, or mouse, zebrafish, fly or yeast symbols (checked against
   `gene-game/data/symbols.txt` on the site); duplicates and unknown symbols
   are dropped, and a game can't have more than 150 genes (2,000 in endless mode).
-- Names: letters, numbers, spaces and `.'_-`, up to 24 characters, with a
-  short block list for links and obvious slurs or swearing.
+- Names: letters, numbers, spaces and `.'_-`, up to 24 characters (labs: up
+  to 40), with a short block list for links and obvious slurs or swearing.
 - At most 5 saves per visitor and 100 saves overall per 10 minutes. Visitors
   are told apart by a hash of their IP address; the IP itself isn't stored,
   and the hashes are deleted after a day.
