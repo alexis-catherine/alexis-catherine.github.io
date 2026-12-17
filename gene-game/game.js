@@ -58,6 +58,7 @@
   let mouse = null; // UPPERCASE mouse symbol -> human id
   let speciesExact = null; // [{name, map: symbol -> id}] exact case first (fly has Dl and dl)
   let speciesUpper = null; // same, keyed by UPPERCASE symbol
+  let noHyphen = null; // UPPERCASE symbol with hyphens removed -> {id, name}, only when unambiguous
   let aliases = null; // UPPERCASE alias/previous human symbol -> id
   let libs = null; // promise of {go, dis}
   let found = []; // ids in the order typed
@@ -310,6 +311,29 @@
     el.feedback.className = "gg-feedback " + (kind || "");
   }
 
+  // Every hyphenated name the game accepts, keyed without its hyphens. A key
+  // that two different genes share, or that is already a name as typed, is left out.
+  function buildNoHyphen(d) {
+    const seen = new Map();
+    const add = (name, id) => {
+      if (!name.includes("-")) return;
+      const key = name.replace(/-/g, "").toUpperCase();
+      const prev = seen.get(key);
+      if (prev === undefined) seen.set(key, { id, name });
+      else if (prev && prev.id !== id) seen.set(key, null);
+    };
+    symbols.forEach((s, i) => add(s.slice(s.indexOf(":") + 1), i));
+    for (const [a, i] of Object.entries(d.aliases)) add(a, i);
+    for (const [m, i] of Object.entries(d.mouse)) add(m, i);
+    for (const { map } of speciesExact) for (const [g, i] of map) add(g, i);
+    noHyphen = new Map();
+    for (const [key, hit] of seen) {
+      const taken = lookup.has(key) || mouse.has(key) || Object.prototype.hasOwnProperty.call(d.aliases, key) ||
+        speciesUpper.some(({ map }) => map.has(key));
+      if (hit && !taken) noHyphen.set(key, hit);
+    }
+  }
+
   // Which organisms have this symbol? One -> that organism; several -> "shared".
   function speciesOf(tok, up) {
     const hit = new Set();
@@ -330,7 +354,7 @@
     const tok = raw.trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9@)\]-]+$/g, "");
     if (!tok) return;
     const up = tok.toUpperCase();
-    const kind = speciesOf(tok, up);
+    let kind = speciesOf(tok, up);
     let id = lookup.get(up);
     let via = null;
     if (id === undefined && mouse.has(up)) {
@@ -346,6 +370,14 @@
     if (id === undefined && Object.prototype.hasOwnProperty.call(aliases, up)) {
       id = aliases[up];
       via = tok;
+    }
+    // Hyphens are optional: HLAA counts as HLA-A when only one gene fits.
+    const bare = up.replace(/-/g, "");
+    if (id === undefined && noHyphen.has(bare)) {
+      const hit = noHyphen.get(bare);
+      id = hit.id;
+      via = tok;
+      kind = speciesOf(hit.name, hit.name.toUpperCase());
     }
     if (id === undefined) {
       say(`${tok}: not a gene symbol we know`, "bad");
@@ -525,6 +557,7 @@
     aliases = d.aliases;
     lookup = new Map(symbols.map((s, i) => [s.toUpperCase(), i]));
     mouse = new Map(Object.entries(d.mouse).map(([m, i]) => [m.toUpperCase(), i]));
+    buildNoHyphen(d);
     el.start.disabled = el.endless.disabled = false;
     el.status.textContent = "";
     fetchBoard();
