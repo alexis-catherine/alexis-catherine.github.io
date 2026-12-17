@@ -59,8 +59,8 @@ website:
         menu:
           - href: software.qmd
             text: Overview
-          - text: "---"
-          - text: R packages
+          - href: software.qmd#r-packages
+            text: R packages
           - href: software/compqg.qmd
             text: compQG
           - href: software/rrqg.qmd
@@ -69,8 +69,8 @@ website:
             text: qtl2comp
           - href: software/compcore.qmd
             text: compcore
-          - text: "---"
-          - text: Other software
+          - href: software.qmd#other-software
+            text: Other software
           - href: https://doi.org/10.64898/2026.11.16.767130
             text: pbzarr
           - href: https://doi.org/10.1093/genetics/iyag131
