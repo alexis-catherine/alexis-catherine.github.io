@@ -141,3 +141,37 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
   .navbar-expand-lg .navbar-nav .nav-link { padding-left: 0.35rem; padding-right: 0.35rem; }
   .navbar .menu-text { white-space: nowrap; }
 }
+
+/* Gene game (gene-game.qmd) */
+#gene-game { margin: 1.5rem 0 2rem; }
+.gg-controls { display: flex; align-items: center; gap: 1rem; }
+.gg-muted { color: #6c757d; }
+body.quarto-dark .gg-muted { color: #adb5bd; }
+.gg-small { font-size: 0.85em; }
+.gg-hud { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-bottom: 0.4rem; }
+.gg-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+.gg-track { height: 6px; background: rgba(31, 78, 121, 0.15); border-radius: 3px; margin-bottom: 0.8rem; overflow: hidden; }
+.gg-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.1s linear; }
+.gg-feedback { min-height: 1.6em; margin: 0.4rem 0; font-weight: 600; }
+.gg-feedback.good { color: #1e7b34; }
+.gg-feedback.bad { color: #b02a37; }
+.gg-feedback.dup { color: #6c757d; }
+body.quarto-dark .gg-feedback.good { color: #75d68e; }
+body.quarto-dark .gg-feedback.bad { color: #f08a93; }
+.gg-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.gg-chip { font-family: var(--bs-font-monospace); font-size: 0.9em; padding: 0.1rem 0.5rem; border-radius: 1rem; background: rgba(31, 78, 121, 0.1); color: var(--accent); }
+.gg-shake { animation: gg-shake 0.3s; border-color: #b02a37; }
+@keyframes gg-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .gg-shake { animation: none; } .gg-fill { transition: none; } }
+.gg-form { margin: 1rem 0 1.5rem; max-width: 28rem; }
+.gg-formrow { display: flex; gap: 0.5rem; margin: 0.3rem 0; }
+.gg-formrow .btn { white-space: nowrap; }
+.gg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.gg-table td, .gg-table th { vertical-align: top; }
+.gg-table .gg-genes { font-family: var(--bs-font-monospace); font-size: 0.85em; }
+.gg-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gg-board { max-width: 32rem; }
+.gg-barrow { display: grid; grid-template-columns: 6rem 1fr 3rem; align-items: center; gap: 0.5rem; max-width: 32rem; font-size: 0.92em; }
+.gg-barlabel { font-family: var(--bs-font-monospace); }
+.gg-bartrack { height: 0.8rem; background: rgba(31, 78, 121, 0.08); border-radius: 2px; }
+.gg-barfill { display: block; height: 100%; background: var(--accent); border-radius: 2px; }

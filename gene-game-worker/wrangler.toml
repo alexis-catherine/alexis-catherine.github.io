@@ -1,0 +1,9 @@
+# Cloudflare Worker for the gene game leaderboard. See README.md for setup.
+name = "gene-game"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gene-game"
+database_id = "PASTE-DATABASE-ID-HERE"

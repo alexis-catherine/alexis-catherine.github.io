@@ -15,6 +15,7 @@ project:
     - site.webmanifest
     - images/icons/
     - images/data-impact-card.png
+    - gene-game/
 
 website:
   title: "Alexis Garretson"
@@ -85,7 +86,7 @@ website:
         aria-label: ORCID
   page-footer:
     left: "© Alexis Garretson · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)"
-    right: "Built with [Quarto](https://quarto.org)"
+    right: "[Gene game](/gene-game.qmd) · Built with [Quarto](https://quarto.org)"
 
 format:
   html:
