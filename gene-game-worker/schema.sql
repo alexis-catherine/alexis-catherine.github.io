@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS scores (
   name    TEXT    NOT NULL,
   score   INTEGER NOT NULL,
   genes   TEXT    NOT NULL,          -- space-separated HGNC symbols
-  hidden  INTEGER NOT NULL DEFAULT 0 -- set to 1 to hide a junk entry
+  hidden  INTEGER NOT NULL DEFAULT 0, -- set to 1 to hide a junk entry
+  mode    TEXT    NOT NULL DEFAULT 'timed' -- 'timed' (one minute) or 'endless'
 );
 
 -- Recent submissions, for rate limiting. Holds a hash of the visitor's IP,

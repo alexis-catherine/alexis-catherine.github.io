@@ -41,6 +41,22 @@ You need Node.js installed (`node --version` should print v20 or newer).
    `data-endpoint="https://gene-game.<your-subdomain>.workers.dev"`. Commit
    and push; the site rebuilds and the leaderboard switches on.
 
+## Updating to endless mode (Dec 2026)
+
+If you set this up before endless mode existed, run these once, from this
+folder, right after merging the pull request that adds endless mode:
+
+```sh
+git pull                    # get the new worker code from master
+npx wrangler d1 execute gene-game --remote --file migrations/0001_add_mode.sql
+npx wrangler deploy
+```
+
+The second command adds a `mode` column to the scores table; the third
+deploys the worker that knows about it. Until then, endless games save to
+the one-minute board (or fail if they have more than 150 genes). (New setups don't need this:
+`schema.sql` already has the column.)
+
 ## Looking after it
 
 See every score:
@@ -63,9 +79,9 @@ After changing `src/index.js`, run `npx wrangler deploy` again.
 ## What it guards against
 
 - Only pages on alexisgarretson.com (and localhost, for testing) can submit.
-- Genes must be approved HGNC symbols (checked against
+- Genes must be approved HGNC symbols or mouse-only MGI symbols (checked against
   `gene-game/data/symbols.txt` on the site); duplicates and unknown symbols
-  are dropped, and a game can't have more than 150 genes.
+  are dropped, and a game can't have more than 150 genes (2,000 in endless mode).
 - Names: letters, numbers, spaces and `.'_-`, up to 24 characters, with a
   short block list for links and obvious slurs or swearing.
 - At most 5 saves per visitor and 100 saves overall per 10 minutes. Visitors

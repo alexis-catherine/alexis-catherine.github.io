@@ -1,7 +1,7 @@
 // Leaderboard API for the gene game (gene-game.qmd on alexisgarretson.com).
 //
-//   GET  /board  top players, most-named genes, number of games
-//   POST /score  {name, genes: [...]} -> saves a game, returns the new board
+//   GET  /board  top players (one-minute and endless), most-named genes, number of games
+//   POST /score  {name, mode, genes: [...]} -> saves a game, returns the new board
 //
 // Data lives in a D1 (SQLite) database; see schema.sql and README.md.
 
@@ -15,7 +15,7 @@ const ORIGINS = [
 ];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/; // for testing
 
-const MAX_GENES = 150; // nobody types more than this in 60 seconds
+const MAX_GENES = { timed: 150, endless: 2000 }; // nobody types 150 in 60 seconds
 const PER_VISITOR = 5; // submissions per visitor per 10 minutes
 const PER_EVERYONE = 100; // submissions from everyone per 10 minutes
 const MAX_ROWS = 50000;
@@ -62,7 +62,7 @@ export default {
 
 async function saveScore(request, env) {
   const text = await request.text();
-  if (text.length > 10000) return { ok: false, error: "That gene list does not look right." };
+  if (text.length > 60000) return { ok: false, error: "That gene list does not look right." };
   let body;
   try {
     body = JSON.parse(text);
@@ -76,8 +76,9 @@ async function saveScore(request, env) {
     return { ok: false, error: "Please pick a different name (letters and numbers, up to 24)." };
   }
 
+  const mode = body.mode === "endless" ? "endless" : "timed";
   const raw = Array.isArray(body.genes) ? body.genes : [];
-  if (raw.length === 0 || raw.length > MAX_GENES) {
+  if (raw.length === 0 || raw.length > MAX_GENES[mode]) {
     return { ok: false, error: "That gene list does not look right." };
   }
   const valid = await symbols(env);
@@ -102,27 +103,31 @@ async function saveScore(request, env) {
   if (rows.results[0].n >= MAX_ROWS) return { ok: false, error: "The leaderboard is full." };
 
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO scores (name, score, genes) VALUES (?, ?, ?)")
-      .bind(name, genes.length, genes.join(" ")),
+    env.DB.prepare("INSERT INTO scores (name, score, genes, mode) VALUES (?, ?, ?, ?)")
+      .bind(name, genes.length, genes.join(" "), mode),
     env.DB.prepare("INSERT INTO hits (ip, at) VALUES (?, ?)").bind(ip, now),
     env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400),
   ]);
   boardCache = null;
   const out = await board(env);
-  out.saved = { name, score: genes.length };
+  out.saved = { name, mode, score: genes.length };
   return out;
 }
 
 async function board(env) {
   if (boardCache && Date.now() - boardCache.at < 30000) return boardCache.data;
-  const [top, games] = await env.DB.batch([
+  // Best game per name, separately for each mode.
+  const best = (mode) =>
     env.DB.prepare(
       `SELECT name, score, date FROM (
          SELECT name, score, date(created) AS date,
                 ROW_NUMBER() OVER (PARTITION BY lower(name) ORDER BY score DESC, created) AS rn
-         FROM scores WHERE hidden = 0)
+         FROM scores WHERE hidden = 0 AND mode = ?)
        WHERE rn = 1 ORDER BY score DESC, date LIMIT ?`
-    ).bind(TOP_PLAYERS),
+    ).bind(mode, TOP_PLAYERS);
+  const [top, endless, games] = await env.DB.batch([
+    best("timed"),
+    best("endless"),
     env.DB.prepare("SELECT genes FROM scores WHERE hidden = 0"),
   ]);
   const counts = new Map();
@@ -135,6 +140,7 @@ async function board(env) {
     games: games.results.length,
     unique: genes.length,
     top: top.results,
+    endless: endless.results,
     genes: genes.slice(0, TOP_GENES),
   };
   boardCache = { at: Date.now(), data };
@@ -143,7 +149,7 @@ async function board(env) {
 
 async function symbols(env) {
   if (!symbolCache) {
-    const res = await fetch(env.SYMBOLS_URL || SYMBOLS_URL, { cf: { cacheTtl: 86400 } });
+    const res = await fetch(env.SYMBOLS_URL || SYMBOLS_URL, { cf: { cacheTtl: 3600 } });
     if (!res.ok) throw new Error("symbol list " + res.status);
     symbolCache = new Set((await res.text()).split("\n").filter(Boolean));
   }
