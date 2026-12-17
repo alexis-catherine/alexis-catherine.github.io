@@ -9,6 +9,8 @@
   const ENDLESS_MAX = 2000; // matches the leaderboard worker's cap
   const EVERYONE_TOP = 300; // most-named genes used for the everyone enrichment
   const SHOW_TERMS = 10;
+  const SPECIES = ["zebrafish", "fly", "yeast"]; // lookup order for non-human, non-mouse symbols
+  const OTHER = "__other";
 
   const root = document.getElementById("gene-game");
   if (!root) return;
@@ -39,19 +41,30 @@
     submit: $("gg-submit"),
     submitMsg: $("gg-submit-msg"),
     board: $("gg-board"),
+    lab: $("gg-lab"),
+    labOther: $("gg-lab-other"),
+    filter: $("gg-filter"),
     boardEndless: $("gg-board-endless"),
     allGenes: $("gg-all-genes"),
     allGo: $("gg-all-go"),
     allDis: $("gg-all-dis"),
     allNote: $("gg-all-note"),
+    allSpecies: $("gg-all-species"),
   };
 
-  let symbols = null; // gene names, index = gene id (human genes, then mouse-only genes)
-  let lookup = null; // UPPERCASE official symbol (human, or mouse-only) -> id
+  let symbols = null; // saved gene names, index = gene id (human genes, then
+  //                     mouse-only genes, then "fly:dpp"-style species-only genes)
+  let lookup = null; // UPPERCASE saved name -> id
   let mouse = null; // UPPERCASE mouse symbol -> human id
+  let speciesExact = null; // [{name, map: symbol -> id}] exact case first (fly has Dl and dl)
+  let speciesUpper = null; // same, keyed by UPPERCASE symbol
   let aliases = null; // UPPERCASE alias/previous human symbol -> id
   let libs = null; // promise of {go, dis}
   let found = []; // ids in the order typed
+  let kinds = []; // for each found gene: which species' symbol was typed, or "shared"
+  let nHuman = 0; // ids below this are human genes
+  let mouseOnly = null; // [first id, end id) of mouse-only genes
+  let sameAsHuman = null; // {mouse|zebrafish|fly|yeast: Set of human ids with the same symbol}
   let foundSet = new Set();
   let endAt = 0;
   let tick = null;
@@ -135,6 +148,11 @@
   // ---------- rendering ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // "fly:dpp" -> "dpp (fly)"
+  const pretty = (name) => {
+    const i = name.indexOf(":");
+    return i > 0 ? `${name.slice(i + 1)} (${name.slice(0, i)})` : name;
+  };
   const fmtP = (p) => (p < 0.001 ? p.toExponential(1) : p.toFixed(3));
 
   function linkFor(set) {
@@ -173,9 +191,10 @@
       return;
     }
     const rows = list.map((r, i) =>
-      `<tr><td class="gg-num">${i + 1}</td><td>${esc(r.name)}</td><td class="gg-num">${r.score}</td><td>${esc(r.date)}</td></tr>`).join("");
+      `<tr><td class="gg-num">${i + 1}</td><td>${esc(r.name)}</td><td class="gg-lab">${esc(r.lab || "")}</td>` +
+      `<td class="gg-num">${r.score}</td><td>${esc(r.date)}</td></tr>`).join("");
     target.innerHTML = `<div class="table-responsive"><table class="table table-sm gg-table gg-board">
-      <thead><tr><th class="gg-num">#</th><th>Name</th><th class="gg-num">Genes</th><th>Date</th></tr></thead>
+      <thead><tr><th class="gg-num">#</th><th>Name</th><th>Lab</th><th class="gg-num">Genes</th><th>Date</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
   }
 
@@ -187,19 +206,73 @@
     }
     boardTable(el.board, data.top);
     boardTable(el.boardEndless, data.endless);
-    renderEveryone(data);
+    renderFilter(data.labs || []);
+    if (!el.filter.value) renderEveryone(data);
+    else fetchEveryone(el.filter.value);
+  }
+
+  // "Everyone's genes" can be narrowed to one lab.
+  const UTAH = "__utah"; // the worker reads this as "any Utah Human Genetics lab"
+  function renderFilter(labs) {
+    const current = el.filter.value;
+    const utahLabs = new Set([...el.lab.querySelectorAll("optgroup option")].map((o) => o.value));
+    const utahGames = labs.filter(([lab]) => utahLabs.has(lab)).reduce((a, [, n]) => a + n, 0);
+    const opts = [["", "Everyone"]];
+    if (utahGames) opts.push([UTAH, `All Utah Human Genetics labs (${utahGames} game${utahGames === 1 ? "" : "s"})`]);
+    for (const [lab, n] of labs) opts.push([lab, `${lab} (${n} game${n === 1 ? "" : "s"})`]);
+    el.filter.innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+    el.filter.value = opts.some(([v]) => v === current) ? current : "";
+    el.filter.parentElement.hidden = labs.length === 0;
+  }
+
+  function fetchEveryone(lab) {
+    el.allNote.textContent = "Loading…";
+    fetch(endpoint + "/board?lab=" + encodeURIComponent(lab)).then((r) => r.json())
+      .then((data) => { if (el.filter.value === lab) renderEveryone(data); })
+      .catch(() => { el.allNote.textContent = "Could not load that lab's genes."; });
+  }
+
+  // Share of named genes by which organism's symbol was typed. One bar split
+  // into parts, plus a list that doubles as the table view.
+  const KINDS = [
+    ["shared", "Name shared by more than one species"],
+    ["human", "Human only"],
+    ["mouse", "Mouse only"],
+    ["zebrafish", "Zebrafish only"],
+    ["fly", "Fly only"],
+    ["yeast", "Yeast only"],
+  ];
+  function renderSpecies(counts) {
+    const total = KINDS.reduce((a, [k]) => a + ((counts && counts[k]) || 0), 0);
+    if (!total) {
+      el.allSpecies.innerHTML = '<p class="gg-muted">No games with species information yet.</p>';
+      return;
+    }
+    const pct = (n) => (100 * n) / total;
+    const label = (n) => (pct(n) >= 1 || n === 0 ? Math.round(pct(n)) : "<1") + "%";
+    const parts = KINDS.filter(([k]) => counts[k]).map(([k, name]) =>
+      `<span class="gg-seg gg-k-${k}" style="flex-grow:${counts[k]}" title="${name}: ${counts[k]} (${label(counts[k])})"></span>`).join("");
+    const rows = KINDS.map(([k, name]) => {
+      const n = counts[k] || 0;
+      return `<li><span class="gg-swatch gg-k-${k}"></span><span>${name}</span>` +
+        `<span class="gg-num">${label(n)}</span><span class="gg-num gg-muted">${n}</span></li>`;
+    }).join("");
+    el.allSpecies.innerHTML = `<div class="gg-stack" role="img" aria-label="Share of named genes by species; values listed below">${parts}</div>
+      <ul class="gg-legend">${rows}</ul>
+      <p class="gg-muted gg-small">${total} genes named in games saved since species tracking started. A name counts as shared when more than one species has a gene by that name (ignoring capitals), like BRCA1 and Brca1.</p>`;
   }
 
   function renderEveryone(data) {
+    renderSpecies(data.kinds);
     if (!data.genes || !data.genes.length) {
-      el.allNote.textContent = "Nothing here until someone plays.";
+      el.allNote.textContent = data.lab ? "No games from this lab yet." : "Nothing here until someone plays.";
       el.allGenes.innerHTML = el.allGo.innerHTML = el.allDis.innerHTML = "";
       return;
     }
     const top = data.genes.slice(0, 15);
     const max = top[0][1];
     el.allGenes.innerHTML = top.map(([g, c]) =>
-      `<div class="gg-barrow"><span class="gg-barlabel">${esc(g)}</span>` +
+      `<div class="gg-barrow"><span class="gg-barlabel">${esc(pretty(g))}</span>` +
       `<span class="gg-bartrack"><span class="gg-barfill" style="width:${(100 * c) / max}%"></span></span>` +
       `<span class="gg-num">${c}</span></div>`).join("");
 
@@ -210,10 +283,11 @@
       pick = pick.filter(([, c]) => c >= cut);
     }
     const ids = pick.map(([g]) => lookup.get(g.toUpperCase())).filter((x) => x !== undefined);
-    el.allNote.textContent = `${data.games} games, ${data.unique} different genes. ` +
+    el.allNote.textContent = (data.lab === UTAH ? "Utah Human Genetics labs: " : data.lab ? `${data.lab}: ` : "") +
+      `${data.games} game${data.games === 1 ? "" : "s"}, ${data.unique} different genes. ` +
       (pick.length < data.genes.length
         ? `Enrichment uses the ${pick.length} most-named genes.`
-        : "Enrichment uses every gene anyone has named.");
+        : data.lab ? "Enrichment uses every gene named in these games." : "Enrichment uses every gene anyone has named.");
     loadLibs().then((L) => {
       renderTable(el.allGo, enrich(ids, L.go), 3);
       renderTable(el.allDis, enrich(ids, L.dis), 3);
@@ -236,22 +310,45 @@
     el.feedback.className = "gg-feedback " + (kind || "");
   }
 
+  // Which organisms have this symbol? One -> that organism; several -> "shared".
+  function speciesOf(tok, up) {
+    const hit = new Set();
+    const direct = lookup.get(up);
+    const human = direct !== undefined && direct < nHuman ? direct : undefined;
+    if (human !== undefined || Object.prototype.hasOwnProperty.call(aliases, up)) hit.add("human");
+    if (mouse.has(up) || (direct >= mouseOnly[0] && direct < mouseOnly[1]) ||
+        (human !== undefined && sameAsHuman.mouse.has(human))) hit.add("mouse");
+    SPECIES.forEach((name, k) => {
+      if (speciesExact[k].map.has(tok) || speciesUpper[k].map.has(up) ||
+          (human !== undefined && sameAsHuman[name].has(human))) hit.add(name);
+    });
+    return hit.size > 1 ? "shared" : [...hit][0];
+  }
+
   function addToken(raw) {
-    const tok = raw.trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9@-]+$/g, "");
+    // Trim stray punctuation but keep fly-style brackets, e.g. Su(H).
+    const tok = raw.trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9@)\]-]+$/g, "");
     if (!tok) return;
     const up = tok.toUpperCase();
+    const kind = speciesOf(tok, up);
     let id = lookup.get(up);
     let via = null;
     if (id === undefined && mouse.has(up)) {
       id = mouse.get(up);
       via = tok;
     }
+    for (const { name, map } of id === undefined ? speciesExact : []) {
+      if (map.has(tok)) { id = map.get(tok); via = `${tok}, ${name}`; break; }
+    }
+    for (const { name, map } of id === undefined ? speciesUpper : []) {
+      if (map.has(up)) { id = map.get(up); via = `${tok}, ${name}`; break; }
+    }
     if (id === undefined && Object.prototype.hasOwnProperty.call(aliases, up)) {
       id = aliases[up];
       via = tok;
     }
     if (id === undefined) {
-      say(`${tok}: not an HGNC or MGI symbol`, "bad");
+      say(`${tok}: not a gene symbol we know`, "bad");
       el.input.classList.remove("gg-shake");
       void el.input.offsetWidth;
       el.input.classList.add("gg-shake");
@@ -262,16 +359,18 @@
       return;
     }
     if (foundSet.has(id)) {
-      say(`${symbols[id]}: already have it`, "dup");
+      say(`${pretty(symbols[id])}: already have it`, "dup");
       return;
     }
     el.input.classList.remove("gg-shake");
     foundSet.add(id);
     found.push(id);
-    say(via ? `${symbols[id]} (from ${via})` : symbols[id], "good");
+    kinds.push(kind);
+    const shown = pretty(symbols[id]);
+    say(via && !symbols[id].includes(":") ? `${shown} (from ${via})` : shown, "good");
     const chip = document.createElement("span");
     chip.className = "gg-chip";
-    chip.textContent = symbols[id];
+    chip.textContent = shown;
     el.chips.prepend(chip);
     el.count.textContent = found.length;
   }
@@ -295,6 +394,7 @@
   function startGame(newMode) {
     mode = newMode;
     found = [];
+    kinds = [];
     foundSet = new Set();
     el.chips.innerHTML = "";
     el.count.textContent = "0";
@@ -357,6 +457,10 @@
 
     el.form.hidden = !endpoint || found.length === 0;
     el.name.value = localStorage.getItem("gg-name") || "";
+    const savedLab = localStorage.getItem("gg-lab") || "";
+    el.lab.value = [...el.lab.options].some((o) => o.value === savedLab) ? savedLab : "";
+    el.labOther.value = localStorage.getItem("gg-lab-other") || "";
+    el.labOther.hidden = el.lab.value !== OTHER;
     el.results.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -367,13 +471,20 @@
       el.submitMsg.textContent = "Use letters and numbers, up to 24 characters.";
       return;
     }
+    const lab = el.lab.value === OTHER ? el.labOther.value.replace(/\s+/g, " ").trim() : el.lab.value;
+    if (el.lab.value === OTHER && !/^[\p{L}\p{N} ._'&(),-]{1,40}$/u.test(lab)) {
+      el.submitMsg.textContent = "Type your lab or group (up to 40 characters), or pick one from the list.";
+      return;
+    }
     localStorage.setItem("gg-name", name);
+    localStorage.setItem("gg-lab", el.lab.value);
+    localStorage.setItem("gg-lab-other", el.lab.value === OTHER ? lab : "");
     el.submit.disabled = true;
     el.submitMsg.textContent = "Saving…";
     fetch(endpoint + "/score", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, mode, genes: found.map((g) => symbols[g]), website: el.hp.value }),
+      body: JSON.stringify({ name, mode, lab, genes: found.map((g) => symbols[g]), kinds, website: el.hp.value }),
     }).then((r) => r.json()).then((data) => {
       if (!data.ok) throw new Error(data.error || "Could not save.");
       const list = (mode === "endless" ? data.endless : data.top) || [];
@@ -392,7 +503,25 @@
   getJSON("genes.json").then((d) => {
     // Mouse genes without a single human ortholog get ids after the human
     // genes; they score but never appear in a gene set.
+    nHuman = d.symbols.length;
     symbols = d.symbols.concat(d.mouse_only);
+    mouseOnly = [nHuman, symbols.length];
+    sameAsHuman = { mouse: new Set(d.mouse_same) };
+    for (const name of SPECIES) sameAsHuman[name] = new Set(d.species[name].same);
+    speciesExact = [];
+    speciesUpper = [];
+    for (const name of SPECIES) {
+      const sp = d.species[name];
+      const exact = new Map(Object.entries(sp.mapped));
+      for (const g of sp.only) {
+        exact.set(g, symbols.length);
+        symbols.push(`${name}:${g}`);
+      }
+      const upper = new Map();
+      for (const [g, i] of exact) if (!upper.has(g.toUpperCase())) upper.set(g.toUpperCase(), i);
+      speciesExact.push({ name, map: exact });
+      speciesUpper.push({ name, map: upper });
+    }
     aliases = d.aliases;
     lookup = new Map(symbols.map((s, i) => [s.toUpperCase(), i]));
     mouse = new Map(Object.entries(d.mouse).map(([m, i]) => [m.toUpperCase(), i]));
@@ -411,4 +540,9 @@
   el.input.addEventListener("paste", (e) => { e.preventDefault(); say("No pasting!", "bad"); });
   el.input.addEventListener("drop", (e) => e.preventDefault());
   el.form.addEventListener("submit", submitScore);
+  el.lab.addEventListener("change", () => {
+    el.labOther.hidden = el.lab.value !== OTHER;
+    if (!el.labOther.hidden) el.labOther.focus();
+  });
+  el.filter.addEventListener("change", () => fetchEveryone(el.filter.value));
 })();

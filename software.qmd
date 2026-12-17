@@ -2,10 +2,15 @@
 title: "Software and methods"
 ---
 
+## R packages {#r-packages}
+
 - **compQG**: R package for the quantitative genetics of compositional traits, such as blood cell proportions. [Project page](software/compqg.qmd) · [documentation](https://alexisgarretson.com/compQG/).
 - **rrQG**: R package for random regression animal models of single or multiple non-compositional traits, such as age-specific heritability and repeatability. Sibling of compQG. [Project page](software/rrqg.qmd) · [documentation](https://alexisgarretson.com/rrQG/).
 - **qtl2comp**: R package for QTL mapping of compositional traits, such as cell-type proportions, with R/qtl2. [Project page](software/qtl2comp.qmd) · [documentation](https://alexisgarretson.com/qtl2comp/).
 - **compcore**: the log-ratio transforms and summaries shared by compQG and qtl2comp. [Project page](software/compcore.qmd) · [documentation](https://alexisgarretson.com/compcore/).
+
+## Other software and methods {#other-software}
+
 - **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
 - **Variant-calling benchmarks for inbred mice**: recommendations for choosing and tuning variant callers. **Garretson**, Blanco-Berdugo, Roberts, & Dumont (2026). [*Genetics*](https://doi.org/10.1093/genetics/iyag131).
 - Code on [GitHub](https://github.com/alexis-catherine).

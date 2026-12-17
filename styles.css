@@ -14,12 +14,20 @@ main a { color: var(--accent); }
 /* Research dropdown: keep jumped-to headings clear of the fixed navbar. */
 main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item:hover, .navbar .dropdown-item:focus { color: var(--accent); }
-/* Research areas sit under "Current projects" in the menu: indent them with a
-   guide line so they read as a sub-list on desktop and in the mobile menu. */
+/* Sub-items in the navbar dropdowns: research areas under "Current projects",
+   and the packages and tools under "R packages" / "Other software". Indent them
+   with a guide line so they read as a sub-list on desktop and in the mobile menu. */
 .navbar .dropdown-item[href$="#cancer"],
 .navbar .dropdown-item[href$="#reproduction"],
 .navbar .dropdown-item[href$="#genome-environment"],
-.navbar .dropdown-item[href$="#exposures"] {
+.navbar .dropdown-item[href$="#exposures"],
+.navbar .dropdown-item[href$="software/compqg.html"],
+.navbar .dropdown-item[href$="software/rrqg.html"],
+.navbar .dropdown-item[href$="software/qtl2comp.html"],
+.navbar .dropdown-item[href$="software/compcore.html"],
+.navbar .dropdown-item[href="https://doi.org/10.64898/2026.11.16.767130"],
+.navbar .dropdown-item[href="https://doi.org/10.1093/genetics/iyag131"],
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"] {
   padding-left: 2rem;
   font-size: 0.92em;
   position: relative;
@@ -27,7 +35,14 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="#cancer"]::before,
 .navbar .dropdown-item[href$="#reproduction"]::before,
 .navbar .dropdown-item[href$="#genome-environment"]::before,
-.navbar .dropdown-item[href$="#exposures"]::before {
+.navbar .dropdown-item[href$="#exposures"]::before,
+.navbar .dropdown-item[href$="software/compqg.html"]::before,
+.navbar .dropdown-item[href$="software/rrqg.html"]::before,
+.navbar .dropdown-item[href$="software/qtl2comp.html"]::before,
+.navbar .dropdown-item[href$="software/compcore.html"]::before,
+.navbar .dropdown-item[href="https://doi.org/10.64898/2026.11.16.767130"]::before,
+.navbar .dropdown-item[href="https://doi.org/10.1093/genetics/iyag131"]::before,
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before {
   content: "";
   position: absolute;
   left: 1.25rem;
@@ -181,3 +196,26 @@ body.quarto-dark .gg-feedback.bad { color: #f08a93; }
 .gg-barlabel { font-family: var(--bs-font-monospace); }
 .gg-bartrack { height: 0.8rem; background: rgba(31, 78, 121, 0.08); border-radius: 2px; }
 .gg-barfill { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.gg-filterrow { display: flex; align-items: center; gap: 0.5rem; max-width: 28rem; margin-bottom: 0.5rem; }
+.gg-form .form-select { max-width: 28rem; }
+.gg-lab { font-size: 0.9em; }
+/* Species split: categorical slots 1-6 of the dataviz reference palette. */
+.gg-k-shared { background: #257de0; }
+.gg-k-human { background: #f47230; }
+.gg-k-mouse { background: #00b894; }
+.gg-k-zebrafish { background: #f2a600; }
+.gg-k-fly { background: #ee7fac; }
+.gg-k-yeast { background: #008a17; }
+body.quarto-dark .gg-k-shared { background: #338ced; }
+body.quarto-dark .gg-k-human { background: #e76624; }
+body.quarto-dark .gg-k-mouse { background: #00a888; }
+body.quarto-dark .gg-k-zebrafish { background: #d28e05; }
+body.quarto-dark .gg-k-fly { background: #e24d8b; }
+body.quarto-dark .gg-k-yeast { background: #0aac23; }
+.gg-stack { display: flex; gap: 2px; height: 1.6rem; max-width: 32rem; margin: 0.5rem 0 0.8rem; }
+.gg-seg { min-width: 4px; }
+.gg-seg:first-child { border-radius: 4px 0 0 4px; }
+.gg-seg:last-child { border-radius: 0 4px 4px 0; }
+.gg-legend { list-style: none; padding: 0; max-width: 32rem; font-size: 0.92em; }
+.gg-legend li { display: grid; grid-template-columns: 0.9rem 1fr 3rem 3rem; gap: 0.5rem; align-items: center; padding: 0.1rem 0; }
+.gg-swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; }

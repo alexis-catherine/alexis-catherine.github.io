@@ -5,13 +5,16 @@ Writes these files to gene-game/data/:
                  to exactly one approved symbol (so "P53" counts as TP53), plus
                  MGI mouse symbols: mapped to their human ortholog when there is
                  exactly one (so Trp53 counts as TP53), otherwise kept as
-                 mouse-only genes that score but aren't used for enrichment
+                 mouse-only genes that score but aren't used for enrichment.
+                 Fly (FlyBase), zebrafish (ZFIN) and yeast (SGD) symbols work
+                 the same way
   go_bp.json     GO biological process gene sets (annotations propagated up
                  is_a/part_of, sets of 10-500 genes)
   diseases.json  HPO gene-disease links (OMIM + Orphanet), diseases with 3-500
                  genes
-  symbols.txt    approved HGNC symbols and mouse-only MGI symbols, one per line (the leaderboard worker checks
-                 submitted genes against it)
+  symbols.txt    approved HGNC symbols, mouse-only MGI symbols, and fly-,
+                 zebrafish- and yeast-only symbols as "fly:sym" etc., one per
+                 line (the leaderboard worker checks submitted genes against it)
 
 These only need rebuilding once in a while. Run with a folder holding the
 downloaded source files:
@@ -27,6 +30,11 @@ Sources (download these into that folder):
   mgi.gpi.gz             http://release.geneontology.org/<release>/annotations/mgi.gpi.gz
   human_mouse_hcop_fifteen_column.txt.gz
                          https://storage.googleapis.com/public-download-files/hcop/human_mouse_hcop_fifteen_column.txt.gz
+  fb.gpi.gz, zfin.gpi.gz, sgd.gpi.gz
+                         same place as mgi.gpi.gz
+  human_fruitfly_hcop_fifteen_column.txt.gz, human_zebrafish_hcop_fifteen_column.txt.gz,
+  human_s.cerevisiae_hcop_fifteen_column.txt.gz
+                         same place as the mouse HCOP file
 """
 import csv
 import gzip
@@ -69,41 +77,57 @@ def read_hgnc(path):
     return symbols, index, aliases
 
 
-def read_mouse(src, index):
-    """Return (mouse symbols mapped to a human gene id, mouse-only symbols).
+# Model organisms: (GO gene product file, HCOP file, ID prefix in HCOP)
+SPECIES = {
+    "mouse": ("mgi.gpi.gz", "human_mouse_hcop_fifteen_column.txt.gz", "MGI:"),
+    "fly": ("fb.gpi.gz", "human_fruitfly_hcop_fifteen_column.txt.gz", "FB"),
+    "zebrafish": ("zfin.gpi.gz", "human_zebrafish_hcop_fifteen_column.txt.gz", "ZDB-GENE"),
+    "yeast": ("sgd.gpi.gz", "human_s.cerevisiae_hcop_fifteen_column.txt.gz", "S0"),
+}
 
-    Mouse symbols come from MGI (via the GO gene product file) and HCOP.
-    A mouse gene maps to a human gene when HCOP gives exactly one human
-    ortholog backed by HCOP_MIN_SUPPORT or more resources.
+
+def usable(sym):
+    """Skip clone-based zebrafish names (zgc:..., si:...) and complex names."""
+    return bool(sym) and ":" not in sym and not sym.endswith("_yeast") and " " not in sym
+
+
+def read_species(src, index, gpi, hcop, prefix):
+    """Return (symbols mapped to a human gene id, species-only symbols,
+    human gene ids whose symbol is also this species' symbol).
+
+    Symbols come from the model organism database (via its GO gene product
+    file) and HCOP. A gene maps to a human gene when HCOP gives exactly one
+    human ortholog backed by HCOP_MIN_SUPPORT or more resources.
     """
-    mouse = set()
-    with gzip.open(src / "mgi.gpi.gz", "rt", encoding="utf-8") as f:
+    genes = set()
+    with gzip.open(src / gpi, "rt", encoding="utf-8") as f:
         for line in f:
             if not line.startswith("!"):
                 c = line.split("\t")
-                if len(c) > 2 and c[0].startswith("MGI:"):
-                    mouse.add(c[1])
+                if len(c) > 5 and c[4] != "GO:0032991" and usable(c[1]):  # skip complexes
+                    genes.add(c[1])
     partners = defaultdict(set)
-    with gzip.open(src / "human_mouse_hcop_fifteen_column.txt.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(src / hcop, "rt", encoding="utf-8") as f:
         next(f)
         for line in f:
             c = line.rstrip("\n").split("\t")
-            msym, hsym, support = c[11], c[4], c[14]
-            if msym == "-" or not c[9].startswith("MGI:"):
+            sym, hsym, support = c[11], c[4], c[14]
+            if sym == "-" or not c[9].startswith(prefix) or not usable(sym):
                 continue
-            mouse.add(msym)
+            genes.add(sym)
             if hsym in index and len(support.split(",")) >= HCOP_MIN_SUPPORT:
-                partners[msym].add(index[hsym])
-    upper_human = {s.upper() for s in index}
-    mapped, only = {}, []
-    for m in sorted(mouse):
-        if m.upper() in upper_human:
+                partners[sym].add(index[hsym])
+    upper_human = {s.upper(): i for s, i in index.items()}
+    mapped, only, same = {}, [], set()
+    for g in sorted(genes):
+        if g.upper() in upper_human:
+            same.add(upper_human[g.upper()])
             continue  # same symbol as a human gene, e.g. Brca1/BRCA1
-        if len(partners[m]) == 1:
-            mapped[m] = next(iter(partners[m]))
+        if len(partners[g]) == 1:
+            mapped[g] = next(iter(partners[g]))
         else:
-            only.append(m)
-    return mapped, only
+            only.append(g)
+    return mapped, only, sorted(same)
 
 
 def read_obo(path):
@@ -211,20 +235,28 @@ def main():
     upper_index = {s.upper(): i for s, i in index.items()}
     OUT.mkdir(parents=True, exist_ok=True)
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
-    mouse_mapped, mouse_only = read_mouse(src, index)
+    species = {name: read_species(src, index, *files) for name, files in SPECIES.items()}
+    mouse_mapped, mouse_only, mouse_same = species.pop("mouse")
     dump("genes.json", {
         "symbols": symbols,
         "aliases": aliases,
         "mouse": mouse_mapped,      # mouse symbol -> human gene id
         "mouse_only": mouse_only,   # mouse genes without one human ortholog
+        "mouse_same": mouse_same,   # human ids whose symbol is also a mouse symbol
+        # Other organisms: same idea. Their species-only genes are saved as
+        # "fly:sym" etc. so they can't clash with a gene in another species.
+        "species": {name: {"mapped": m, "only": o, "same": same}
+                    for name, (m, o, same) in species.items()},
     })
     # Plain list for the leaderboard worker to check submissions against.
-    (OUT / "symbols.txt").write_text("\n".join(symbols + mouse_only) + "\n", encoding="utf-8")
+    extra = [f"{name}:{g}" for name, (_, o, _) in species.items() for g in o]
+    (OUT / "symbols.txt").write_text("\n".join(symbols + mouse_only + extra) + "\n", encoding="utf-8")
     go = build_go(src, index, upper_index)
     dump("go_bp.json", go)
     dis = build_diseases(src, index)
     dump("diseases.json", dis)
-    print(f"{len(symbols)} symbols, {len(aliases)} aliases, {len(mouse_mapped)} mouse mapped, {len(mouse_only)} mouse only, {len(go['sets'])} GO sets, {len(dis['sets'])} disease sets")
+    print(f"{len(symbols)} symbols, {len(aliases)} aliases, {len(mouse_mapped)} mouse mapped, {len(mouse_only)} mouse only, " +
+          ", ".join(f"{n}: {len(m)} mapped, {len(o)} only, {len(x)} same as human" for n, (m, o, x) in species.items()) + f", {len(go['sets'])} GO sets, {len(dis['sets'])} disease sets")
 
 
 if __name__ == "__main__":
