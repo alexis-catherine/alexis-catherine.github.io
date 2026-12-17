@@ -11,7 +11,7 @@ like P53 are converted. When time runs out you'll see which biological processes
 and diseases your genes point to.
 
 ```{=html}
-<div id="gene-game" data-endpoint="" data-base="gene-game/data/">
+<div id="gene-game" data-endpoint="https://gene-game.alexisgarretson.workers.dev" data-base="gene-game/data/">
   <div class="gg-controls">
     <button id="gg-start" class="btn btn-primary btn-lg" type="button">Start</button>
     <span id="gg-status" class="gg-muted" role="status"></span>
