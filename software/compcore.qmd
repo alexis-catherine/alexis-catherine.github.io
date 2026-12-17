@@ -1,0 +1,26 @@
+---
+title: "compcore"
+description: "Log-ratio transforms and summaries for compositional traits."
+---
+
+compcore is the small shared core of my compositional-data packages. It
+provides isometric log-ratio transforms with pivot and balance bases,
+multiplicative zero replacement, the variation matrix, named log-ratios,
+and the exact map of ilr-scale covariance matrices back to the proportion
+scale. [compQG](compqg.qmd) (animal models) and [qtl2comp](qtl2comp.qmd)
+(QTL scans) both build on it, so the two analyses represent a composition
+the same way.
+
+## Install
+
+```r
+# install.packages("remotes")
+remotes::install_github("alexis-catherine/compcore")
+```
+
+## Documentation
+
+- [Get started](https://alexisgarretson.com/compcore/articles/compcore.html)
+- [Compositional data primer](https://alexisgarretson.com/compcore/articles/compositional-primer.html)
+- [Function reference](https://alexisgarretson.com/compcore/reference/)
+- [Source on GitHub](https://github.com/alexis-catherine/compcore)

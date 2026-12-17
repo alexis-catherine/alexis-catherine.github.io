@@ -63,6 +63,10 @@ website:
             text: compQG
           - href: software/rrqg.qmd
             text: rrQG
+          - href: software/qtl2comp.qmd
+            text: qtl2comp
+          - href: software/compcore.qmd
+            text: compcore
       - href: talks.qmd
         text: Talks
       - href: teaching.qmd
