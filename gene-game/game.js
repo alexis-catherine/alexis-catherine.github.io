@@ -6,6 +6,7 @@
   "use strict";
 
   const SECONDS = 60;
+  const ENDLESS_MAX = 2000; // matches the leaderboard worker's cap
   const EVERYONE_TOP = 300; // most-named genes used for the everyone enrichment
   const SHOW_TERMS = 10;
 
@@ -17,6 +18,9 @@
 
   const el = {
     start: $("gg-start"),
+    endless: $("gg-endless"),
+    stop: $("gg-stop"),
+    unit: $("gg-unit"),
     status: $("gg-status"),
     play: $("gg-play"),
     input: $("gg-input"),
@@ -35,20 +39,24 @@
     submit: $("gg-submit"),
     submitMsg: $("gg-submit-msg"),
     board: $("gg-board"),
+    boardEndless: $("gg-board-endless"),
     allGenes: $("gg-all-genes"),
     allGo: $("gg-all-go"),
     allDis: $("gg-all-dis"),
     allNote: $("gg-all-note"),
   };
 
-  let symbols = null; // approved symbols, index = gene id
-  let lookup = null; // UPPERCASE approved symbol -> id
-  let aliases = null; // UPPERCASE alias/previous symbol -> id
+  let symbols = null; // gene names, index = gene id (human genes, then mouse-only genes)
+  let lookup = null; // UPPERCASE official symbol (human, or mouse-only) -> id
+  let mouse = null; // UPPERCASE mouse symbol -> human id
+  let aliases = null; // UPPERCASE alias/previous human symbol -> id
   let libs = null; // promise of {go, dis}
   let found = []; // ids in the order typed
   let foundSet = new Set();
   let endAt = 0;
   let tick = null;
+  let mode = "timed"; // or "endless"
+  let startedAt = 0;
 
   // ---------- data ----------
   const getJSON = (f) => fetch(base + f).then((r) => {
@@ -159,20 +167,26 @@
       <p class="gg-muted gg-small">${res.n} genes tested. Adj. p is Benjamini-Hochberg corrected.</p>`;
   }
 
-  function renderBoard(data) {
-    if (!data || !data.ok) {
-      el.board.innerHTML = '<p class="gg-muted">The leaderboard is not available right now.</p>';
+  function boardTable(target, list) {
+    if (!list || !list.length) {
+      target.innerHTML = '<p class="gg-muted">No scores yet. Be the first.</p>';
       return;
     }
-    if (!data.top.length) {
-      el.board.innerHTML = '<p class="gg-muted">No scores yet. Be the first.</p>';
-    } else {
-      const rows = data.top.map((r, i) =>
-        `<tr><td class="gg-num">${i + 1}</td><td>${esc(r.name)}</td><td class="gg-num">${r.score}</td><td>${esc(r.date)}</td></tr>`).join("");
-      el.board.innerHTML = `<div class="table-responsive"><table class="table table-sm gg-table gg-board">
-        <thead><tr><th class="gg-num">#</th><th>Name</th><th class="gg-num">Genes</th><th>Date</th></tr></thead>
-        <tbody>${rows}</tbody></table></div>`;
+    const rows = list.map((r, i) =>
+      `<tr><td class="gg-num">${i + 1}</td><td>${esc(r.name)}</td><td class="gg-num">${r.score}</td><td>${esc(r.date)}</td></tr>`).join("");
+    target.innerHTML = `<div class="table-responsive"><table class="table table-sm gg-table gg-board">
+      <thead><tr><th class="gg-num">#</th><th>Name</th><th class="gg-num">Genes</th><th>Date</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+
+  function renderBoard(data) {
+    if (!data || !data.ok) {
+      el.board.innerHTML = el.boardEndless.innerHTML =
+        '<p class="gg-muted">The leaderboard is not available right now.</p>';
+      return;
     }
+    boardTable(el.board, data.top);
+    boardTable(el.boardEndless, data.endless);
     renderEveryone(data);
   }
 
@@ -208,7 +222,8 @@
 
   function fetchBoard() {
     if (!endpoint) {
-      el.board.innerHTML = '<p class="gg-muted">The shared leaderboard is coming soon.</p>';
+      el.board.innerHTML = el.boardEndless.innerHTML =
+        '<p class="gg-muted">The shared leaderboard is coming soon.</p>';
       el.allNote.textContent = "Coming soon, once the shared leaderboard is switched on.";
       return;
     }
@@ -227,15 +242,23 @@
     const up = tok.toUpperCase();
     let id = lookup.get(up);
     let via = null;
+    if (id === undefined && mouse.has(up)) {
+      id = mouse.get(up);
+      via = tok;
+    }
     if (id === undefined && Object.prototype.hasOwnProperty.call(aliases, up)) {
       id = aliases[up];
       via = tok;
     }
     if (id === undefined) {
-      say(`${tok}: not an HGNC symbol`, "bad");
+      say(`${tok}: not an HGNC or MGI symbol`, "bad");
       el.input.classList.remove("gg-shake");
       void el.input.offsetWidth;
       el.input.classList.add("gg-shake");
+      return;
+    }
+    if (mode === "endless" && found.length >= ENDLESS_MAX) {
+      say(`That's ${ENDLESS_MAX} genes, the most a game can hold. Press Stop.`, "dup");
       return;
     }
     if (foundSet.has(id)) {
@@ -269,7 +292,8 @@
     parts.forEach(addToken);
   }
 
-  function startGame() {
+  function startGame(newMode) {
+    mode = newMode;
     found = [];
     foundSet = new Set();
     el.chips.innerHTML = "";
@@ -278,18 +302,27 @@
     el.results.hidden = true;
     el.submitMsg.textContent = "";
     el.submit.disabled = false;
-    el.start.hidden = true;
+    el.start.hidden = el.endless.hidden = true;
+    el.stop.hidden = mode !== "endless";
+    el.bar.parentElement.hidden = mode === "endless";
+    el.unit.textContent = mode === "endless" ? "" : "s";
     el.play.hidden = false;
     el.input.disabled = false;
     el.input.value = "";
     el.input.focus();
     loadLibs(); // fetch gene sets while they play
-    endAt = performance.now() + SECONDS * 1000;
+    startedAt = performance.now();
+    endAt = startedAt + SECONDS * 1000;
     tick = setInterval(updateTimer, 100);
     updateTimer();
   }
 
   function updateTimer() {
+    if (mode === "endless") {
+      const secs = Math.floor((performance.now() - startedAt) / 1000);
+      el.timer.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      return;
+    }
     const left = Math.max(0, endAt - performance.now());
     el.timer.textContent = Math.ceil(left / 1000);
     el.bar.style.width = (100 * left) / (SECONDS * 1000) + "%";
@@ -302,13 +335,16 @@
     el.input.value = "";
     el.input.classList.remove("gg-shake");
     el.input.disabled = true;
-    el.start.textContent = "Play again";
-    el.start.hidden = false;
+    el.stop.hidden = true;
+    el.start.textContent = "Play again (1 minute)";
+    el.start.hidden = el.endless.hidden = false;
     el.results.hidden = false;
 
-    const best = Math.max(found.length, Number(localStorage.getItem("gg-best") || 0));
-    localStorage.setItem("gg-best", String(best));
-    el.summary.innerHTML = `You named <strong>${found.length}</strong> gene${found.length === 1 ? "" : "s"}.` +
+    const key = mode === "endless" ? "gg-best-endless" : "gg-best";
+    const best = Math.max(found.length, Number(localStorage.getItem(key) || 0));
+    localStorage.setItem(key, String(best));
+    el.summary.innerHTML = `You named <strong>${found.length}</strong> gene${found.length === 1 ? "" : "s"}` +
+      (mode === "endless" ? ` in ${el.timer.textContent} (endless mode).` : ".") +
       (best > found.length ? ` Your best is ${best}.` : "");
 
     el.youGo.innerHTML = el.youDis.innerHTML = '<p class="gg-muted">Running enrichment…</p>';
@@ -337,10 +373,11 @@
     fetch(endpoint + "/score", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, genes: found.map((g) => symbols[g]), website: el.hp.value }),
+      body: JSON.stringify({ name, mode, genes: found.map((g) => symbols[g]), website: el.hp.value }),
     }).then((r) => r.json()).then((data) => {
       if (!data.ok) throw new Error(data.error || "Could not save.");
-      const rank = data.top.findIndex((r) => r.name.toLowerCase() === name.toLowerCase());
+      const list = (mode === "endless" ? data.endless : data.top) || [];
+      const rank = list.findIndex((r) => r.name.toLowerCase() === name.toLowerCase());
       el.submitMsg.textContent = rank >= 0 ? `Saved. You're #${rank + 1}.` : "Saved.";
       renderBoard(data);
     }).catch((err) => {
@@ -350,20 +387,25 @@
   }
 
   // ---------- start up ----------
-  el.start.disabled = true;
+  el.start.disabled = el.endless.disabled = true;
   el.status.textContent = "Loading gene list…";
   getJSON("genes.json").then((d) => {
-    symbols = d.symbols;
+    // Mouse genes without a single human ortholog get ids after the human
+    // genes; they score but never appear in a gene set.
+    symbols = d.symbols.concat(d.mouse_only);
     aliases = d.aliases;
     lookup = new Map(symbols.map((s, i) => [s.toUpperCase(), i]));
-    el.start.disabled = false;
+    mouse = new Map(Object.entries(d.mouse).map(([m, i]) => [m.toUpperCase(), i]));
+    el.start.disabled = el.endless.disabled = false;
     el.status.textContent = "";
     fetchBoard();
   }).catch(() => {
     el.status.textContent = "Could not load the gene list. Try reloading the page.";
   });
 
-  el.start.addEventListener("click", startGame);
+  el.start.addEventListener("click", () => startGame("timed"));
+  el.endless.addEventListener("click", () => startGame("endless"));
+  el.stop.addEventListener("click", endGame);
   el.input.addEventListener("keydown", onKey);
   el.input.addEventListener("input", onInput);
   el.input.addEventListener("paste", (e) => { e.preventDefault(); say("No pasting!", "bad"); });

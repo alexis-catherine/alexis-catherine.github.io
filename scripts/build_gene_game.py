@@ -2,12 +2,15 @@
 
 Writes these files to gene-game/data/:
   genes.json     approved HGNC symbols, plus alias/previous symbols that point
-                 to exactly one approved symbol (so "P53" counts as TP53)
+                 to exactly one approved symbol (so "P53" counts as TP53), plus
+                 MGI mouse symbols: mapped to their human ortholog when there is
+                 exactly one (so Trp53 counts as TP53), otherwise kept as
+                 mouse-only genes that score but aren't used for enrichment
   go_bp.json     GO biological process gene sets (annotations propagated up
                  is_a/part_of, sets of 10-500 genes)
   diseases.json  HPO gene-disease links (OMIM + Orphanet), diseases with 3-500
                  genes
-  symbols.txt    approved symbols, one per line (the leaderboard worker checks
+  symbols.txt    approved HGNC symbols and mouse-only MGI symbols, one per line (the leaderboard worker checks
                  submitted genes against it)
 
 These only need rebuilding once in a while. Run with a folder holding the
@@ -21,6 +24,9 @@ Sources (download these into that folder):
   go-basic.obo           http://release.geneontology.org/<release>/ontology/go-basic.obo
   genes_to_disease.txt   https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/genes_to_disease.txt
   phenotype.hpoa         https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype.hpoa
+  mgi.gpi.gz             http://release.geneontology.org/<release>/annotations/mgi.gpi.gz
+  human_mouse_hcop_fifteen_column.txt.gz
+                         https://storage.googleapis.com/public-download-files/hcop/human_mouse_hcop_fifteen_column.txt.gz
 """
 import csv
 import gzip
@@ -35,6 +41,7 @@ OUT = ROOT / "gene-game" / "data"
 
 GO_MIN, GO_MAX = 10, 500
 DIS_MIN, DIS_MAX = 3, 500
+HCOP_MIN_SUPPORT = 3  # ortholog pairs backed by at least this many resources
 
 
 def read_hgnc(path):
@@ -60,6 +67,43 @@ def read_hgnc(path):
         if len(t) == 1 and a not in approved_upper and re.fullmatch(r"[A-Z0-9][A-Z0-9@.\-_/]*", a)
     }
     return symbols, index, aliases
+
+
+def read_mouse(src, index):
+    """Return (mouse symbols mapped to a human gene id, mouse-only symbols).
+
+    Mouse symbols come from MGI (via the GO gene product file) and HCOP.
+    A mouse gene maps to a human gene when HCOP gives exactly one human
+    ortholog backed by HCOP_MIN_SUPPORT or more resources.
+    """
+    mouse = set()
+    with gzip.open(src / "mgi.gpi.gz", "rt", encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("!"):
+                c = line.split("\t")
+                if len(c) > 2 and c[0].startswith("MGI:"):
+                    mouse.add(c[1])
+    partners = defaultdict(set)
+    with gzip.open(src / "human_mouse_hcop_fifteen_column.txt.gz", "rt", encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            msym, hsym, support = c[11], c[4], c[14]
+            if msym == "-" or not c[9].startswith("MGI:"):
+                continue
+            mouse.add(msym)
+            if hsym in index and len(support.split(",")) >= HCOP_MIN_SUPPORT:
+                partners[msym].add(index[hsym])
+    upper_human = {s.upper() for s in index}
+    mapped, only = {}, []
+    for m in sorted(mouse):
+        if m.upper() in upper_human:
+            continue  # same symbol as a human gene, e.g. Brca1/BRCA1
+        if len(partners[m]) == 1:
+            mapped[m] = next(iter(partners[m]))
+        else:
+            only.append(m)
+    return mapped, only
 
 
 def read_obo(path):
@@ -167,14 +211,20 @@ def main():
     upper_index = {s.upper(): i for s, i in index.items()}
     OUT.mkdir(parents=True, exist_ok=True)
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
-    dump("genes.json", {"symbols": symbols, "aliases": aliases})
-    # Plain list for the leaderboard script to check submissions against.
-    (OUT / "symbols.txt").write_text("\n".join(symbols) + "\n", encoding="utf-8")
+    mouse_mapped, mouse_only = read_mouse(src, index)
+    dump("genes.json", {
+        "symbols": symbols,
+        "aliases": aliases,
+        "mouse": mouse_mapped,      # mouse symbol -> human gene id
+        "mouse_only": mouse_only,   # mouse genes without one human ortholog
+    })
+    # Plain list for the leaderboard worker to check submissions against.
+    (OUT / "symbols.txt").write_text("\n".join(symbols + mouse_only) + "\n", encoding="utf-8")
     go = build_go(src, index, upper_index)
     dump("go_bp.json", go)
     dis = build_diseases(src, index)
     dump("diseases.json", dis)
-    print(f"{len(symbols)} symbols, {len(aliases)} aliases, {len(go['sets'])} GO sets, {len(dis['sets'])} disease sets")
+    print(f"{len(symbols)} symbols, {len(aliases)} aliases, {len(mouse_mapped)} mouse mapped, {len(mouse_only)} mouse only, {len(go['sets'])} GO sets, {len(dis['sets'])} disease sets")
 
 
 if __name__ == "__main__":

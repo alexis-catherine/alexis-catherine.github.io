@@ -144,11 +144,11 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
 
 /* Gene game (gene-game.qmd) */
 #gene-game { margin: 1.5rem 0 2rem; }
-.gg-controls { display: flex; align-items: center; gap: 1rem; }
+.gg-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .gg-muted { color: #6c757d; }
 body.quarto-dark .gg-muted { color: #adb5bd; }
 .gg-small { font-size: 0.85em; }
-.gg-hud { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-bottom: 0.4rem; }
+.gg-hud { display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; margin-bottom: 0.4rem; }
 .gg-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
 .gg-track { height: 6px; background: rgba(31, 78, 121, 0.15); border-radius: 3px; margin-bottom: 0.8rem; overflow: hidden; }
 .gg-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.1s linear; }
