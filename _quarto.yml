@@ -15,6 +15,7 @@ project:
     - site.webmanifest
     - images/icons/
     - images/data-impact-card.png
+    - images/gene-game-card.png
     - gene-game/
 
 website:

@@ -1,6 +1,8 @@
 ---
 title: "Gene game"
-description-meta: "Name as many human genes as you can in one minute, then see what your list is enriched for."
+description-meta: "Name as many genes as you can in one minute, then see what your list is enriched for."
+image: images/gene-game-card.png
+image-alt: "A DNA double helix beside the words Gene game: how many genes can you name in one minute?"
 ---
 
 <!-- DRAFT copy: Alexis to rewrite the text on this page. -->
