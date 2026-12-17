@@ -6,9 +6,10 @@ description-meta: "Name as many human genes as you can in one minute, then see w
 <!-- DRAFT copy: Alexis to rewrite the text on this page. -->
 
 How many genes can you name in one minute? Type a gene symbol and press Enter,
-space, or comma. Official human (HGNC) and mouse (MGI) symbols both count. Mouse
-genes are matched to their human ortholog, so Trp53 and TP53 count once, and
-common old names like P53 are converted. When time runs out you'll see which
+space, or comma. Official human (HGNC), mouse (MGI), zebrafish (ZFIN), fly
+(FlyBase) and yeast (SGD) symbols all count. Genes are matched to their human
+ortholog where there is a clear one, so Trp53 and TP53 count once, and common
+old names like P53 are converted. When time runs out you'll see which
 biological processes and diseases your genes point to. Endless mode has no clock:
 keep going until you press Stop. It has its own leaderboard.
 
@@ -42,12 +43,47 @@ keep going until you press Stop. It has its own leaderboard.
       <label for="gg-name">Name for the leaderboard</label>
       <div class="gg-formrow">
         <input id="gg-name" class="form-control" type="text" maxlength="24" autocomplete="nickname" required>
-        <button id="gg-submit" class="btn btn-primary" type="submit">Save score</button>
+      </div>
+      <label for="gg-lab">Lab, if you're in University of Utah Human Genetics (optional)</label>
+      <div class="gg-formrow">
+        <select id="gg-lab" class="form-select">
+          <option value="">No lab</option>
+          <optgroup label="Utah Human Genetics">
+          <option value="Justin Bosch lab">Justin Bosch lab</option>
+          <option value="Mario Capecchi lab">Mario Capecchi lab</option>
+          <option value="Clement Chow lab">Clement Chow lab</option>
+          <option value="Nels Elde lab">Nels Elde lab</option>
+          <option value="David Jonah Grunwald lab">David Jonah Grunwald lab</option>
+          <option value="Lynn B. Jorde lab">Lynn B. Jorde lab</option>
+          <option value="Gabrielle Kardon lab">Gabrielle Kardon lab</option>
+          <option value="Kristen Kwan lab">Kristen Kwan lab</option>
+          <option value="Ellen Leffler lab">Ellen Leffler lab</option>
+          <option value="Anthea Letsou lab">Anthea Letsou lab</option>
+          <option value="Haley Licon lab">Haley Licon lab</option>
+          <option value="Gabor Marth lab">Gabor Marth lab</option>
+          <option value="Mark Metzstein lab">Mark Metzstein lab</option>
+          <option value="Charles Murtaugh lab">Charles Murtaugh lab</option>
+          <option value="Aaron Quinlan lab">Aaron Quinlan lab</option>
+          <option value="Mo Siddiq lab">Mo Siddiq lab</option>
+          <option value="Gillian Stanfield lab">Gillian Stanfield lab</option>
+          <option value="Louisa A. Stark lab">Louisa A. Stark lab</option>
+          <option value="Marina Venero Galanternik lab">Marina Venero Galanternik lab</option>
+          <option value="Mitchell R. Vollger lab">Mitchell R. Vollger lab</option>
+          <option value="Robert Weiss lab">Robert Weiss lab</option>
+          <option value="Mark Yandell lab">Mark Yandell lab</option>
+          <option value="Xiaoxu Yang lab">Xiaoxu Yang lab</option>
+          </optgroup>
+          <option value="__other">Other…</option>
+        </select>
+      </div>
+      <div class="gg-formrow">
+        <input id="gg-lab-other" class="form-control" type="text" maxlength="40" placeholder="Your lab or group" hidden>
       </div>
       <div class="gg-hp" aria-hidden="true">
         <label for="gg-website">Leave this empty</label>
         <input id="gg-website" type="text" tabindex="-1" autocomplete="off">
       </div>
+      <button id="gg-submit" class="btn btn-primary" type="submit">Save score</button>
       <span id="gg-submit-msg" class="gg-muted" role="status"></span>
     </form>
     <h3>GO biological processes</h3>
@@ -75,7 +111,13 @@ keep going until you press Stop. It has its own leaderboard.
 ## Everyone's genes
 
 ```{=html}
+<div class="gg-filterrow" hidden>
+  <label for="gg-filter">Show</label>
+  <select id="gg-filter" class="form-select"><option value="">Everyone</option></select>
+</div>
 <p id="gg-all-note" class="gg-muted"></p>
+<h3>Which species?</h3>
+<div id="gg-all-species"></div>
 <h3>Most named</h3>
 <div id="gg-all-genes"></div>
 <h3>GO biological processes</h3>
@@ -89,14 +131,15 @@ keep going until you press Stop. It has its own leaderboard.
 Your list is tested against every set with a one-sided hypergeometric test
 (over-representation), with Benjamini-Hochberg correction. The background is
 every gene that has at least one annotation in that collection. Gene symbols are
-from [HGNC](https://www.genenames.org/) and [MGI](https://www.informatics.jax.org/),
-and mouse-human orthologs from [HCOP](https://www.genenames.org/tools/hcop/). A
-mouse gene is matched when it has one human ortholog backed by at least 3
-resources; mouse genes without one count toward your score but not the
-enrichment. Processes are from the [Gene Ontology](https://geneontology.org/) (release 2025-10-10, sets of 10 to 500
+from [HGNC](https://www.genenames.org/), [MGI](https://www.informatics.jax.org/),
+[ZFIN](https://zfin.org/), [FlyBase](https://flybase.org/) and
+[SGD](https://www.yeastgenome.org/), and orthologs from
+[HCOP](https://www.genenames.org/tools/hcop/). A gene from another species is
+matched when it has one human ortholog backed by at least 3 resources; genes
+without one count toward your score but not the enrichment. Processes are from the [Gene Ontology](https://geneontology.org/) (release 2025-10-10, sets of 10 to 500
 genes), and diseases are from the gene-disease links in the
 [Human Phenotype Ontology](https://hpo.jax.org/) (OMIM and Orphanet, diseases
 with at least 3 genes). Everything runs in your browser. Saving a score stores
-your chosen name and gene list.
+your chosen name, lab and gene list.
 
 <script src="gene-game/game.js" defer></script>
