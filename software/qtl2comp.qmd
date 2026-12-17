@@ -1,0 +1,28 @@
+---
+title: "qtl2comp"
+description: "QTL mapping of compositional traits with R/qtl2."
+---
+
+qtl2comp maps QTL for compositional traits, such as cell-type proportions
+from deconvolved expression, in multi-parent and recombinant inbred mouse
+populations analysed with [R/qtl2](https://kbroman.org/qtl2/). It scans
+all log-ratio coordinates of a composition jointly with a multivariate
+linear mixed model, so results do not depend on the choice of log-ratio
+basis, and reports founder effects as centred log-ratio effects.
+
+It shares its transforms with [compQG](compqg.qmd) through
+[compcore](compcore.qmd).
+
+## Install
+
+```r
+# install.packages("remotes")
+remotes::install_github("alexis-catherine/qtl2comp")
+```
+
+## Documentation
+
+- [Get started](https://alexisgarretson.com/qtl2comp/articles/qtl2comp.html)
+- [Function reference](https://alexisgarretson.com/qtl2comp/reference/)
+- [All articles](https://alexisgarretson.com/qtl2comp/articles/)
+- [Source on GitHub](https://github.com/alexis-catherine/qtl2comp)
