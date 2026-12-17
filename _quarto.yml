@@ -71,10 +71,10 @@ website:
             text: compcore
           - href: software.qmd#other-software
             text: Other software
+          - href: software/popsomatic.qmd
+            text: popsomatic
           - href: https://doi.org/10.64898/2026.11.16.767130
             text: pbzarr
-          - href: https://doi.org/10.1093/genetics/iyag131
-            text: Variant-calling benchmarks
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
       - href: talks.qmd
