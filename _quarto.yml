@@ -74,7 +74,7 @@ website:
             text: Other software
           - href: software/popsomatic.qmd
             text: popsomatic
-          - href: https://doi.org/10.64898/2026.11.16.767130
+          - href: https://github.com/pbzarr/pbzarr
             text: pbzarr
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
