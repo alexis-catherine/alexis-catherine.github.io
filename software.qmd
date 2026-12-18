@@ -12,6 +12,6 @@ title: "Software and methods"
 ## Other software and methods {#other-software}
 
 - **popsomatic**: Snakemake workflow for somatic SNVs from bulk RNA-seq in genetically diverse mice (inbred strains, BXD, Collaborative Cross, Diversity Outbred). [Project page](software/popsomatic.qmd) · [documentation](https://alexisgarretson.com/popsomatic/).
-- **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130).
+- **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130) · [code](https://github.com/pbzarr/pbzarr).
 - Code on [GitHub](https://github.com/alexis-catherine).
 - Open datasets I have published or co-curated: [data packages](data-packages.qmd).
