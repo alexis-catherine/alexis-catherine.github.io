@@ -308,14 +308,30 @@ earlier_presentations: >-
   modeling in education.
 
 software:
+  - name: compQG
+    description: R package for the quantitative genetics of compositional traits, such as blood cell proportions.
+    ref: ""
+    link: https://alexisgarretson.com/compQG/
+  - name: rrQG
+    description: R package for random regression animal models of age-specific heritability and repeatability.
+    ref: ""
+    link: https://alexisgarretson.com/rrQG/
+  - name: qtl2comp
+    description: R package for QTL mapping of compositional traits, such as cell-type proportions, with R/qtl2.
+    ref: ""
+    link: https://alexisgarretson.com/qtl2comp/
+  - name: compcore
+    description: R package of the log-ratio transforms and summaries shared by compQG and qtl2comp.
+    ref: ""
+    link: https://alexisgarretson.com/compcore/
+  - name: popsomatic
+    description: Snakemake workflow for somatic SNVs from bulk RNA-seq in genetically diverse mice.
+    ref: ""
+    link: https://alexisgarretson.com/popsomatic/
   - name: pbzarr
     description: Cohort-scale storage and analysis of per-base genomic data with Zarr.
     ref: "Mirchandani, C., Meyer, W., Garretson, A., Quinlan, A. R., Vollger, M. R. bioRxiv (2026)."
     link: https://doi.org/10.64898/2026.11.16.767130
-  - name: Variant-calling benchmarks for inbred mice
-    description: Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains.
-    ref: "Garretson, A., et al. Genetics (2026)."
-    link: https://doi.org/10.1093/genetics/iyag131
   - name: Code
     description: Analysis pipelines and tools.
     ref: ""
