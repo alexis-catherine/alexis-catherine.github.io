@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-19",
  "settings": {
   "direct_use_max_datasets": 100
  },
@@ -10,9 +10,9 @@
    "doi": "10.15468/tckm2a",
    "publisher": "Mohonk",
    "records": 122119,
-   "downloads": 131518,
-   "papers": 629,
-   "direct": 85
+   "downloads": 132070,
+   "papers": 636,
+   "direct": 87
   },
   {
    "key": "ffe1030d-42d1-4bb5-8400-1123cc859a5a",
@@ -20,8 +20,8 @@
    "doi": "10.15468/e9zucc",
    "publisher": "Mohonk",
    "records": 3156,
-   "downloads": 68253,
-   "papers": 297,
+   "downloads": 68629,
+   "papers": 299,
    "direct": 30
   },
   {
@@ -30,9 +30,9 @@
    "doi": "10.15468/b6zrtg",
    "publisher": "Mohonk",
    "records": 10134,
-   "downloads": 49353,
-   "papers": 277,
-   "direct": 30
+   "downloads": 49644,
+   "papers": 280,
+   "direct": 31
   },
   {
    "key": "062f3445-944a-4fd4-915a-ed1a1109cf04",
@@ -40,9 +40,9 @@
    "doi": "10.15468/gukkks",
    "publisher": "Mohonk",
    "records": 4680,
-   "downloads": 30505,
-   "papers": 224,
-   "direct": 27
+   "downloads": 30682,
+   "papers": 227,
+   "direct": 28
   },
   {
    "key": "1260b7e1-852a-4344-8299-3426ab4ffc19",
@@ -50,8 +50,8 @@
    "doi": "10.15468/9wepze",
    "publisher": "Mohonk",
    "records": 51046,
-   "downloads": 45387,
-   "papers": 207,
+   "downloads": 45670,
+   "papers": 209,
    "direct": 19
   },
   {
@@ -60,9 +60,9 @@
    "doi": "10.15468/w2xbdx",
    "publisher": "Mohonk",
    "records": 36108,
-   "downloads": 33171,
-   "papers": 200,
-   "direct": 23
+   "downloads": 33382,
+   "papers": 201,
+   "direct": 24
   },
   {
    "key": "e09a772e-f755-4738-a2d4-f84db79971b2",
@@ -70,7 +70,7 @@
    "doi": "10.15468/nq3788",
    "publisher": "CEHL",
    "records": 494,
-   "downloads": 21251,
+   "downloads": 21402,
    "papers": 144,
    "direct": 13
   },
@@ -80,7 +80,7 @@
    "doi": "10.15468/nw2vj4",
    "publisher": "Mohonk",
    "records": 376,
-   "downloads": 14669,
+   "downloads": 14751,
    "papers": 127,
    "direct": 7
   },
@@ -90,8 +90,8 @@
    "doi": "10.15468/ccwj8u",
    "publisher": "CEHL",
    "records": 412,
-   "downloads": 24554,
-   "papers": 99,
+   "downloads": 24687,
+   "papers": 101,
    "direct": 15
   },
   {
@@ -100,8 +100,8 @@
    "doi": "10.15468/jeqj74",
    "publisher": "CEHL",
    "records": 193,
-   "downloads": 13504,
-   "papers": 88,
+   "downloads": 13584,
+   "papers": 89,
    "direct": 5
   },
   {
@@ -110,7 +110,7 @@
    "doi": "10.15468/c9sb23",
    "publisher": "CEHL",
    "records": 31,
-   "downloads": 11078,
+   "downloads": 11149,
    "papers": 82,
    "direct": 6
   },
@@ -120,7 +120,7 @@
    "doi": "10.15468/5r9cge",
    "publisher": "CEHL",
    "records": 2315,
-   "downloads": 11574,
+   "downloads": 11638,
    "papers": 82,
    "direct": 3
   },
@@ -130,9 +130,9 @@
    "doi": "10.15468/dypfbs",
    "publisher": "Mohonk",
    "records": 13862,
-   "downloads": 13189,
-   "papers": 77,
-   "direct": 9
+   "downloads": 13234,
+   "papers": 79,
+   "direct": 10
   },
   {
    "key": "3c12c56c-7766-47c8-b348-c63b39e79c8b",
@@ -140,8 +140,8 @@
    "doi": "10.15468/29v7xb",
    "publisher": "CEHL",
    "records": 2489,
-   "downloads": 13149,
-   "papers": 66,
+   "downloads": 13233,
+   "papers": 67,
    "direct": 4
   },
   {
@@ -150,7 +150,7 @@
    "doi": "10.15468/nujzud",
    "publisher": "CEHL",
    "records": 737,
-   "downloads": 12509,
+   "downloads": 12576,
    "papers": 62,
    "direct": 0
   },
@@ -160,8 +160,8 @@
    "doi": "10.15468/gqc4zg",
    "publisher": "CEHL",
    "records": 432,
-   "downloads": 12602,
-   "papers": 61,
+   "downloads": 12703,
+   "papers": 62,
    "direct": 3
   },
   {
@@ -170,8 +170,8 @@
    "doi": "10.15468/x9x2de",
    "publisher": "CEHL",
    "records": 129,
-   "downloads": 10932,
-   "papers": 56,
+   "downloads": 11007,
+   "papers": 57,
    "direct": 4
   },
   {
@@ -180,7 +180,7 @@
    "doi": "10.15468/34px5y",
    "publisher": "CEHL",
    "records": 1087,
-   "downloads": 10843,
+   "downloads": 10917,
    "papers": 51,
    "direct": 0
   },
@@ -190,8 +190,8 @@
    "doi": "10.15468/99988f",
    "publisher": "CEHL",
    "records": 9392,
-   "downloads": 12552,
-   "papers": 49,
+   "downloads": 12637,
+   "papers": 50,
    "direct": 1
   },
   {
@@ -200,8 +200,8 @@
    "doi": "10.15468/8tm4mt",
    "publisher": "CEHL",
    "records": 12575,
-   "downloads": 9133,
-   "papers": 45,
+   "downloads": 9192,
+   "papers": 46,
    "direct": 1
   },
   {
@@ -210,8 +210,8 @@
    "doi": "10.15468/zxjkdk",
    "publisher": "CEHL",
    "records": 70,
-   "downloads": 10461,
-   "papers": 44,
+   "downloads": 10550,
+   "papers": 45,
    "direct": 0
   },
   {
@@ -220,8 +220,8 @@
    "doi": "10.15468/ucc9m2",
    "publisher": "CEHL",
    "records": 12,
-   "downloads": 9594,
-   "papers": 43,
+   "downloads": 9675,
+   "papers": 44,
    "direct": 1
   },
   {
@@ -230,7 +230,37 @@
    "doi": "10.15468/5uxx3v",
    "publisher": "CEHL",
    "records": 709,
-   "downloads": 10263,
+   "downloads": 10322,
+   "papers": 42,
+   "direct": 1
+  },
+  {
+   "key": "b0f9d59c-5d9b-4514-a75b-5c7fc3e6b20d",
+   "title": "SEANET (Seabird Ecological Assessment Network) - Powered by Anecdata.org",
+   "doi": "10.15468/2e789w",
+   "publisher": "CEHL",
+   "records": 6635,
+   "downloads": 18110,
+   "papers": 42,
+   "direct": 4
+  },
+  {
+   "key": "5c7cd143-f74f-48d4-926f-02b6325b56be",
+   "title": "Curtis Rd Biodiversity Survey - Powered by Anecdata.org",
+   "doi": "10.15468/452k72",
+   "publisher": "CEHL",
+   "records": 40,
+   "downloads": 10507,
+   "papers": 41,
+   "direct": 1
+  },
+  {
+   "key": "f3c378aa-92c4-47f2-b718-c9520872ebf2",
+   "title": "Downeast Tomcod Monitoring - Powered by Anecdata.org",
+   "doi": "10.15468/sq6w35",
+   "publisher": "CEHL",
+   "records": 84,
+   "downloads": 9706,
    "papers": 41,
    "direct": 1
   },
@@ -240,39 +270,19 @@
    "doi": "10.15468/w8van4",
    "publisher": "CEHL",
    "records": 20,
-   "downloads": 9149,
+   "downloads": 9193,
    "papers": 41,
    "direct": 4
   },
   {
-   "key": "b0f9d59c-5d9b-4514-a75b-5c7fc3e6b20d",
-   "title": "SEANET (Seabird Ecological Assessment Network) - Powered by Anecdata.org",
-   "doi": "10.15468/2e789w",
+   "key": "0bdd96e2-4ff0-43da-a352-6a8d075b7dc3",
+   "title": "JNCC Marine Mammal Survey - Powered by Anecdata.org",
+   "doi": "10.15468/jbqjuj",
    "publisher": "CEHL",
-   "records": 6635,
-   "downloads": 18001,
-   "papers": 41,
-   "direct": 4
-  },
-  {
-   "key": "5c7cd143-f74f-48d4-926f-02b6325b56be",
-   "title": "Curtis Rd Biodiversity Survey - Powered by Anecdata.org",
-   "doi": "10.15468/452k72",
-   "publisher": "CEHL",
-   "records": 40,
-   "downloads": 10421,
-   "papers": 40,
-   "direct": 1
-  },
-  {
-   "key": "f3c378aa-92c4-47f2-b718-c9520872ebf2",
-   "title": "Downeast Tomcod Monitoring - Powered by Anecdata.org",
-   "doi": "10.15468/sq6w35",
-   "publisher": "CEHL",
-   "records": 84,
-   "downloads": 9627,
-   "papers": 40,
-   "direct": 1
+   "records": 8,
+   "downloads": 8873,
+   "papers": 39,
+   "direct": 0
   },
   {
    "key": "e3c75026-ca8a-4510-8955-758eb6370346",
@@ -280,7 +290,7 @@
    "doi": "10.15468/m44w58",
    "publisher": "Mohonk",
    "records": 80,
-   "downloads": 6325,
+   "downloads": 6359,
    "papers": 39,
    "direct": 1
   },
@@ -290,19 +300,9 @@
    "doi": "10.15468/ustxyf",
    "publisher": "CEHL",
    "records": 50,
-   "downloads": 8729,
+   "downloads": 8780,
    "papers": 39,
    "direct": 1
-  },
-  {
-   "key": "0bdd96e2-4ff0-43da-a352-6a8d075b7dc3",
-   "title": "JNCC Marine Mammal Survey - Powered by Anecdata.org",
-   "doi": "10.15468/jbqjuj",
-   "publisher": "CEHL",
-   "records": 8,
-   "downloads": 8818,
-   "papers": 38,
-   "direct": 0
   },
   {
    "key": "3b563c07-771a-413a-b97a-b5c03cf57915",
@@ -310,8 +310,18 @@
    "doi": "10.15468/nzhfk6",
    "publisher": "CEHL",
    "records": 5,
-   "downloads": 8247,
-   "papers": 37,
+   "downloads": 8292,
+   "papers": 38,
+   "direct": 0
+  },
+  {
+   "key": "df08976d-d68b-43b9-a684-25fbcda7cf69",
+   "title": "Community Environmental Health Laboratory Alewife Monitoring 2005-2006",
+   "doi": "10.15468/s56agd",
+   "publisher": "CEHL",
+   "records": 108,
+   "downloads": 8893,
+   "papers": 36,
    "direct": 0
   },
   {
@@ -320,19 +330,9 @@
    "doi": "10.15468/m4hpux",
    "publisher": "CEHL",
    "records": 11,
-   "downloads": 8730,
+   "downloads": 8777,
    "papers": 36,
    "direct": 3
-  },
-  {
-   "key": "df08976d-d68b-43b9-a684-25fbcda7cf69",
-   "title": "Community Environmental Health Laboratory Alewife Monitoring 2005-2006",
-   "doi": "10.15468/s56agd",
-   "publisher": "CEHL",
-   "records": 108,
-   "downloads": 8828,
-   "papers": 35,
-   "direct": 0
   },
   {
    "key": "933c877a-c79e-4bd1-95f6-0ef90c9ab273",
@@ -340,8 +340,8 @@
    "doi": "10.15468/w35b43",
    "publisher": "CEHL",
    "records": 1260,
-   "downloads": 9669,
-   "papers": 32,
+   "downloads": 9728,
+   "papers": 33,
    "direct": 1
   },
   {
@@ -350,8 +350,8 @@
    "doi": "10.15468/9jkev2",
    "publisher": "CEHL",
    "records": 174,
-   "downloads": 8581,
-   "papers": 31,
+   "downloads": 8636,
+   "papers": 32,
    "direct": 0
   },
   {
@@ -360,8 +360,8 @@
    "doi": "10.15468/gsahjt",
    "publisher": "CEHL",
    "records": 21,
-   "downloads": 8972,
-   "papers": 30,
+   "downloads": 9026,
+   "papers": 31,
    "direct": 0
   },
   {
@@ -370,7 +370,7 @@
    "doi": "10.15468/b4ye2c",
    "publisher": "CEHL",
    "records": 211,
-   "downloads": 8295,
+   "downloads": 8347,
    "papers": 29,
    "direct": 1
   },
@@ -380,18 +380,8 @@
    "doi": "10.15468/qemv24",
    "publisher": "CEHL",
    "records": 499,
-   "downloads": 7751,
+   "downloads": 7791,
    "papers": 29,
-   "direct": 0
-  },
-  {
-   "key": "f9cabe96-e386-47c9-bbde-834f0740ee35",
-   "title": "Mohonk Preserve 3D Specimens: Birds",
-   "doi": "10.15468/af9gf3",
-   "publisher": "Mohonk",
-   "records": 64,
-   "downloads": 5874,
-   "papers": 26,
    "direct": 0
   },
   {
@@ -400,8 +390,28 @@
    "doi": "10.15468/3vprx5",
    "publisher": "CEHL",
    "records": 11,
-   "downloads": 7972,
+   "downloads": 8029,
+   "papers": 27,
+   "direct": 2
+  },
+  {
+   "key": "f9cabe96-e386-47c9-bbde-834f0740ee35",
+   "title": "Mohonk Preserve 3D Specimens: Birds",
+   "doi": "10.15468/af9gf3",
+   "publisher": "Mohonk",
+   "records": 64,
+   "downloads": 5914,
    "papers": 26,
+   "direct": 0
+  },
+  {
+   "key": "05d01300-382d-4a43-9102-b2835148bc39",
+   "title": "FPWC Bluebird Monitoring - Powered by Anecdata.org",
+   "doi": "10.15468/6apyu4",
+   "publisher": "CEHL",
+   "records": 6800,
+   "downloads": 8617,
+   "papers": 25,
    "direct": 1
   },
   {
@@ -410,29 +420,9 @@
    "doi": "10.15468/p62mqk",
    "publisher": "CEHL",
    "records": 50,
-   "downloads": 7891,
+   "downloads": 7930,
    "papers": 24,
    "direct": 0
-  },
-  {
-   "key": "a21fa962-a918-4fe3-94a1-026331e402e1",
-   "title": "Snapping Turtle Sightings - Powered by Anecdata.org",
-   "doi": "10.15468/amzdvk",
-   "publisher": "CEHL",
-   "records": 21,
-   "downloads": 6648,
-   "papers": 24,
-   "direct": 1
-  },
-  {
-   "key": "05d01300-382d-4a43-9102-b2835148bc39",
-   "title": "FPWC Bluebird Monitoring - Powered by Anecdata.org",
-   "doi": "10.15468/6apyu4",
-   "publisher": "CEHL",
-   "records": 6800,
-   "downloads": 8550,
-   "papers": 23,
-   "direct": 1
   },
   {
    "key": "65cf1352-9599-4784-ba20-d0a17db99342",
@@ -440,8 +430,18 @@
    "doi": "10.15468/9zrzjd",
    "publisher": "CEHL",
    "records": 523,
-   "downloads": 8015,
-   "papers": 23,
+   "downloads": 8061,
+   "papers": 24,
+   "direct": 1
+  },
+  {
+   "key": "a21fa962-a918-4fe3-94a1-026331e402e1",
+   "title": "Snapping Turtle Sightings - Powered by Anecdata.org",
+   "doi": "10.15468/amzdvk",
+   "publisher": "CEHL",
+   "records": 21,
+   "downloads": 6668,
+   "papers": 24,
    "direct": 1
   },
   {
@@ -450,7 +450,7 @@
    "doi": "10.6073/pasta/11e3a827670392047a08155cb6128a76",
    "publisher": "CEHL",
    "records": 10691,
-   "downloads": 8787,
+   "downloads": 8829,
    "papers": 21,
    "direct": 1
   },
@@ -460,7 +460,7 @@
    "doi": "10.15468/kbt48x",
    "publisher": "CEHL",
    "records": 18,
-   "downloads": 6734,
+   "downloads": 6755,
    "papers": 20,
    "direct": 0
   },
@@ -470,7 +470,7 @@
    "doi": "10.15468/un3wer",
    "publisher": "CEHL",
    "records": 59,
-   "downloads": 6020,
+   "downloads": 6036,
    "papers": 20,
    "direct": 0
   },
@@ -480,7 +480,7 @@
    "doi": "10.15468/qmaycf",
    "publisher": "CEHL",
    "records": 19,
-   "downloads": 6448,
+   "downloads": 6468,
    "papers": 18,
    "direct": 0
   },
@@ -490,7 +490,7 @@
    "doi": "10.15468/2f3ypm",
    "publisher": "CEHL",
    "records": 12,
-   "downloads": 7026,
+   "downloads": 7105,
    "papers": 17,
    "direct": 1
   },
@@ -500,7 +500,7 @@
    "doi": "10.15468/tsq3hy",
    "publisher": "CEHL",
    "records": 6,
-   "downloads": 5491,
+   "downloads": 5510,
    "papers": 17,
    "direct": 0
   },
@@ -510,7 +510,7 @@
    "doi": "10.15468/p48j7q",
    "publisher": "CEHL",
    "records": 92,
-   "downloads": 5505,
+   "downloads": 5524,
    "papers": 15,
    "direct": 0
   },
@@ -520,7 +520,7 @@
    "doi": "10.15468/kwfud3",
    "publisher": "CEHL",
    "records": 1784,
-   "downloads": 6464,
+   "downloads": 6505,
    "papers": 13,
    "direct": 0
   },
@@ -530,8 +530,8 @@
    "doi": "10.15468/hcuwad",
    "publisher": "CEHL",
    "records": 1357,
-   "downloads": 6021,
-   "papers": 11,
+   "downloads": 6140,
+   "papers": 12,
    "direct": 0
   },
   {
@@ -540,7 +540,7 @@
    "doi": "10.15468/9t7yg9",
    "publisher": "CEHL",
    "records": 1440,
-   "downloads": 6384,
+   "downloads": 6421,
    "papers": 11,
    "direct": 0
   },
@@ -550,7 +550,7 @@
    "doi": "10.15468/u6qfw3",
    "publisher": "CEHL",
    "records": 765,
-   "downloads": 5415,
+   "downloads": 5452,
    "papers": 10,
    "direct": 0
   }
@@ -10680,6 +10680,39 @@
    "use": "broad"
   },
   {
+   "id": "bfc3216c-cf0e-3e7b-9145-c737f400c918",
+   "title": "Datura stramonium L. in soybean in Austria: risk areas, extent of late-season infestation, and management implications",
+   "authors": "Follak et al.",
+   "year": 2026,
+   "source": "Die Bodenkultur: Journal of Land Management, Food and Environment",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "AGRICULTURE"
+   ],
+   "keywords": [
+    ",",
+    "deep learning",
+    "distribution",
+    "drone images",
+    "tropane alkaloids",
+    "weed"
+   ],
+   "abstract": "Summary                                        Datura stramonium                     is a serious weed in soybeans and a source of toxic tropane alkaloids. Late-season weed escapes can contaminate the crops during harvesting. The spatiotemporal spread patterns of                     D. stramonium                     in Austria and its significance for soybean cultivation based on an exhaustive distribution dataset were analyzed. Drone images and an automatic image recognition method were used to study late-season infestation in soybean fields (n = 159) in eastern Austria. The results show that this species has spread in fields in Austria, particularly in the lowlands where the largest soybean cultivation areas are located.                     D. stramonium                     puts approximately 22% of the soybean cultivation area at risk. The maps derived from the drone images revealed that late-season infestation by                     D. stramonium                     varied considerably between the soybean fields (detections per ha: 316.2 ± 957.1), with areas close to the field border being at a higher risk of infestation than areas in the field core. The preceding crop and crop sequence diversity appeared to be important drivers of the extent of infestation. The results provide an opportunity to raise awareness of                     D. stramonium                     among farmers, regulatory bodies, and food and feed producers. Recommended management options include treatment of field edges and adapted crop rotation.",
+   "countries": [
+    "AT"
+   ],
+   "doi": "10.2478/boku-2026-0001",
+   "url": "https://doi.org/10.2478/boku-2026-0001",
+   "download_keys": [
+    "0011038-260108223611665"
+   ],
+   "datasets": [
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "broad"
+  },
+  {
    "id": "2bfbf485-106f-3c1b-89d7-4fe93ec0071a",
    "title": "Degree-day model for establishment of the garlic mustard biological control agent, Ceutorhynchus scrobicollis (Coleoptera: Curculionidae) in North America",
    "authors": "Marek-Spartz et al.",
@@ -10913,6 +10946,44 @@
    "datasets": [
     "51e89cea-1387-460f-9ad2-c3efcbfbbf2f",
     "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "broad"
+  },
+  {
+   "id": "566400b6-b4ef-3ee1-8106-40462e885b73",
+   "title": "Ecological Niche Modeling of Pathogenic Leptospira spp. and Risk Prediction of Canine Leptospirosis Occurrence in the Russian Federation",
+   "authors": "Shcherbinin et al.",
+   "year": 2026,
+   "source": "Pathogens",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "HUMAN_HEALTH",
+    "SPECIES_DISTRIBUTIONS",
+    "ECOLOGY"
+   ],
+   "keywords": [
+    "MaxEnt",
+    "One Health",
+    "Russian Federation",
+    "dogs",
+    "ecological niche modeling",
+    "leptospirosis",
+    "spatial risk analysis"
+   ],
+   "abstract": "Leptospirosis remains a significant worldwide zoonotic threat, with domestic dogs playing a pivotal role in pathogen circulation across anthropogenic landscapes. This study aimed to assess the spatial distribution of ecological niches of pathogenic Leptospira spp. and conduct epizootic risk mapping within the Russian Federation. A two-stage modeling approach based on the maximum entropy algorithm (MaxEnt) was deployed. At the first stage, the abiotic model revealed the fundamental survival niche of the pathogen, identifying precipitation (700–1200 mm) and temperature (7–12 °C) as critical determinants. The accuracy of this model was AUC = 0.908 ± 0.007. At the second stage, the biotic model achieved a predictive accuracy of AUC = 0.980 ± 0.003, demonstrating that dog population density was the primary driver of risk, exhibiting a distinct threshold pattern (200–300 animals/km2). Furthermore, while rodent density remains the foundational ecological reservoir capable of independent transmission, the presence of additional domestic reservoirs, including livestock and dog populations, synergistically amplifies the transmission pathways, shaping the highest-risk zones within shared environments. These findings indicate distinct spatial risk boundaries within shared human–animal landscapes, suggesting that domestic dogs function as effective indicators for proactive zoonotic monitoring under the “One Health” framework.",
+   "countries": [
+    "RU"
+   ],
+   "doi": "10.3390/pathogens15070742",
+   "url": "https://doi.org/10.3390/pathogens15070742",
+   "download_keys": [
+    "0023735-251025141854904",
+    "0048386-251009101135966",
+    "0047690-251009101135966"
+   ],
+   "datasets": [
+    "053d3e84-a440-42ae-a8ab-acda381469bb"
    ],
    "use": "broad"
   },
@@ -11917,6 +11988,48 @@
    "use": "broad"
   },
   {
+   "id": "849d01b3-b76b-3040-91d2-4ff4105f8990",
+   "title": "Go and grow: coordinated evolution of vegetative and reproductive traits facilitated niche diversification in Thymelaeaceae",
+   "authors": "Bonnaudet et al.",
+   "year": 2026,
+   "source": "Annals of Botany",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "PHYLOGENETICS",
+    "EVOLUTION",
+    "ECOLOGY"
+   ],
+   "keywords": [
+    "Macroevolution",
+    "Thymelaeaceae",
+    "biogeography",
+    "fruit morphology",
+    "plant architecture",
+    "plant trait evolution",
+    "seed dispersal"
+   ],
+   "abstract": "Background and Aims                     Macroevolutionary studies of species-rich plant lineages have often focused on processes behind either their large distribution or their morphological and functional diversity. Integrating these two evolutionary mechanisms is essential to capture the full picture of how evolutionary and ecological processes shape the biogeographical history of major plant lineages. We investigate whether reproductive and vegetative traits are associated across the evolutionary history of Thymelaeaceae and whether they facilitated dispersal and establishment of lineages across continents and ecological niches.                                                           Methods                     We use an integrative framework combining: (1) phylogenomics with the Angiosperms353 probe set; (2) detailed characterization of vegetative architectures and diaspore traits; (3) extraction of species distribution and pedoclimatic data from global databases; (4) multivariate analyses to assess trait–environment associations; (5) correlated evolution tests; (6) ancestral state reconstructions of four vegetative and reproductive traits; and (7) inferences of ancestral ranges and ecological niches, explicitly accounting for dispersal effects.                                                           Key Results                     Architectural models and fruit types were significantly associated with canopy openness, with basitonic architectures associated with open habitats. The biogeographical reconstructions suggest an evolutionary history shaped by both vicariance and long-distance dispersal. Red, fleshy fruits evolved repeatedly but played little role in intercontinental dispersal; they instead support an ∼13-fold increase in the probability of transition between pedoclimatic niches. Additionally, major biome shifts consistently coincided with changes in architectural models.                                                           Conclusions                     Throughout the evolutionary history of Thymelaeaceae, our study demonstrates that large plant lineages occupying various vegetation types worldwide possess reproductive and vegetative strategies influenced by different ecological drivers, with reproductive traits shaped primarily by dispersal agents and vegetative traits by abiotic environmental factors. Our study provides evolutionary scenarios supporting the coordinated, but not correlated, evolution of reproductive and vegetative adaptations that enable lineages to diversify into different habitats and partly circumvent phylogenetic niche conservatism.",
+   "countries": [
+    "FR",
+    "DK",
+    "MX",
+    "GB",
+    "US",
+    "BE"
+   ],
+   "doi": "10.1093/aob/mcag206",
+   "url": "https://doi.org/10.1093/aob/mcag206",
+   "download_keys": [
+    "0027966-250717081556266"
+   ],
+   "datasets": [
+    "ffe1030d-42d1-4bb5-8400-1123cc859a5a",
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "broad"
+  },
+  {
    "id": "8b77f642-a350-3ead-a3d4-29f27f1bc92c",
    "title": "Gomphoidea distribution map",
    "authors": "Tann",
@@ -12055,6 +12168,45 @@
    "use": "direct",
    "direct_via": [
     "0006444-260623161305970"
+   ]
+  },
+  {
+   "id": "3e2e80dc-dae6-33a7-9edb-a9638ea83ac0",
+   "title": "History for ecologists: biases and best practices in the use of nautical charts to understand long-term change to kelp",
+   "authors": "Dhillon & McClenachan",
+   "year": 2026,
+   "source": "Annals of Botany",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "MARINE",
+    "ECOLOGY"
+   ],
+   "keywords": [
+    "Historical baseline",
+    "Macrocystis pyrifera",
+    "Nereocystis luetkeana",
+    "historical ecology",
+    "kelp forest",
+    "long-term change",
+    "nautical chart"
+   ],
+   "abstract": "Background                     As coastal ecosystems and their associated ecosystem services are degraded, the value of historical baselines to understanding long-term dynamics has become clear. For kelp forests, a variety of historical sources is available to reconstruct ecological baselines, yet the limitations and possibilities of using these sources have not been considered adequately, leaving ecologists at risk of making critical errors of interpretation.                                                           Methods                     Here, we identify historical contexts and types of historical sources that can be used to understand long-term change for kelp. We focus on one key source type, nautical charts on the west coast of North America, to identify temporal and spatial biases that should be considered in constructing baselines for kelp.                                                           Key Results                     Spatial biases include a historical focus on charting regions of strategic interest, such as trading ports, in addition to preferential representation in locations where kelp served as a waypoint for navigation for sailors. As a result, kelp on charts represents presence, not absence, and it cannot provide meaningful insight into the extent or density of historical kelp beds. Temporal biases also exist. Kelp was recorded on charts beginning in the 1850s and is most useful to identify kelp until the 1910s. Surveys were conducted only in years of strategic need, with seasonality also affecting the degree to which extant kelp was recorded. Importantly, reprinting practices make it difficult to decipher whether indicated kelp is representative of a given year and preclude the use of charts to establish time series of kelp based on charts alone.                                                           Conclusions                     To overcome these inherent biases, we provide a list of best practices for using these sources to understand baselines for kelp. This work demonstrates that there is a rich set of source material available, from which to assess changes in coastal ecosystems and the associated loss of ecosystem services, and we provide a template for ecologists engaged in similar work globally.",
+   "countries": [
+    "CA"
+   ],
+   "doi": "10.1093/aob/mcag167",
+   "url": "https://doi.org/10.1093/aob/mcag167",
+   "download_keys": [
+    "0007824-260108223611665",
+    "0007756-260108223611665"
+   ],
+   "datasets": [
+    "60224dd2-de78-4fd7-bcd1-fdde0b6d208b"
+   ],
+   "use": "direct",
+   "direct_via": [
+    "0007756-260108223611665"
    ]
   },
   {
@@ -12552,6 +12704,42 @@
     "0013371-260806074905277"
    ],
    "datasets": [
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "broad"
+  },
+  {
+   "id": "9bc97ba0-fd95-3d80-93bd-0e8e7a958f8c",
+   "title": "Linking environmental conditions to spring migration and breeding timing in Tree swallows",
+   "authors": "L’Espérance et al.",
+   "year": 2026,
+   "source": "Climate Change Ecology",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "ECOLOGY"
+   ],
+   "keywords": [
+    "Aerial insectivore",
+    "Avian migration",
+    "Bird",
+    "Green-up",
+    "Phenology",
+    "Remote sensing"
+   ],
+   "abstract": "Migratory species use environmental cues to time their seasonal movements with the availability of resources. As climate change disrupts seasonality and increases species–environment mismatches, understanding how migratory species synchronize their annual cycles is increasingly crucial. The goal of this study was to evaluate how environmental conditions in the wintering area and the spring migration corridor affect the migration and breeding timing of tree swallows (Tachycineta bicolor (Vieillot, 1808)). We used citizen science data to track the migration front in eastern North America, and data from a long-term monitoring of marked birds (since 2004) from a population breeding in southern Québec, Canada. While we found no temporal trend over the past decades in migration and settlement timing, we found significant variation in these parameters between years. We also found that laying dates have slightly advanced over the last 21 years, although this result was mostly attributable to the years 2023 to 2025. In our study area, tree swallows arrive approximately 25 days before the spring green-up on their breeding ground. Because the energetic costs of reproduction in this species are met through local daily resource acquisition, early arrival may allow them to recover from the high energy demands of migration and adjust their settlement and laying dates to match optimal weather conditions. While these adjustments may mitigate short-term mismatches, they may also entail costs in body condition, stopover duration, or recovery time due to trade-offs in energy balance and reproductive output, warranting further research.",
+   "countries": [
+    "CA"
+   ],
+   "doi": "10.1016/j.ecochg.2026.100122",
+   "url": "https://doi.org/10.1016/j.ecochg.2026.100122",
+   "download_keys": [
+    "0053093-260226173443078"
+   ],
+   "datasets": [
+    "05d01300-382d-4a43-9102-b2835148bc39",
+    "1260b7e1-852a-4344-8299-3426ab4ffc19",
+    "51e89cea-1387-460f-9ad2-c3efcbfbbf2f",
     "23a34e86-a0da-4119-b675-7077ff6b3808"
    ],
    "use": "broad"
@@ -15690,6 +15878,62 @@
    "use": "broad"
   },
   {
+   "id": "006a8399-4d70-304a-bed0-c47f693c2918",
+   "title": "Most biodiversity indicators add little beyond natural land cover",
+   "authors": "Kadoya",
+   "year": 2026,
+   "source": "bioRxiv",
+   "type": "WORKING_PAPER",
+   "peer_review": false,
+   "topics": [
+    "BIODIVERSITY_SCIENCE"
+   ],
+   "keywords": [],
+   "abstract": "Land-use biodiversity indicators increasingly inform progress on the Kunming-Montreal Global Biodiversity Framework and corporate nature-related disclosure, yet few have been tested against independent field data. In standardized bird surveys on three continents, most of seven leading indicators distinguished sites within ecoregions no better than the share of natural land cover, for both species richness and composition. Because many rely on IUCN range maps, which restrict commercial use, I estimated land-cover effects on both from commercially usable GBIF records. Only the composition estimate outperformed natural-cover share for composition in all three regions, the richness estimate matched the IUCN richness map in two, and neither predicted the other quantity. Cropland retained about half of forest bird species but four-fifths of grassland, savanna and shrubland species, whereas its relative richness hardly depended on the reference. Indicators should report richness and composition together, be tested in independent surveys and state a justified reference.",
+   "countries": [
+    "JP"
+   ],
+   "doi": "10.64898/2026.11.10.765737",
+   "url": "https://doi.org/10.64898/2026.11.10.765737",
+   "download_keys": [
+    "0003868-260916113435855",
+    "0003862-260916113435855",
+    "0020087-260928105237408",
+    "0004090-260916113435855",
+    "0005759-260921141020460"
+   ],
+   "datasets": [
+    "14f1fd26-0b4d-4071-bc8e-592e0994c031",
+    "05d01300-382d-4a43-9102-b2835148bc39",
+    "65cf1352-9599-4784-ba20-d0a17db99342",
+    "053d3e84-a440-42ae-a8ab-acda381469bb",
+    "df08976d-d68b-43b9-a684-25fbcda7cf69",
+    "25aaf4f6-dc54-4a9a-80df-92f29f872efb",
+    "5c7cd143-f74f-48d4-926f-02b6325b56be",
+    "b0f9d59c-5d9b-4514-a75b-5c7fc3e6b20d",
+    "d21ea2d7-4757-4a40-aab3-82054e033061",
+    "933c877a-c79e-4bd1-95f6-0ef90c9ab273",
+    "74827e1b-37f9-4ec8-b53a-d1019489fa52",
+    "f3c378aa-92c4-47f2-b718-c9520872ebf2",
+    "b3247f37-dda5-4894-85ff-ee8ef16d12ac",
+    "05770466-2b0b-463c-8284-87d2a335e3be",
+    "8b46fc33-07de-4134-9752-a00a9895e399",
+    "3b563c07-771a-413a-b97a-b5c03cf57915",
+    "0e72f678-32e0-4854-935c-adc2f7d33ab4",
+    "51ce9324-7861-4efe-a7e0-8dcb7346f5c5",
+    "82f7dfc8-d4a7-449a-8aa0-3490946b58c0",
+    "3c12c56c-7766-47c8-b348-c63b39e79c8b",
+    "0bdd96e2-4ff0-43da-a352-6a8d075b7dc3",
+    "c982ce49-06b4-4895-8727-675fab4e6b85",
+    "1260b7e1-852a-4344-8299-3426ab4ffc19",
+    "51e89cea-1387-460f-9ad2-c3efcbfbbf2f",
+    "062f3445-944a-4fd4-915a-ed1a1109cf04",
+    "23a34e86-a0da-4119-b675-7077ff6b3808",
+    "a391a15f-033b-42fa-8bdc-b74014b05e28"
+   ],
+   "use": "broad"
+  },
+  {
    "id": "169ee60f-9a90-3009-82b1-63c66a1de8f2",
    "title": "Mutualistic microbes drive niche expansion yet constrain diversification",
    "authors": "Hay et al.",
@@ -15834,6 +16078,51 @@
     "ffe1030d-42d1-4bb5-8400-1123cc859a5a",
     "51e89cea-1387-460f-9ad2-c3efcbfbbf2f",
     "12b18c27-d292-4aa6-a23e-246e14b0a443",
+    "062f3445-944a-4fd4-915a-ed1a1109cf04",
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "broad"
+  },
+  {
+   "id": "d8349f71-daa4-3fa2-81f8-ae58fe372ad9",
+   "title": "Paleo-grounded biodiversity foundation models for long-horizon species distribution forecasting",
+   "authors": "Herzschuh et al.",
+   "year": 2026,
+   "source": "Frontiers in Ecology and Evolution",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "CONSERVATION",
+    "SPECIES_DISTRIBUTIONS",
+    "BIODIVERSITY_SCIENCE"
+   ],
+   "keywords": [
+    "biodiversity change",
+    "conservation planning",
+    "foundation models",
+    "paleoecology",
+    "species distribution models"
+   ],
+   "abstract": "Global biodiversity change demands decision-ready forecasts that integrate heterogeneous biological and environmental data across space and time. Current species distribution models (SDMs) support conservation tasks, but most remain trained and evaluated as static snapshots, whereas restoration trajectories, range shifts, and ecological baselines are shaped by dispersal limitation, disturbance, demographic inertia, and historical legacies. We argue that the next step is a paleo-grounded biodiversity foundation model: a multimodal model that learns transferable species-environment representations from modern occurrences, remote sensing, land cover, climate, and topography, and then uses paleoecological archives to test and adapt these representations across centuries to millennia. We outline two complementary temporal-transfer strategies. A conservative route trains a modern species-environment encoder and applies it to paleoclimate and paleo-land-cover slices, using pollen and sedimentary ancient DNA either for independent validation or for lightweight proxy-aware adaptation. A more ambitious route learns latent ecological dynamics from irregular, uncertainty-dated paleo time series and rolls these dynamics out across gridded landscapes. This perspective on future SDMs emphasizes proxy observation models, disequilibrium-aware evaluation, transparent uncertainty, and decision-facing outputs. By linking AI-based representation learning with paleo archives, such models could move SDMs from static suitability maps toward time-stamped, testable trajectories for biodiversity synthesis, conservation planning, and restoration monitoring.",
+   "countries": [
+    "NL",
+    "DK",
+    "GB",
+    "DE",
+    "ES",
+    "US"
+   ],
+   "doi": "10.3389/fevo.2026.1894720",
+   "url": "https://doi.org/10.3389/fevo.2026.1894720",
+   "download_keys": [
+    "0037283-240906103802322",
+    "0045512-240906103802322",
+    "0045509-240906103802322",
+    "0037286-240906103802322",
+    "0037284-240906103802322"
+   ],
+   "datasets": [
+    "ffe1030d-42d1-4bb5-8400-1123cc859a5a",
     "062f3445-944a-4fd4-915a-ed1a1109cf04",
     "23a34e86-a0da-4119-b675-7077ff6b3808"
    ],
@@ -17747,6 +18036,34 @@
     "23a34e86-a0da-4119-b675-7077ff6b3808"
    ],
    "use": "broad"
+  },
+  {
+   "id": "045cf504-15cd-3827-b0ce-06eb337e01c2",
+   "title": "TERRA: Deep-Time 3D Earth & Biosphere Visualizer",
+   "authors": "Morozumi",
+   "year": 2026,
+   "source": "",
+   "type": "COMPUTER_PROGRAM",
+   "peer_review": false,
+   "topics": [
+    "BIODIVERSITY_SCIENCE"
+   ],
+   "keywords": [],
+   "abstract": "(no abstract available)",
+   "countries": [
+    "JP"
+   ],
+   "doi": null,
+   "url": "https://brightone.org/terra/en/",
+   "download_keys": [],
+   "datasets": [
+    "51e89cea-1387-460f-9ad2-c3efcbfbbf2f",
+    "12b18c27-d292-4aa6-a23e-246e14b0a443",
+    "062f3445-944a-4fd4-915a-ed1a1109cf04",
+    "23a34e86-a0da-4119-b675-7077ff6b3808",
+    "a391a15f-033b-42fa-8bdc-b74014b05e28"
+   ],
+   "use": "direct"
   },
   {
    "id": "90d47c0e-a290-36dd-a404-3941791a21a6",
@@ -22931,6 +23248,35 @@
     "ffe1030d-42d1-4bb5-8400-1123cc859a5a"
    ],
    "use": "broad"
+  },
+  {
+   "id": "665c21ee-2fc6-3658-ab97-b2d17fbfcb90",
+   "title": "EUROPEAN HORNET IN THE UNITED STATES WEST OF THE MISSISSIPPI RIVER (HYMENOPTERA: VESPIDAE, VESPA CRABRO L.)",
+   "authors": "Bowles",
+   "year": 2025,
+   "source": "Entomologica Americana",
+   "type": "JOURNAL",
+   "peer_review": true,
+   "topics": [
+    "SPECIES_DISTRIBUTIONS"
+   ],
+   "keywords": [],
+   "abstract": "Non-native European hornet, Vespa crabro, is widely distributed in the United States east of the Mississippi River. Occurrences of V. crabro to the west of the Mississippi River are comparatively sparse. The majority of documented specimens from the “Trans-Mississippi” region of the U.S. are primarily from the Ozarks Physiographic Province in Arkansas, Missouri and eastern Oklahoma, with only sporadic reports of solitary specimens from Arizona, California, Kansas, Louisiana, and Wisconsin. This patchy geographic distribution in the southern and southwestern United States suggests that V. crabro may be restricted by the upper lethal thermal limit of the species (44°C), which can approach summertime temperatures in those regions.",
+   "countries": [
+    "US"
+   ],
+   "doi": "10.1664/nyes-d-23-00003",
+   "url": "https://doi.org/10.1664/nyes-d-23-00003",
+   "download_keys": [
+    "0149928-230224095556074"
+   ],
+   "datasets": [
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ],
+   "use": "direct",
+   "direct_via": [
+    "0149928-230224095556074"
+   ]
   },
   {
    "id": "a5d364a5-df80-317b-96b0-de15044d9897",
@@ -66639,6 +66985,70 @@
   },
   "0436734-210914110416597": {
    "n": 244
+  },
+  "0003862-260916113435855": {
+   "n": 7959
+  },
+  "0003868-260916113435855": {
+   "n": 7384
+  },
+  "0004090-260916113435855": {
+   "n": 13743
+  },
+  "0005759-260921141020460": {
+   "n": 14314
+  },
+  "0007756-260108223611665": {
+   "n": 50,
+   "ours": [
+    "60224dd2-de78-4fd7-bcd1-fdde0b6d208b"
+   ]
+  },
+  "0007824-260108223611665": {
+   "n": 112
+  },
+  "0011038-260108223611665": {
+   "n": 1619
+  },
+  "0020087-260928105237408": {
+   "n": 1,
+   "ours": []
+  },
+  "0023735-251025141854904": {
+   "n": 164
+  },
+  "0027966-250717081556266": {
+   "n": 2363
+  },
+  "0037283-240906103802322": {
+   "n": 391
+  },
+  "0037284-240906103802322": {
+   "n": 217
+  },
+  "0037286-240906103802322": {
+   "n": 1393
+  },
+  "0045509-240906103802322": {
+   "n": 314
+  },
+  "0045512-240906103802322": {
+   "n": 118
+  },
+  "0047690-251009101135966": {
+   "n": 178
+  },
+  "0048386-251009101135966": {
+   "n": 338
+  },
+  "0053093-260226173443078": {
+   "n": 210
+  },
+  "0149928-230224095556074": {
+   "n": 32,
+   "ours": [
+    "23a34e86-a0da-4119-b675-7077ff6b3808"
+   ]
   }
  }
 }
