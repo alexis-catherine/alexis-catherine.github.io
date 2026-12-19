@@ -2,7 +2,7 @@
 """Generate the CV (LaTeX PDF source) and website snippets from data/cv.yml and
 publications.yml. Quarto runs this automatically before every render
 (see `pre-render` in _quarto.yml); you never need to edit the generated files."""
-import os, re, sys
+import datetime as dt, json, os, re, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,6 +59,25 @@ def pub_tex(p):
 
 def by_section(name):
     return sorted([p for p in pubs if p.get("section") == name], key=lambda p: -int(p.get("year") or 0))
+
+# ---------------------------------------------------------------- open-data numbers
+def open_data():
+    """Counts behind the open-data line on the home page and the CV, read from
+    the data that the monthly "data reuse update" job saves. Uses the same
+    counts as the Data reuse and My observations pages. The two publication
+    counts are kept apart (never added) because a paper can be in both."""
+    try:
+        gbif = json.load(open(os.path.join(ROOT, "data", "gbif_impact.json"), encoding="utf-8"))
+        recs = json.load(open(os.path.join(ROOT, "data", "my_records.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    observer = {a["id"] for a in recs["accounts"] if a.get("role", "observer") == "observer"}
+    return {"datasets": len(gbif["datasets"]),
+            "dataset_pubs": len(gbif["papers"]),
+            "record_pubs": sum(1 for p in recs["papers"] if observer & set(p["use"])),
+            "as_of": max(dt.date.fromisoformat(gbif["updated"]), dt.date.fromisoformat(recs["updated"]))}
+
+OPEN = open_data()
 
 # ---------------------------------------------------------------- the CV
 L = []
@@ -151,6 +170,12 @@ for m in cv["mentoring"]:
 A(r"\cvsection{Service}")
 for s in cv["service"]:
     A(item(s["years"], tex(s["item"])))
+if OPEN:
+    A(r"\cvplain{\textbf{Open data.} %s}" % tex(
+        "The %(datasets)d biodiversity datasets I curated have been used in %(dataset_pubs)s publications, "
+        "and my own iNaturalist and eBird records in %(record_pubs)s (as of %(date)s)."
+        % dict(OPEN, dataset_pubs=f"{OPEN['dataset_pubs']:,}", record_pubs=f"{OPEN['record_pubs']:,}",
+               date=OPEN["as_of"].strftime("%B %Y"))))
 
 A(r"\cvsection{Additional Fellowships and Scholarships}")
 A(r"{\small %s\par}" % ("; ".join(
@@ -231,5 +256,12 @@ def pub_md(p):
 
 sel = sorted([p for p in pubs if p.get("selected")], key=lambda p: -int(p.get("year") or 0))
 write("_generated/selected-pubs.md", "\n".join(pub_md(p) for p in sel) + "\n")
+
+if OPEN:
+    write("_generated/open-data.md",
+          "**Open data:** The %d biodiversity datasets I curated have been used in %s publications, "
+          "and my own iNaturalist and eBird records in %s. [Data reuse](data-impact.qmd) · "
+          "[My observations](my-records.qmd)\n"
+          % (OPEN["datasets"], f"{OPEN['dataset_pubs']:,}", f"{OPEN['record_pubs']:,}"))
 
 print("build_cv: wrote files/Garretson_CV.qmd and _generated/*.md")
