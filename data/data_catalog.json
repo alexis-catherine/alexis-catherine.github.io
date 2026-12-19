@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-19",
  "gbif": {
   "23a34e86-a0da-4119-b675-7077ff6b3808": {
    "description": "Since the 1900s, research staff, visiting scientists, and interns have documented the biodiversity of the Shawangunk Ridge as part of our “living laboratory\" in order to protect and perpetuate life on the Preserve’s lands. While much of these data were collected in standardized study designs, a large amount of data was collected stochastically and documented passively in our records and archives. This dataset provides these passive biodiversity records to support biodiversity research and inform environmental management and ecological sciences.",
@@ -239,16 +239,6 @@
     "Occurrence"
    ]
   },
-  "0c8bb8d7-9f6a-40f4-a406-6a5bcfc17041": {
-   "description": "Project goal: Examination and Mapping of RIFA distribution. About this project: Attempting to map out these pesky invaders!!! Photos and GPS locations would be greatly appreciated. Submission must be in the species \"Solenopsis Invicta\" aka The Red Imported Fire Ant (RIFA)",
-   "type": "occurrence",
-   "published": 2022,
-   "start": 2019,
-   "end": 2022,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "b0f9d59c-5d9b-4514-a75b-5c7fc3e6b20d": {
    "description": "The Seabird Ecological Assessment Network (SEANET) was designed to bring together interdisciplinary researchers and members of the public (i.e. citizen scientists) in a long-term collaborative effort to identify and mitigate threats to seabirds (along the Northwest Atlantic seaboard). http://seanetters.wordpress.com Project goal To highlight that seabirds serve as indicators of the health of the marine ecosystem. What participants do: Walk a section of beach (at least 1 km long) 1-2X/month and record any beached (i.e. dead) seabirds. The Seabird Ecological Assessment Network (SEANET) is the only coordinated Beached Bird project on the Atlantic coast of the U.S. It was started in 2003 in Buzzard’s Bay, MA. Now, it consists of a network of volunteers from Maine to Florida. There are many global threats facing seabirds: emerging infectious diseases; interactions with fisheries; harmful algal blooms; contaminants (e.g. heavy metals, pesticides); plastics and overfishing of seabird prey items. The goals of SEANET are to: 1) bring together interdisciplinary researchers and members of the public (i.e. citizen scientists) in a long-term collaborative effort, 2) provide baseline information about bird mortality; 3) help to detect mass mortality events due to oil spills, toxins or disease outbreaks, 4) examine the spatial pattern of bird carcass deposition and how it varies across time, and 5) highlight that seabirds can serve as indicators of the marine ecosystem. The SEANET program does not require expert birding skills or travel to remote locations or specialized equipment. So what are SEANET volunteers asked to do? Read and sign a volunteer agreement, select a section of beach (at least 1 km long) that you can reliably access year-round and walk 1 or 2 times/month. SEANET will provide each volunteer a SEANET kit containing a guide, ruler, calipers, and marking tags. Each volunteer is asked to provide a digital camera (e.g. Cell phone), gloves, pencil and a clipboard. ALL REQUIRED FORMS are HEREopen_in_new: Monitoring manual, field data sheets, beach characteristics form, and the volunteer agreement. SEANET is carried out by both scientists and conservation-minded citizens. Through this program, you can participate in science and marine conservation. For more information visit: https://www.facebook.com/seanetters/open_in_new and http://seanetters.wordpress.comopen_in_new",
    "type": "occurrence",
@@ -281,6 +271,26 @@
     "Occurrence"
    ]
   },
+  "0c8bb8d7-9f6a-40f4-a406-6a5bcfc17041": {
+   "description": "Project goal: Examination and Mapping of RIFA distribution. About this project: Attempting to map out these pesky invaders!!! Photos and GPS locations would be greatly appreciated. Submission must be in the species \"Solenopsis Invicta\" aka The Red Imported Fire Ant (RIFA)",
+   "type": "occurrence",
+   "published": 2022,
+   "start": 2019,
+   "end": 2022,
+   "keywords": [
+    "Occurrence"
+   ]
+  },
+  "0bdd96e2-4ff0-43da-a352-6a8d075b7dc3": {
+   "description": "Project goal: For our professional marine mammal observers, fully JNCC compatible marine mammal survey forms for onboard observations. About this project: For our professional marine mammal observers, JNCC compatible observation forms for Schoodic Ferry marine mammal surveys.",
+   "type": "occurrence",
+   "published": 2022,
+   "start": 2018,
+   "end": 2018,
+   "keywords": [
+    "Occurrence"
+   ]
+  },
   "e3c75026-ca8a-4510-8955-758eb6370346": {
    "description": "Mohonk Preserve Natural History Collections housed at Mohonk Preserve is comprised of specimens collected from the Northeastern United States, primarily on Mohonk Preserve land. The data and natural history collections support the Preserve’s land management and stewardship activities and our educational programming. The collections are also frequently used in research on climate change, biodiversity, bird migration, and human impact on the environment. Conservation Science staff and volunteers are working to digitize the collections by producing high-resolution images of the specimens, transcribing label and card data, and uploading the information to online, open-access data repositories. Digitizing the collections and making them available via multiple online portals helps us to support new research on a variety of scientific topics, including phenology and species responses to climate change.",
    "type": "occurrence",
@@ -301,32 +311,12 @@
     "Occurrence"
    ]
   },
-  "0bdd96e2-4ff0-43da-a352-6a8d075b7dc3": {
-   "description": "Project goal: For our professional marine mammal observers, fully JNCC compatible marine mammal survey forms for onboard observations. About this project: For our professional marine mammal observers, JNCC compatible observation forms for Schoodic Ferry marine mammal surveys.",
-   "type": "occurrence",
-   "published": 2022,
-   "start": 2018,
-   "end": 2018,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "3b563c07-771a-413a-b97a-b5c03cf57915": {
    "description": "Observing Harbor Seals in Maine",
    "type": "occurrence",
    "published": 2025,
    "start": 2016,
    "end": 2017,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
-  "3151231f-0ad5-480d-8529-456dd4a74e55": {
-   "description": "This project monitors green crab populations in the rocky intertidal zone. http://www.manomet.org Project goal Monitoring intertidal populations of the invasive European green crab. What participants do: Collecting data using quadrat surveys. Invasive species have caused major disruptions to ecosystems worldwide. The European green crab invaded North America in the 1800s, and is considered one of the world’s 100 worst invaders by the IUCN. Observations of green crab population trends are essential for predicting and managing the ecological and economic impacts of this harmful invasive species. This protocol was developed in an effort to create a standardized method for assessing green crab population dynamics in the rocky intertidal zone of New England and Atlantic Canada. The protocol was designed to be accessible to multiple users including researchers, educators, students, and citizen scientists. Although it was designed for surveying crab populations, this protocol is easy to adapt and could be used for any number of intertidal species. The resulting data collected using this protocol has a wide range of uses, including to inform ecological research, conservation efforts, mitigation strategies, and fishery development, as well as for educational outreach purposes.",
-   "type": "occurrence",
-   "published": 2025,
-   "start": 2020,
-   "end": 2021,
    "keywords": [
     "Occurrence"
    ]
@@ -339,6 +329,16 @@
    "end": 2022,
    "keywords": [
     "Observation",
+    "Occurrence"
+   ]
+  },
+  "3151231f-0ad5-480d-8529-456dd4a74e55": {
+   "description": "This project monitors green crab populations in the rocky intertidal zone. http://www.manomet.org Project goal Monitoring intertidal populations of the invasive European green crab. What participants do: Collecting data using quadrat surveys. Invasive species have caused major disruptions to ecosystems worldwide. The European green crab invaded North America in the 1800s, and is considered one of the world’s 100 worst invaders by the IUCN. Observations of green crab population trends are essential for predicting and managing the ecological and economic impacts of this harmful invasive species. This protocol was developed in an effort to create a standardized method for assessing green crab population dynamics in the rocky intertidal zone of New England and Atlantic Canada. The protocol was designed to be accessible to multiple users including researchers, educators, students, and citizen scientists. Although it was designed for surveying crab populations, this protocol is easy to adapt and could be used for any number of intertidal species. The resulting data collected using this protocol has a wide range of uses, including to inform ecological research, conservation efforts, mitigation strategies, and fishery development, as well as for educational outreach purposes.",
+   "type": "occurrence",
+   "published": 2025,
+   "start": 2020,
+   "end": 2021,
+   "keywords": [
     "Occurrence"
    ]
   },
@@ -394,16 +394,6 @@
     "Occurrence"
    ]
   },
-  "f9cabe96-e386-47c9-bbde-834f0740ee35": {
-   "description": "Mohonk Preserve Natural History Collections housed at Mohonk Preserve is comprised of specimens collected from the Northeastern United States, primarily on Mohonk Preserve land. The data and natural history collections support the Preserve’s land management and stewardship activities and our educational programming. The collections are also frequently used in research on climate change, biodiversity, bird migration, and human impact on the environment. Conservation Science staff and volunteers are working to digitize the collections by producing high-resolution images of the specimens, transcribing label and card data, and uploading the information to online, open-access data repositories. Digitizing the collections and making them available via multiple online portals helps us to support new research on a variety of scientific topics, including phenology and species responses to climate change.",
-   "type": "occurrence",
-   "published": 2023,
-   "start": 1964,
-   "end": 1995,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "60224dd2-de78-4fd7-bcd1-fdde0b6d208b": {
    "description": "Through the observation of marine organisms washing ashore on the beaches within the UNESCO Cascade Head Biosphere Reserve, we seek to gain a better understanding of the thermal impacts Climate Change may be having on species lifecycles. Beachcombers will photograph and catalog plants and animals washed ashore along the shore of the Central Oregon Coast within the UNESCO Cascade Head Biosphere Reserve. As part of the Coastal Climate Change + Community Art Science and Tradition Project (4CAST Project) we are seeking volunteers visiting Oregon beaches within the UNESCO Cascade Head Biosphere Reserve to catalog the plants, animals, and debris found in the wrack line. http://4castproject.org/",
    "type": "occurrence",
@@ -414,22 +404,12 @@
     "Occurrence"
    ]
   },
-  "e12e4cc2-56b9-4268-9e9d-023fa7447c5f": {
-   "description": "Horseshoe crab populations in Long Island Sound have been studied for the past 20 years as part of Project Limulus, a citizen science project that trains volunteers to collect basic data and tag horseshoe crabs during the spring mating season. We at The Maritime Aquarium at Norwalk have been assisting with Project Limulus for many years, training volunteers and leading tagging nights at our local beach. We have a dedicated group of experienced volunteers that we'd love to continue collecting data outside of the few tagging nights each season. As such we have developed Project Horseshoe using the anecdata platform so volunteers can report horseshoe crab sightings year round. About this project Long Island Sound project for trained citizen scientists to report horseshoe crab sitings. Project goal The goal of this program is to continue to collect data on horseshoe crabs presence in the Long Island Sound What participants do: Photograph horseshoe crabs observed in Long Island Sound",
+  "f9cabe96-e386-47c9-bbde-834f0740ee35": {
+   "description": "Mohonk Preserve Natural History Collections housed at Mohonk Preserve is comprised of specimens collected from the Northeastern United States, primarily on Mohonk Preserve land. The data and natural history collections support the Preserve’s land management and stewardship activities and our educational programming. The collections are also frequently used in research on climate change, biodiversity, bird migration, and human impact on the environment. Conservation Science staff and volunteers are working to digitize the collections by producing high-resolution images of the specimens, transcribing label and card data, and uploading the information to online, open-access data repositories. Digitizing the collections and making them available via multiple online portals helps us to support new research on a variety of scientific topics, including phenology and species responses to climate change.",
    "type": "occurrence",
    "published": 2023,
-   "start": 2019,
-   "end": 2020,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
-  "a21fa962-a918-4fe3-94a1-026331e402e1": {
-   "description": "Project goal: I would like to find out where the snapping turtles in Maine are because I think more of them are being killed. About this project: Share your observations of snapping turtles!",
-   "type": "occurrence",
-   "published": 2023,
-   "start": 2001,
-   "end": 2015,
+   "start": 1964,
+   "end": 1995,
    "keywords": [
     "Occurrence"
    ]
@@ -445,6 +425,16 @@
     "Occurrence"
    ]
   },
+  "e12e4cc2-56b9-4268-9e9d-023fa7447c5f": {
+   "description": "Horseshoe crab populations in Long Island Sound have been studied for the past 20 years as part of Project Limulus, a citizen science project that trains volunteers to collect basic data and tag horseshoe crabs during the spring mating season. We at The Maritime Aquarium at Norwalk have been assisting with Project Limulus for many years, training volunteers and leading tagging nights at our local beach. We have a dedicated group of experienced volunteers that we'd love to continue collecting data outside of the few tagging nights each season. As such we have developed Project Horseshoe using the anecdata platform so volunteers can report horseshoe crab sightings year round. About this project Long Island Sound project for trained citizen scientists to report horseshoe crab sitings. Project goal The goal of this program is to continue to collect data on horseshoe crabs presence in the Long Island Sound What participants do: Photograph horseshoe crabs observed in Long Island Sound",
+   "type": "occurrence",
+   "published": 2023,
+   "start": 2019,
+   "end": 2020,
+   "keywords": [
+    "Occurrence"
+   ]
+  },
   "65cf1352-9599-4784-ba20-d0a17db99342": {
    "description": "About this project Calling all dolphin lovers – and citizen scientists! Help researchers monitor dolphins along the South Carolina coast by contributing data and photos whenever you spot a dolphin. Together, we can determine where dolphins frequent and act in favor of dolphins and healthy habitats. Project goal To document the movements and behavior of dolphins in South Carolina's coastal waters. What participants do Photo document all sightings of bottlenose dolphins at any location in South Carolina. *Dolphins are protected under the Marine Mammal Protection Act. It is illegal to feed or harass dolphins. Do not approach dolphins within 50 yards (150 ft).* Bottlenose dolphins (Tursiops truncatus) are apex predators that live year-round in South Carolina’s coastal waters. These charismatic marine mammals are key indicators of the current health of our shared marine environment. Data regarding dolphin habitat use, movements, and behavior can serve as a barometer of water quality in our region. Monitoring how coastal areas are used by dolphins will provide a better understanding of the connections between animals, people and their shared environment. Researchers have been monitoring the health and status of a population of ~450 dolphins in Charleston Harbor for decades. However, very little is known about dolphins throughout most of South Carolina. So, what can we do? With your help, we can collect data to establish a baseline for dolphin populations throughout the state and inform dolphin conservation activities. Join dolphin researchers in monitoring the real-time distribution of these marine mammals throughout South Carolina’s waters. By contributing your data, you’ll aid in protecting the overall health of our shared local waterways. HOW TO PARTICIPATE: Photo document all sightings of bottlenose dolphins at any location in South Carolina. Please be respectful - do not approach, harass, or chase dolphins. Note if the observation is from land or boat, as well as the number of dolphins seen. Contribute your data using either the South Carolina Aquarium Citizen Science app (on iTunes & Google Play) or the project website.",
    "type": "occurrence",
@@ -453,6 +443,16 @@
    "end": 2023,
    "keywords": [
     "Observation",
+    "Occurrence"
+   ]
+  },
+  "a21fa962-a918-4fe3-94a1-026331e402e1": {
+   "description": "Project goal: I would like to find out where the snapping turtles in Maine are because I think more of them are being killed. About this project: Share your observations of snapping turtles!",
+   "type": "occurrence",
+   "published": 2023,
+   "start": 2001,
+   "end": 2015,
+   "keywords": [
     "Occurrence"
    ]
   },
