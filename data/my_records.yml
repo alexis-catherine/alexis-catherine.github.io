@@ -1,0 +1,36 @@
+# Settings for the My observations page (scripts/my_records.py).
+#
+# Each entry is one account whose records are on GBIF. Give either
+# recorded_by_id (an ORCID URL, the most reliable match) or recorded_by (the
+# exact observer name GBIF shows on the records). To find it, open one of your
+# records on gbif.org and copy the "Recorded by" value.
+#
+# For eBird, recorded_by is the eBird observer ID (obsr...). To find one,
+# paste a checklist ID (S...) into
+#   https://api.gbif.org/v1/occurrence/search?eventID=S...&limit=1
+# and read the recordedBy field.
+
+accounts:
+  - platform: iNaturalist
+    dataset: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    recorded_by_id: https://orcid.org/0000-0002-7260-0131   # iNat user alexis18
+  - platform: eBird
+    dataset: 4fa7b334-ce0d-4e88-aaae-2e0c138d049e
+    recorded_by: obsr2928679
+  # Identifications of other people's iNaturalist observations. GBIF credits
+  # one identifier per observation, so this undercounts.
+  - platform: iNaturalist
+    role: identifier
+    dataset: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    identified_by_id: https://orcid.org/0000-0002-7260-0131
+    own_name: Alexis Garretson   # leaves out my own observations
+
+# Papers that cite more GBIF downloads than this are skipped, to keep the
+# monthly run short (a few papers cite hundreds of downloads).
+max_downloads_per_paper: 50
+
+# A publication counts as a focused study when at least one GBIF download it
+# used with my records holds no more than this many records. Bigger downloads
+# (often all of iNaturalist, all birds or all of GBIF) count as "part of a
+# large analysis".
+focused_max_records: 100000
