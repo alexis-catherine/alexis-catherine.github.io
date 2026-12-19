@@ -225,12 +225,30 @@ def fetch(cfg, old):
                          "papers_citing_dataset": len(lit),
                          "papers_no_download": sum(not p["download_keys"] for p in lit.values()),
                          "papers_skipped": sum(len(p["download_keys"]) > max_dl for p in lit.values())})
+    names = fetch_common_names(accounts, old.get("common_names", {}))
     return slim({
         "updated": dt.date.today().isoformat(),
         "accounts": accounts,
+        "common_names": names,
         "papers": sorted(papers.values(), key=lambda p: (-(p["year"] or 0), p["title"])),
         "download_cache": cache,
     })
+
+
+def fetch_common_names(accounts, names):
+    """English common name per species key, from GBIF's species pages (the
+    name GBIF itself shows). iNaturalist records on GBIF carry none. Saved
+    between runs; only new species are looked up."""
+    keys = {str(r["speciesKey"]) for a in accounts for r in a["records"] if r.get("speciesKey")}
+
+    def lookup(k):
+        # GBIF sometimes joins several names with commas; keep the first.
+        return k, ((request(f"species/{k}") or {}).get("vernacularName") or "").split(",")[0].strip()
+    todo = sorted(keys - set(names))
+    with ThreadPoolExecutor(int(os.environ.get("GBIF_THREADS", 4))) as pool:
+        names.update(pool.map(lookup, todo))
+    log(f"common names: {len(todo)} looked up, {sum(bool(v) for v in names.values())} of {len(names)} have one")
+    return names
 
 
 PAPER_KEYS = ("id", "title", "authors", "year", "source", "type", "topics", "doi", "url", "use")
@@ -291,6 +309,33 @@ def species_label(s):
     return f"{common} (<em>{e(s['name'])}</em>)" if common else f"<em>{e(s['name'])}</em>"
 
 
+def paired_bar_chart(title, items, names, label):
+    """Horizontal bars, two per row (dark, then light). items: (name, a, b)."""
+    row, left, right, top_pad, bottom = 30, 150, 34, 4, 26
+    w = 440
+    h = top_pad + row * len(items) + bottom
+    top, ticks = gi.axis_ticks(max([max(a, b) for _, a, b in items] or [0]))
+    x = lambda v: left + v * (w - left - right) / top
+    legend = ('<div class="impact-legend">' + "".join(
+        f'<span><i class="{c}"></i>{e(n)}</span>' for c, n in zip(("bar-direct", "bar-broad"), names)) + "</div>")
+    out = [f'<figure class="impact-fig impact-wide"><figcaption>{e(title)}</figcaption>{legend}'
+           f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}">']
+    for t in ticks:
+        out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top_pad}" y2="{h - bottom}" class="grid"/>'
+                   f'<text x="{x(t):.1f}" y="{h - bottom + 16}" text-anchor="middle" class="axis">{t}</text>')
+    for i, (name, a, b) in enumerate(items):
+        yy = top_pad + i * row
+        bh = 10
+        out.append(f'<text x="{left - 6}" y="{yy + bh + 4:.1f}" text-anchor="end" class="axis">{e(name)}</text>')
+        for j, (v, cls, n) in enumerate(((a, "bar-direct", names[0]), (b, "bar-broad", names[1]))):
+            by = yy + j * (bh + 2)
+            out.append(f'<rect x="{left}" y="{by:.1f}" width="{max(x(v) - left, 1 if v else 0):.1f}" height="{bh}" rx="2" '
+                       f'class="{cls}"><title>{e(name)}: {v} {e(n.lower())}</title></rect>'
+                       f'<text x="{x(v) + 4:.1f}" y="{by + bh - 1:.1f}" class="val" style="font-size:10px">{v}</text>')
+    out.append("</svg></figure>")
+    return "".join(out)
+
+
 def no_zero(svg):
     """Drop the "0" value labels over empty years; they crowd the axis."""
     return re.sub(r'<text [^>]*class="val">0</text>', "", svg)
@@ -337,13 +382,14 @@ def render(data, cfg):
     direct = [p for p in papers if focused(p, obs_ids)]
     broad = [p for p in papers if not focused(p, obs_ids)]
 
+    names = {k: v.split(",")[0].strip() for k, v in data.get("common_names", {}).items()}
     species = {}
     for r in recs:
         if r.get("speciesKey"):
             s = species.setdefault(str(r["speciesKey"]), {"name": r["species"], "common": None,
                                                          "group": group_of(r), "records": 0})
             s["records"] += 1
-            s["common"] = s["common"] or r.get("vernacularName")
+            s["common"] = s["common"] or r.get("vernacularName") or names.get(str(r["speciesKey"])) or None
     countries = Counter(r.get("country") or "Unknown" for r in recs)
     threatened = {k for k, s in species.items()
                   if any(r.get("iucnRedListCategory") in THREATENED and str(r.get("speciesKey")) == k for r in recs)}
@@ -351,11 +397,23 @@ def render(data, cfg):
     out = [f"*Updated {updated.strftime('%B %-d, %Y')}. Records from "
            + " and ".join(f"{a['platform']}" for a in observed) + " as published on GBIF.*\n"]
     tiles = [(len(recs), "records"), (len(species), "species"), (len(countries), "countries"),
-             (len(papers), "publications used my records"),
-             (len(direct), "of them focused studies")]
+             (len(papers), f"publications used my records ({len(direct)} focused studies)")]
     out.append(raw('<div class="impact-tiles">' + "".join(
         f'<div class="impact-tile"><div class="num">{v:,}</div><div class="lbl">{e(l)}</div></div>'
         for v, l in tiles) + "</div>"))
+
+    # Observed vs identified, side by side.
+    def stats(rs):
+        return [f"{len(rs):,}", f"{len({r['speciesKey'] for r in rs if r.get('speciesKey')}):,}",
+                f"{len({r.get('countryCode') for r in rs if r.get('countryCode')}):,}"]
+    id_recs = [r for a in idents for r in a["records"]]
+    rows = [[f"Observed on {e(a['platform'])}"] + stats(a["records"]) for a in observed]
+    rows.append(["<strong>All my observations</strong>"] + [f"<strong>{v}</strong>" for v in stats(recs)])
+    rows += [[f"Identified for others on {e(a['platform'])}"] + stats(a["records"]) for a in idents]
+    if idents:
+        both = recs + id_recs
+        rows.append(["<strong>Observed or identified</strong>"] + [f"<strong>{v}</strong>" for v in stats(both)])
+    out.append(raw(gi.table(["", "Observations", "Species", "Countries"], rows, "impact-num impact-breakdown")))
 
     # ---- What I've recorded
     out.append("## What I've recorded {#records}\n")
@@ -365,7 +423,13 @@ def render(data, cfg):
         g["records"] += 1
         if r.get("speciesKey"):
             g["species"].add(r["speciesKey"])
-    groups = sorted(by_group.items(), key=lambda kv: -len(kv[1]["species"]))
+    id_group = defaultdict(set)
+    for r in id_recs:
+        if r.get("speciesKey"):
+            id_group[group_of(r)].add(r["speciesKey"])
+    for g in id_group:
+        by_group[g]  # groups I only identified still get a row
+    groups = sorted(by_group.items(), key=lambda kv: -len(kv[1]["species"] | id_group.get(kv[0], set())))
     plats = [a["platform"] for a in observed]
     years = sorted({r["year"] for r in recs if r.get("year")})
     span = list(range(years[0], max(years[-1], updated.year) + 1)) if years else []
@@ -377,7 +441,9 @@ def render(data, cfg):
     top_groups = [(g, len(v["species"])) for g, v in groups[:12]]
     top_countries = countries.most_common(10)
     charts = [
-        gi.bar_chart("Species recorded, by group", top_groups, "Number of species recorded in each group"),
+        (paired_bar_chart("Species by group", [(g, len(v["species"]), len(id_group.get(g, ()))) for g, v in groups[:12]],
+                          ("Observed", "Identified for others"), "Number of species I observed and identified in each group")
+         if idents else gi.bar_chart("Species recorded, by group", top_groups, "Number of species recorded in each group")),
         gi.column_chart("Records per year", span, per_year, "Records per year by platform")
           .replace("</figcaption>", "</figcaption>" + legend, 1),
         gi.bar_chart("Records by country", top_countries, "Number of records in each country"),
@@ -386,8 +452,9 @@ def render(data, cfg):
     states = Counter(f"{r['stateProvince']}, {r.get('country') or ''}".rstrip(", ")
                      for r in recs if r.get("stateProvince")).most_common(15)
     out.append(raw('<details class="impact-table"><summary>Show the numbers as tables</summary>'
-                   + gi.table(["Group", "Species", "Records"],
-                              [[e(g), len(v["species"]), f"{v['records']:,}"] for g, v in groups], "impact-num")
+                   + gi.table(["Group", "Species observed", "Observations", "Species identified for others"],
+                              [[e(g), len(v["species"]), f"{v['records']:,}", len(id_group.get(g, ()))]
+                               for g, v in groups], "impact-num")
                    + gi.table(["Country", "Records"], [[e(c), f"{n:,}"] for c, n in countries.most_common()], "impact-num")
                    + gi.table(["State or province", "Records"], [[e(s), f"{n:,}"] for s, n in states], "impact-num")
                    + "</details>"))
