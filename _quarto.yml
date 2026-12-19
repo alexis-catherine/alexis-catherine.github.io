@@ -80,8 +80,12 @@ website:
             text: pbzarr
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
-      - href: talks.qmd
-        text: Talks
+      - text: Talks
+        menu:
+          - href: talks.qmd
+            text: Talks and posters
+          - href: speaker-kit.qmd
+            text: Speaker kit (bios and headshot)
       - href: teaching.qmd
         text: Teaching & Mentoring
       - href: news.qmd
