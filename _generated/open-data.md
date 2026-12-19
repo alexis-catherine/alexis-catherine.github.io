@@ -1,0 +1,1 @@
+**Open data:** The 55 biodiversity datasets I curated have been used in 828 publications, and my own iNaturalist and eBird records in 978. [Data reuse](data-impact.qmd) · [Citizen science observations](my-records.qmd)
