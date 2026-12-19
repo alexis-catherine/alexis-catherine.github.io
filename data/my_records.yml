@@ -1,4 +1,4 @@
-# Settings for the My observations page (scripts/my_records.py).
+# Settings for the Citizen Science Observations page (scripts/my_records.py).
 #
 # Each entry is one account whose records are on GBIF. Give either
 # recorded_by_id (an ORCID URL, the most reliable match) or recorded_by (the
