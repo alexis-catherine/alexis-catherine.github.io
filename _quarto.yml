@@ -57,7 +57,7 @@ website:
           - href: data-impact.qmd
             text: Data reuse
           - href: my-records.qmd
-            text: My observations
+            text: Citizen Science Observations
       - text: Software
         menu:
           - href: software.qmd

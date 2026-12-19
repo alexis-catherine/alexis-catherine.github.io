@@ -1,5 +1,5 @@
 ---
-title: "My Observations"
+title: "Citizen Science Observations"
 description-meta: "Alexis Garretson's iNaturalist and eBird records on GBIF: what they cover, and the research publications that used them."
 toc: true
 ---

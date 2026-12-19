@@ -51,7 +51,7 @@ jobs:
           GBIF_VERBOSE: ${{ github.event_name == 'pull_request' && '1' || '' }}
       - name: Update the data catalog (Data packages page)
         run: python3 scripts/data_catalog.py
-      - name: Update My observations (my iNaturalist and eBird records)
+      - name: Update Citizen Science Observations (my iNaturalist and eBird records)
         run: python3 scripts/my_records.py
       - name: Refresh the open-data line (home page and CV)
         run: python3 scripts/build_cv.py

@@ -261,7 +261,7 @@ if OPEN:
     write("_generated/open-data.md",
           "**Open data:** The %d biodiversity datasets I curated have been used in %s publications, "
           "and my own iNaturalist and eBird records in %s. [Data reuse](data-impact.qmd) · "
-          "[My observations](my-records.qmd)\n"
+          "[Citizen science observations](my-records.qmd)\n"
           % (OPEN["datasets"], f"{OPEN['dataset_pubs']:,}", f"{OPEN['record_pubs']:,}"))
 
 print("build_cv: wrote files/Garretson_CV.qmd and _generated/*.md")
