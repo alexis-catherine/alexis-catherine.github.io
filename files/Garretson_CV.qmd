@@ -350,6 +350,10 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2016, 2021}{Science Fair Judge, Computational Biology}
 
+\cvsection{Open Data}
+
+\cvplain{The 55 biodiversity datasets I curated have been used in 828 publications, and my own iNaturalist and eBird records in 978 (as of December 2026).}
+
 \cvsection{Additional Fellowships and Scholarships}
 
 {\small Oskar Morgenstern Fellowship (2022); Tufts Institute for the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021).\par}

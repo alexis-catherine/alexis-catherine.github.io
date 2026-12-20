@@ -3,6 +3,7 @@ name: Monthly data reuse update
 # Asks the GBIF API which publications cite the CEHL and Mohonk datasets,
 # refreshes the data catalog on the Data packages page (GBIF details),
 # saves the result (data/gbif_impact.json and _generated/data-impact.md),
+# refreshes the open-data line on the home page and CV (with its "as of" date),
 # and redeploys the site if anything changed. Settings and the list of
 # publishers are in data/gbif_impact.yml.
 #
@@ -52,10 +53,12 @@ jobs:
         run: python3 scripts/data_catalog.py
       - name: Update Citizen Science Observations (my iNaturalist and eBird records)
         run: python3 scripts/my_records.py
+      - name: Refresh the open-data line (home page and CV)
+        run: python3 scripts/build_cv.py
       - name: Commit if anything changed
         id: commit
         run: |
-          git add data/gbif_impact.json _generated/data-impact.md images/data-impact-card.png data/data_catalog.json _generated/catalog.md data/my_records.json _generated/my-records.md
+          git add data/gbif_impact.json _generated/data-impact.md images/data-impact-card.png data/data_catalog.json _generated/catalog.md data/my_records.json _generated/my-records.md _generated/open-data.md files/Garretson_CV.qmd
           # The date line in each JSON changes every run; only commit real changes.
           changed=$(git diff --cached --numstat -- data/gbif_impact.json data/data_catalog.json data/my_records.json | awk '{s+=$1+$2} END {print s+0}')
           files=$(git diff --cached --name-only -- data/gbif_impact.json data/data_catalog.json data/my_records.json | wc -l)
