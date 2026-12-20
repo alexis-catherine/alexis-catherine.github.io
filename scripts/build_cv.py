@@ -259,7 +259,8 @@ write("_generated/selected-pubs.md", "\n".join(pub_md(p) for p in sel) + "\n")
 
 if OPEN:
     write("_generated/open-data.md",
-          "**Open data:** The %d biodiversity datasets I curated have been used in %s publications, "
+          "**Open data:** I am committed to the facilitation and stewardship of open data resources. "
+          "The %d biodiversity datasets I curated have been used in %s publications, "
           "and my own iNaturalist and eBird records in %s. [Data reuse](data-impact.qmd) · "
           "[Citizen science observations](my-records.qmd)\n"
           % (OPEN["datasets"], f"{OPEN['dataset_pubs']:,}", f"{OPEN['record_pubs']:,}"))
