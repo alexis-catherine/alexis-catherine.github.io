@@ -60,13 +60,13 @@ the University of Utah in [Aaron Quinlan's lab](http://quinlanlab.org/), and a T
 in Genomic Medicine. I also am developing and contributing to computational tools to analyze data at cohort scale.
 [More about my research →](research.qmd)
 
-{{< include _generated/open-data.md >}}
-
 I completed my PhD in Mammalian Genetics in 2025 at The Jackson Laboratory and Tufts
 University with [Dr. Beth Dumont](https://www.jax.org/research-and-faculty/research-labs/the-dumont-lab),
 with a dissertation on *The Genetic Architecture of Fertility and Germline Mutation Rates
 in Laboratory Mice*. I also lead instruction for Black in AI's Emerging Leaders in AI
 program in North America and teach workshops as a Carpentries instructor.
+
+{{< include _generated/open-data.md >}}
 
 ## Selected publications
 
