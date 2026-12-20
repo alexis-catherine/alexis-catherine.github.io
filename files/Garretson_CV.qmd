@@ -350,7 +350,9 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2016, 2021}{Science Fair Judge, Computational Biology}
 
-\cvplain{\textbf{Open data.} The 55 biodiversity datasets I curated have been used in 828 publications, and my own iNaturalist and eBird records in 978 (as of December 2026).}
+\cvsection{Open Data}
+
+\cvplain{The 55 biodiversity datasets I curated have been used in 828 publications, and my own iNaturalist and eBird records in 978 (as of December 2026).}
 
 \cvsection{Additional Fellowships and Scholarships}
 

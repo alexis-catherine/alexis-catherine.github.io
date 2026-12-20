@@ -171,7 +171,8 @@ A(r"\cvsection{Service}")
 for s in cv["service"]:
     A(item(s["years"], tex(s["item"])))
 if OPEN:
-    A(r"\cvplain{\textbf{Open data.} %s}" % tex(
+    A(r"\cvsection{Open Data}")
+    A(r"\cvplain{%s}" % tex(
         "The %(datasets)d biodiversity datasets I curated have been used in %(dataset_pubs)s publications, "
         "and my own iNaturalist and eBird records in %(record_pubs)s (as of %(date)s)."
         % dict(OPEN, dataset_pubs=f"{OPEN['dataset_pubs']:,}", record_pubs=f"{OPEN['record_pubs']:,}",
