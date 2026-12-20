@@ -1,4 +1,4 @@
-*Updated December 19, 2026. Records from iNaturalist and eBird as published on GBIF.*
+*Updated December 20, 2026. Records from iNaturalist and eBird as published on GBIF.*
 
 ```{=html}
 <div class="impact-tiles"><div class="impact-tile"><div class="num">5,005</div><div class="lbl">records</div></div><div class="impact-tile"><div class="num">958</div><div class="lbl">species</div></div><div class="impact-tile"><div class="num">6</div><div class="lbl">countries</div></div><div class="impact-tile"><div class="num">978</div><div class="lbl">publications used my records (197 focused studies)</div></div></div>
