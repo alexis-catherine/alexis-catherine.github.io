@@ -22,7 +22,9 @@ photo below. Questions or updates:
 ::: {#bio-short .bio-text}
 Alexis Garretson, PhD, is a statistical geneticist studying how genome stability and
 gene-environment interactions shape reproductive decline and cancer risk across the
-lifespan. Garretson is a Postdoctoral Research Fellow in the Department of Human Genetics
+lifespan. Garretson develops statistical methods for compositional traits, such as blood
+cell proportions and mutation spectra, across pedigrees, model organisms and human
+populations. Garretson is a Postdoctoral Research Fellow in the Department of Human Genetics
 at the University of Utah in Aaron Quinlan's lab, and a T32 Fellow in Genomic Medicine.
 :::
 
@@ -34,7 +36,9 @@ at the University of Utah in Aaron Quinlan's lab, and a T32 Fellow in Genomic Me
 Alexis Garretson, PhD, is a statistical geneticist studying how genome stability and
 gene-environment interactions shape reproductive decline and cancer risk across the
 lifespan. Garretson uses large human pedigrees and genetically diverse animal models to
-connect inherited variation to these outcomes.
+connect inherited variation to these outcomes, and develops statistical methods for
+compositional traits, including blood cell proportions and mutation spectra, across these
+models.
 
 Garretson is a Postdoctoral Research Fellow in the Department of Human Genetics at the
 University of Utah in Aaron Quinlan's lab, and a T32 Fellow in Genomic Medicine. Current
