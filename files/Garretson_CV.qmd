@@ -158,9 +158,17 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Software and Methods}
 
-\cvplain{\textbf{pbzarr}. Cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R. bioRxiv (2026). \href{https://doi.org/10.64898/2026.11.16.767130}{doi:10.64898/2026.11.16.767130}}
+\cvplain{\textbf{compQG}. R package for the quantitative genetics of compositional traits, such as blood cell proportions.  \href{https://alexisgarretson.com/compQG/}{alexisgarretson.com/compQG/}}
 
-\cvplain{\textbf{Variant-calling benchmarks for inbred mice}. Benchmarks and recommendations for choosing and tuning variant callers in inbred mouse strains. \textbf{Garretson, A.}, et al. Genetics (2026). \href{https://doi.org/10.1093/genetics/iyag131}{doi:10.1093/genetics/iyag131}}
+\cvplain{\textbf{rrQG}. R package for random regression animal models of age-specific heritability and repeatability.  \href{https://alexisgarretson.com/rrQG/}{alexisgarretson.com/rrQG/}}
+
+\cvplain{\textbf{qtl2comp}. R package for QTL mapping of compositional traits, such as cell-type proportions, with R/qtl2.  \href{https://alexisgarretson.com/qtl2comp/}{alexisgarretson.com/qtl2comp/}}
+
+\cvplain{\textbf{compcore}. R package of the log-ratio transforms and summaries shared by compQG and qtl2comp.  \href{https://alexisgarretson.com/compcore/}{alexisgarretson.com/compcore/}}
+
+\cvplain{\textbf{popsomatic}. Snakemake workflow for somatic SNVs from bulk RNA-seq in genetically diverse mice.  \href{https://alexisgarretson.com/popsomatic/}{alexisgarretson.com/popsomatic/}}
+
+\cvplain{\textbf{pbzarr}. Cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, C., Meyer, W., \textbf{Garretson, A.}, Quinlan, A. R., Vollger, M. R. bioRxiv (2026). \href{https://doi.org/10.64898/2026.11.16.767130}{doi:10.64898/2026.11.16.767130}}
 
 \cvplain{\textbf{Code}. Analysis pipelines and tools.  \href{https://github.com/alexis-catherine}{github.com/alexis-catherine}}
 
@@ -341,6 +349,10 @@ I am a statistical geneticist studying how genome stability and gene-environment
 \cvitem{2020}{Abstract reviewer, National Conference on Undergraduate Research; scholarship reviewer, American Councils for International Education}
 
 \cvitem{2016, 2021}{Science Fair Judge, Computational Biology}
+
+\cvsection{Open Data}
+
+\cvplain{The 55 biodiversity datasets I curated have been used in 828 publications, and my own iNaturalist and eBird records in 978 (as of December 2026).}
 
 \cvsection{Additional Fellowships and Scholarships}
 

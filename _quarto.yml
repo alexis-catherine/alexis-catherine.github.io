@@ -15,6 +15,7 @@ project:
     - site.webmanifest
     - images/icons/
     - images/data-impact-card.png
+    - images/gene-game-card.png
     - gene-game/
 
 website:
@@ -50,11 +51,15 @@ website:
       - text: Publications
         menu:
           - href: publications.qmd
-            text: Papers
+            text: Publications
+          - text: "---"
+          - text: Open data
           - href: data-packages.qmd
             text: Data packages
           - href: data-impact.qmd
             text: Data reuse
+          - href: my-records.qmd
+            text: Citizen Science Observations
       - text: Software
         menu:
           - href: software.qmd
@@ -71,10 +76,10 @@ website:
             text: compcore
           - href: software.qmd#other-software
             text: Other software
-          - href: https://doi.org/10.64898/2026.11.16.767130
+          - href: software/popsomatic.qmd
+            text: popsomatic
+          - href: https://github.com/pbzarr/pbzarr
             text: pbzarr
-          - href: https://doi.org/10.1093/genetics/iyag131
-            text: Variant-calling benchmarks
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
       - text: Talks

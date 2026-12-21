@@ -10,6 +10,12 @@ all log-ratio coordinates of a composition jointly with a multivariate
 linear mixed model, so results do not depend on the choice of log-ratio
 basis, and reports founder effects as centred log-ratio effects.
 
+For cell-type proportions estimated by deconvolution, it screens for peaks
+that are really eQTL of the marker genes used to estimate them. It also
+handles strain panels with several mice per strain, with permutations that
+move whole strains, and estimates heritabilities and genetic correlations
+from the scan's null model.
+
 It shares its transforms with [compQG](compqg.qmd) through
 [compcore](compcore.qmd).
 
@@ -23,6 +29,8 @@ remotes::install_github("alexis-catherine/qtl2comp")
 ## Documentation
 
 - [Get started](https://alexisgarretson.com/qtl2comp/articles/qtl2comp.html)
+- [Marker-gene screen](https://alexisgarretson.com/qtl2comp/articles/marker-screen.html)
+- [Strain panels](https://alexisgarretson.com/qtl2comp/articles/strain-panels.html)
 - [Function reference](https://alexisgarretson.com/qtl2comp/reference/)
 - [All articles](https://alexisgarretson.com/qtl2comp/articles/)
 - [Source on GitHub](https://github.com/alexis-catherine/qtl2comp)

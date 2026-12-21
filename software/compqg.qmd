@@ -8,7 +8,28 @@ compositional traits, such as white blood cell differentials, milk composition o
 microbiome relative abundances. It fits a multivariate animal model to the
 isometric log-ratio coordinates of the parts with
 [MCMCglmm](https://CRAN.R-project.org/package=MCMCglmm), and reports results on
-two scales that do not depend on the choice of basis: log-ratios and proportions.
+two scales that do not depend on the choice of basis: log-ratios, such as the
+heritability of log(neutrophils / lymphocytes), and proportions, such as the
+heritability of the neutrophil share itself.
+
+Analysing each proportion on its own gives correlations that are forced by the
+sum-to-one constraint, and results that change when a part is added or dropped.
+Working on log-ratios avoids both.
+
+## What it does
+
+- Heritabilities and genetic correlations of log-ratios and of proportions,
+  plus the range of heritability over all log-contrasts and the leading
+  genetic axis.
+- Balances of a partition you choose, with their heritabilities and genetic
+  correlations.
+- Covariates, extra random effects, separate genetics for each sex, maternal
+  genetic effects, repeated records (with repeatabilities) and random
+  regression on age.
+- Joint models with Gaussian, Poisson or binary traits, reported on the
+  observed scale with [QGglmm](https://CRAN.R-project.org/package=QGglmm).
+- Checks of convergence and of the prior, and simulation of data with known
+  parameters.
 
 I wrote it for the [blood and aging project](../research.qmd#current-projects),
 where shifts in blood cell makeup with age confound heritable aging signals in
@@ -22,11 +43,15 @@ traits, rrQG for single or multiple non-compositional traits.
 ```r
 # install.packages("remotes")
 remotes::install_github("alexis-catherine/compQG")
+install.packages("QGglmm")  # for observed-scale results
 ```
 
 ## Documentation
 
 - [Get started](https://alexisgarretson.com/compQG/articles/compQG.html)
+- [Reading the output](https://alexisgarretson.com/compQG/articles/reading-output.html)
+- [Case study: milk composition](https://alexisgarretson.com/compQG/articles/case-study.html)
+- [Compositional data primer](https://alexisgarretson.com/compcore/articles/compositional-primer.html)
 - [Function reference](https://alexisgarretson.com/compQG/reference/)
 - [All articles](https://alexisgarretson.com/compQG/articles/)
 - [Source on GitHub](https://github.com/alexis-catherine/compQG)

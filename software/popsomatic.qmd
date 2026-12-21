@@ -1,0 +1,29 @@
+---
+title: "popsomatic"
+description: "A Snakemake workflow for somatic SNVs from bulk RNA-seq in genetically diverse mice."
+---
+
+popsomatic is a [Snakemake](https://snakemake.readthedocs.io) workflow that calls
+somatic SNVs from bulk RNA-seq in mouse populations that have no matched normal
+DNA: inbred strains, BXD and Collaborative Cross lines, and Diversity Outbred
+mice. Each library is aligned to the genome of its own strain, line or animal,
+and the rest of the population serves as the panel of normals. Two callers
+run on every library, and RNA-specific artifacts (editing sites, strand and
+read-end errors) are filtered out. It reports per-sample calls, mutation burden
+on each sample's callable bases with a recall correction from spike-ins,
+spectra, and optional signatures and QTL scans.
+
+Status: version 0.2 (December 2026). Inbred mode has run on hundreds of
+libraries across ten tissues. BXD, Collaborative Cross and Diversity Outbred
+modes have run on smaller public datasets so far.
+
+## Documentation
+
+- [Installation](https://alexisgarretson.com/popsomatic/install/)
+- [Quick start (toy data)](https://alexisgarretson.com/popsomatic/quickstart/)
+- [Vignettes](https://alexisgarretson.com/popsomatic/vignettes/)
+- [Population modes](https://alexisgarretson.com/popsomatic/modes/)
+- [Outputs](https://alexisgarretson.com/popsomatic/outputs/)
+- [How to cite](https://alexisgarretson.com/popsomatic/citing/)
+- [Full documentation](https://alexisgarretson.com/popsomatic/)
+- [Source on GitHub](https://github.com/alexis-catherine/popsomatic)

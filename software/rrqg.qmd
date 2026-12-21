@@ -12,6 +12,10 @@ scale and, for Poisson and binary traits, on the observed scale via
 sex-specific curves and their cross-sex genetic correlation, several traits at
 once, and a pedigree, relationship matrix or phylogeny.
 
+It also picks the polynomial degrees by marginal DIC, compares the random
+regression against a model with age in the fixed effects only, and checks
+the fit with posterior predictive checks that use each record's own exposure.
+
 rrQG and [compQG](compqg.qmd) are sibling packages: compQG for compositional
 traits, rrQG for single or multiple non-compositional traits.
 
@@ -20,10 +24,14 @@ traits, rrQG for single or multiple non-compositional traits.
 ```r
 # install.packages("remotes")
 remotes::install_github("alexis-catherine/rrQG")
+install.packages("QGglmm")  # for observed-scale results
 ```
 
 ## Documentation
 
 - [Get started](https://alexisgarretson.com/rrQG/articles/rrQG.html)
+- [The random regression model](https://alexisgarretson.com/rrQG/articles/random-regression.html)
+- [Translating an MCMCglmm script](https://alexisgarretson.com/rrQG/articles/from-mcmcglmm.html)
 - [Function reference](https://alexisgarretson.com/rrQG/reference/)
+- [All articles](https://alexisgarretson.com/rrQG/articles/)
 - [Source on GitHub](https://github.com/alexis-catherine/rrQG)
