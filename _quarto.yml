@@ -51,7 +51,7 @@ website:
       - text: Publications
         menu:
           - href: publications.qmd
-            text: Papers
+            text: Publications
           - text: "---"
           - text: Open data
           - href: data-packages.qmd
