@@ -27,7 +27,10 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/compcore.html"],
 .navbar .dropdown-item[href$="software/popsomatic.html"],
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"],
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"] {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"],
+.navbar .dropdown-item[href$="data-packages.html"],
+.navbar .dropdown-item[href$="data-impact.html"],
+.navbar .dropdown-item[href$="my-records.html"] {
   padding-left: 2rem;
   font-size: 0.92em;
   position: relative;
@@ -42,13 +45,24 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/compcore.html"]::before,
 .navbar .dropdown-item[href$="software/popsomatic.html"]::before,
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"]::before,
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before,
+.navbar .dropdown-item[href$="data-packages.html"]::before,
+.navbar .dropdown-item[href$="data-impact.html"]::before,
+.navbar .dropdown-item[href$="my-records.html"]::before {
   content: "";
   position: absolute;
   left: 1.25rem;
   top: 0;
   bottom: 0;
   border-left: 2px solid rgba(31, 78, 121, 0.3);
+}
+/* Publications menu: Papers first, then the open-data pages under a small
+   "Open data" heading so they read as secondary to the papers. */
+.navbar .dropdown-header {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.15rem;
 }
 
 /* Category tags at the top of news posts: Quarto fades them with opacity,
