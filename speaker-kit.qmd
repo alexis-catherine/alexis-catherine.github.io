@@ -1,6 +1,10 @@
 ---
 title: "Speaker kit"
 description-meta: "Bios and a headshot of Alexis Garretson for talk introductions, event programs, and press."
+# Unlisted: not in the menu, site search, sitemap, or search engines. Share the link directly.
+search: false
+include-in-header:
+  text: '<meta name="robots" content="noindex">'
 ---
 
 For hosts introducing a talk, event programs, and press. Feel free to use the text and
