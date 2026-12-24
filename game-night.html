@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game night picker</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b46a8;--deep:#12327f;--line:#7f9fe6;--ink:#fff;--soft:#d6e2ff;--pop:#ffd23f;--pop-ink:#0b1f52;--lid:#ffd23f;--art:#f2a900;--lid-ink:#1d1403;--side:#a87500}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.lid b{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,select{font:inherit;font-weight:600;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--deep);padding-block:14px 16px}
+header h1{font-size:32px;margin-bottom:10px}
+.kinds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,4vw));padding:4px max(16px,4vw) 6px}
+.kinds::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:24px;border:2px solid var(--line);background:none;white-space:nowrap}
+.chip[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--deep)}
+.sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.sel label{font-size:14px;font-weight:500;color:var(--soft)}
+select{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 34px 0 12px;font-size:16px;border:2px solid var(--line);border-radius:10px;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;text-overflow:ellipsis}
+.sel .tog{align-self:end;font-size:16px;color:#fff;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.tog input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--soft);border-radius:5px;background:none}
+.tog input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9l4 4 7-8' fill='none' stroke='%2312327f' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#fff}
+[hidden]{display:none!important}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-block:22px 28px;justify-items:center}
+.box{position:relative;width:min(64vw,260px);aspect-ratio:1;margin-right:14px}
+.box i{position:absolute;background:var(--side)}
+.box .r{left:100%;top:0;width:14px;height:100%;transform-origin:0 0;transform:skewY(45deg)}
+.box .u{left:0;top:100%;width:100%;height:14px;transform-origin:0 0;transform:skewX(45deg);filter:brightness(.78)}
+.lid{position:absolute;inset:0;background:var(--lid);color:var(--lid-ink);overflow:hidden;box-shadow:inset 0 0 0 5px rgba(255,255,255,.28)}
+.lid svg.art{position:absolute;left:0;top:0;width:100%;height:58%;color:var(--art)}
+.lid b{position:absolute;left:7%;right:7%;top:58%;height:25%;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font-size:34px;line-height:.96}
+.lid .foot{position:absolute;left:0;right:0;bottom:0;height:16%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 6%;background:var(--lid-ink);color:var(--lid);font-weight:600;font-size:14px}
+.foot span{display:flex;align-items:center;gap:1px;white-space:nowrap}
+.foot svg{width:15px;height:17px;fill:currentColor}.foot svg.x{opacity:.45}
+.roll{animation:roll .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes roll{0%{transform:translateX(-60vw) rotate(-270deg)}70%{transform:translateX(3%) rotate(5deg)}100%{transform:none}}
+.stage{overflow-x:clip}
+#pick,.act{width:100%;max-width:520px}
+#pick h2{font-size:clamp(32px,6vw,46px)}
+#pick .why{font-size:19px;line-height:1.4;margin:8px 0 14px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 14px}
+.nums div{line-height:1.2;font-size:14px;color:var(--soft)}
+.nums b{display:block;font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff}
+#pick p{margin:0 0 8px}
+.note{background:var(--deep);border-radius:10px;padding:10px 14px}
+.act{display:flex;gap:10px}
+.go{flex:1;min-height:56px;border:0;border-radius:28px;background:var(--pop);color:var(--pop-ink);font-size:19px;padding:0 20px}
+.back{min-height:56px;border-radius:28px;border:2px solid var(--soft);background:none;padding:0 20px}
+.back:disabled{opacity:.4;cursor:default}
+.fix{display:grid;gap:10px;margin-top:16px}
+.fix button{min-height:52px;border-radius:12px;border:2px solid var(--soft);background:none;text-align:left;padding:8px 16px}
+.list{background:var(--deep);padding-block:26px 40px}
+.list h3{font-size:26px;margin-bottom:10px}
+ul{list-style:none;margin:0;padding:0}
+#all{columns:2 340px;column-gap:36px}
+#all li{break-inside:avoid}
+#all button{display:grid;grid-template-columns:minmax(0,1fr) 38px 58px 72px;gap:8px;align-items:center;width:100%;min-height:46px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-weight:500}
+#all button span{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#all button[aria-current=true]{font-weight:600;color:var(--pop)}
+.key{color:var(--soft);margin:0 0 6px;font-size:14px}
+details{margin-top:26px}summary{cursor:pointer;min-height:44px;font-weight:600;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-size:22px;width:16px}details[open] summary::before{content:"\2212"}
+details p{color:var(--soft);max-width:68ch;margin:0 0 8px}a{color:#fff}
+@media(min-width:820px){.stage{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:0 56px;padding-block:40px 56px;grid-template-rows:auto 1fr}.box{grid-row:1/3;align-self:center;width:calc(100% - 20px);max-width:400px;margin-right:20px}.box .r{width:20px}.box .u{height:20px}#pick{grid-area:1/2;justify-self:start;align-self:end}.act{grid-area:2/2;justify-self:start;align-self:start;margin-top:22px}.lid .foot{font-size:19px}.foot svg{width:22px;height:25px}.kinds{flex-wrap:wrap;margin:0;padding-inline:0}.sel{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}}
+@media(min-width:1000px){.sel{grid-template-columns:repeat(5,minmax(0,1fr)) auto}}
+@media(prefers-reduced-motion:reduce){.roll{animation:none}}
+#all button{grid-template-columns:minmax(0,1fr) 44px 64px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Game night</h1>
+<div class="kinds" id="kinds" role="group" aria-label="Kind of game"></div>
+<div class="sel">
+<label for="n">Players<select id="n"><option value="0">Any number</option><option value="1">Just me</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9">9 or more</option></select></label>
+<label for="time">Time you have<select id="time"><option value="0">Any length</option><option value="15">15 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option><option value="90">1 h 30 or less</option><option value="120">2 hours or less</option></select></label>
+<label for="wt">How heavy<select id="wt"><option value="">Any weight</option><option value="L">Light</option><option value="M">Medium</option><option value="H">Heavy</option></select></label>
+<label for="rate" id="l-rate">BGG ranking<select id="rate"><option value="0">Any ranking</option><option value="1">Top 1%</option><option value="5">Top 5% or better</option><option value="10">Top 10% or better</option><option value="50">Top 50% or better</option><option value="99">Below 50%</option></select></label>
+<label for="cat" id="l-cat">Type or category<select id="cat"><option value="">Any category</option></select></label>
+<label class="tog" for="wrap"><input type="checkbox" id="wrap">Still wrapped</label>
+</div>
+</div></header>
+<main>
+<div class="wrap stage">
+<div class="box" id="box" aria-hidden="true"><i class="r"></i><i class="u"></i><div class="lid"><svg class="art" id="art" viewBox="0 0 200 116" preserveAspectRatio="xMidYMid slice"></svg><b id="bt"></b><div class="foot"><span id="bp"></span><span id="bm"></span></div></div></div>
+<div class="act" id="act"><button class="go" id="go" type="button">Pick another</button><button class="back" id="back" type="button">Go back</button></div>
+<div id="pick" aria-live="polite"></div>
+</div>
+<section class="list"><div class="wrap">
+<h3 id="cnt"></h3><p class="key">Players and playing time</p><ul id="all"></ul>
+<details><summary>Where the facts come from</summary>
+
+<p>Players and playing times were looked up on game pages, on publishers' and shops' pages, and on the boxes. Light, medium and heavy are a rough guide to how much there is to learn.</p>
+<p>The kinds in the top row and the one-line pitches are Claude's own reading of each game. Shelves are the ones in your photos.</p>
+</details>
+</div></section>
+</main>
+<script>
+{
+const K=[['','Surprise me'],['S','Strategy'],['C','Cooperative'],['P','Party'],['D','Made for two'],['W','Words'],['T','Trivia'],['B','Bluff and deduce'],['N','Nature and science'],['R','Tell a story']];
+// lid, art, ink, side
+const INK={S:['#f7c331','#e2952a','#2a1a02','#a86a10'],C:['#7fd6e8','#38a3c4','#04303d','#2b7791'],P:['#ff8a7a','#e8503f','#3d0a04','#a8352a'],D:['#f3efe4','#1f1f24','#17171b','#a9a390'],W:['#f2dfb4','#c99b52','#3a2407','#9c7738'],T:['#c9b5f5','#8c66dd','#1f0f47','#694db0'],B:['#3a2f45','#e05565','#ffe3dc','#1d1624'],N:['#a9d66b','#4f9a3a','#12300a','#4c7a2a'],R:['#e7a6c8','#b04a82','#3b0a26','#8b3a68']};
+const ME='<path d="M12 2C9.800 2 8.400 3.600 8.400 5.500c0 .9.3 1.600.7 2.200C6.300 8.600 2 10.600 2 12.600c0 1.200 1 1.600 2.200 1.600h3L4 20.600c-.4.9 0 1.400.9 1.400h4.600c.6 0 .8-.3 1-.8L12 18l1.500 3.200c.2.5.4.8 1 .8h4.600c.9 0 1.300-.5.9-1.400l-3.200-6.400h3c1.200 0 2.200-.4 2.200-1.600 0-2-4.300-4-7.100-4.900.4-.6.7-1.300.7-2.200C15.600 3.600 14.200 2 12 2z"/>';
+const hex=(x,y,r,o=1)=>`<path opacity="${o}" d="M${x} ${y-r}l${r*.866} ${r/2}v${r}l${-r*.866} ${r/2}l${-r*.866} ${-r/2}v${-r}z"/>`;
+const pawn=(x,s,c)=>`<g fill="${c}" transform="translate(${x} 18) scale(${s})"><circle cx="0" cy="16" r="15"/><path d="M-11 30h22l9 50h-40z"/><rect x="-26" y="78" width="52" height="30" rx="5"/></g>`;
+const tile=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-27" y="-27" width="54" height="54" rx="6" fill="#fff6dd"/><rect x="-27" y="20" width="54" height="9" rx="4"/><text y="14" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="42" fill="#3a2407">${l}</text></g>`;
+const ART={S:hex(52,30,34)+hex(111,30,34,.7)+hex(170,30,34)+hex(22,82,34,.55)+hex(81,82,34)+hex(140,82,34,.4)+hex(199,82,34,.8),
+C:[[14,'#04303d',22],[72,'currentColor',8],[130,'#fff',22]].map(([x,c,y])=>`<g fill="${c}" transform="translate(${x} ${y}) scale(4)" transform-origin="0 0"><g transform="translate(-5 0)">${ME}</g></g>`).join(''),
+P:'<path d="M100 2l13 30 28-18-7 33 34-1-25 23 30 17-34 5 13 31-30-15-6 32-16-29-16 29-6-32-30 15 13-31-34-5 30-17-25-23 34 1-7-33 28 18z"/><circle cx="24" cy="26" r="9"/><circle cx="180" cy="100" r="11"/><rect x="164" y="12" width="17" height="17" transform="rotate(24 172 20)"/><rect x="14" y="84" width="17" height="17" transform="rotate(-20 22 92)"/>',
+D:pawn(68,1,'currentColor')+pawn(134,1,'#d8392c'),
+W:tile(46,62,-10,'W')+tile(102,50,5,'O')+tile(158,64,-4,'W'),
+T:'<circle cx="100" cy="62" r="52"/><path d="M80 48a20 20 0 1 1 28 19c-6 3-8 6-8 13" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="99" r="7.500" fill="#fff"/>',
+B:'<path d="M14 60q86-78 172 0-86 78-172 0z"/><circle cx="100" cy="60" r="30" fill="#ffe3dc"/><circle cx="100" cy="60" r="15" fill="#3a2f45"/><circle cx="107" cy="52" r="5" fill="#fff"/>',
+N:'<circle cx="156" cy="32" r="22" fill="#ffd23f"/><path d="M0 116V84l34-38 30 34 34-50 40 56 22-24 40 44v10z"/><path d="M98 116V62" stroke="#a9d66b" stroke-width="5"/><path d="M98 92l18-16M98 104l-18-16" stroke="#a9d66b" stroke-width="5"/>',
+R:'<path d="M100 34C78 18 46 16 18 24v74c28-8 60-6 82 10 22-16 54-18 82-10V24c-28-8-60-6-82 10z"/><path d="M100 34v74M36 44c16-3 34-1 48 6M36 62c16-3 34-1 48 6M164 44c-16-3-34-1-48 6M164 62c-16-3-34-1-48 6" fill="none" stroke="#e7a6c8" stroke-width="5"/>'};
+const SHELF={codenames:['Codenames','Cascadia','Machi Koro'],othello:['Othello','Rummikub','Hanabi'],catan:['Catan','Pandemic','Terraforming Mars'],watergate:['Watergate','Smart Ass','Notre Dame'],wingspan:['Wingspan','Dominion','Furnace'],azul:['Azul','7 Wonders','Captain Sonar'],hive:['Hive','Harmonies','Fujiyama']};
+// t title, mn/mx players, only allowed counts, lo/hi minutes, pp minutes per player, b weight group, d kinds, s shelf, o still wrapped, h pitch, n note
+const GAMES=[
+{"t":"5 Second Rule","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"PT","s":"wingspan","h":"Name three of anything in five seconds. It is harder than it sounds."},
+{"t":"7 Wonders","mn":2,"mx":7,"lo":30,"hi":30,"b":"M","d":"S","s":"azul","h":"Pick a card, pass the rest and build a wonder while everybody plays at once."},
+{"t":"Acquire","mn":2,"mx":6,"lo":90,"hi":90,"b":"M","d":"S","s":"watergate","h":"Found hotel chains, buy the right shares and get swallowed at a profit."},
+{"t":"Anomia","mn":3,"mx":6,"lo":30,"hi":30,"b":"L","d":"WPT","s":"catan","h":"You know a dog breed. You just can't say one right now."},
+{"t":"Avocado Smash!","mn":2,"mx":99,"lo":10,"hi":10,"b":"L","d":"P","s":"floor","h":"Count, watch and slap the pile. Mind the rings."},
+{"t":"Azul","mn":2,"mx":4,"lo":30,"hi":45,"b":"L","d":"S","s":"azul","h":"Beautiful tiles, and a mean streak when the leftovers land on you."},
+{"t":"BANG! The Bullet!","mn":3,"mx":8,"lo":20,"hi":40,"b":"L","d":"BP","s":"codenames","h":"Everyone knows the sheriff. Nobody knows who the outlaws are.","n":"Comes in the metal bullet with the expansions."},
+{"t":"Beer & Bread","mn":2,"mx":2,"lo":45,"hi":45,"b":"M","d":"SD","s":"floor","o":1,"h":"Brew and bake in balance, because only your weaker one counts."},
+{"t":"Between Two Cities","mn":1,"mx":7,"lo":25,"hi":25,"b":"L","d":"S","s":"azul","h":"Share one city with each neighbor. Only your worse one counts."},
+{"t":"Blokus","mn":2,"mx":4,"lo":20,"hi":20,"b":"L","d":"S","s":"wingspan","h":"Corners only. Claim your space before someone else walls you in."},
+{"t":"Caesar!","mn":1,"mx":2,"lo":20,"hi":20,"b":"L","d":"SD","s":"watergate","h":"The whole Roman civil war, over in 20 minutes."},
+{"t":"Canopy","mn":1,"mx":4,"lo":30,"hi":30,"b":"M","d":"SDN","s":"codenames","h":"Draft trees, plants and animals to grow the better rainforest, and hope no fire comes.","n":"Made with two players in mind."},
+{"t":"Captain Sonar","mn":2,"mx":8,"lo":45,"hi":60,"b":"M","d":"BP","s":"azul","h":"Two submarine crews, all shouting at once, hunting each other blind.","n":"At its loudest and best with eight, in two crews of four."},
+{"t":"Carpe Diem","mn":2,"mx":4,"lo":75,"hi":75,"b":"M","d":"S","s":"watergate","h":"Lay out the best district in Rome, one tile at a time."},
+{"t":"Cascadia","mn":1,"mx":4,"lo":45,"hi":45,"b":"L","d":"SN","s":"codenames","h":"Lay out habitats and find room for bears, elk, salmon, hawks and foxes."},
+{"t":"Catan","mn":3,"mx":4,"lo":60,"hi":120,"b":"M","d":"S","s":"catan","h":"Trade wheat for sheep, block a road and stay friends."},
+{"t":"Catch Phrase","mn":4,"mx":16,"lo":30,"hi":30,"b":"L","d":"WP","s":"basket","h":"Get your team to say it and pass the buzzer before it goes off."},
+{"t":"Codenames","mn":2,"mx":8,"lo":15,"hi":15,"b":"L","d":"WPB","s":"codenames","h":"One word and one number to link half the table, without naming the assassin.","n":"Best with four or more, in two teams."},
+{"t":"Command of Nature","mn":2,"mx":4,"only":[2,4],"lo":30,"hi":60,"b":"M","d":"SD","s":"codenames","h":"Summon elementals, build your deck and knock out the rival sage.","n":"With four, you play in teams of two."},
+{"t":"Cosmic Encounter","mn":3,"mx":5,"lo":60,"hi":120,"b":"M","d":"BS","s":"catan","h":"Every alien breaks one rule, and every alliance is temporary."},
+{"t":"Council of Shadows","mn":1,"mx":4,"lo":90,"hi":90,"b":"H","d":"S","s":"watergate","h":"Gather energy, claim sectors and leap your way onto a galactic council."},
+{"t":"Coup","mn":2,"mx":6,"lo":15,"hi":15,"b":"L","d":"BP","s":"catan","h":"Claim to be the Duke. Somebody may call you on it."},
+{"t":"Crack the Case","mn":2,"mx":8,"lo":60,"hi":60,"b":"L","d":"BP","s":"codenames","h":"Ask yes-or-no questions until the strange little mystery makes sense."},
+{"t":"Dialect","mn":3,"mx":5,"lo":180,"hi":240,"b":"M","d":"R","s":"codenames","h":"Invent a small community's language together, then tell the story of how it dies.","n":"A storytelling game for a whole evening, and a moving one. It also has a rulebook, so check that it's nearby."},
+{"t":"Dominion","mn":2,"mx":4,"lo":30,"hi":30,"b":"M","d":"S","s":"wingspan","h":"Everyone starts with the same ten cards. Buy better ones."},
+{"t":"Ecologies","mn":1,"mx":6,"lo":60,"hi":90,"b":"L","d":"SN","s":"codenames","h":"Build food webs from the plants up, across seven biomes, in vintage art."},
+{"t":"Evolution","mn":2,"mx":6,"lo":60,"hi":60,"b":"M","d":"SN","s":"catan","h":"Give your species traits until it can eat, or at least not be eaten."},
+{"t":"Exploding Kittens","mn":2,"mx":5,"lo":15,"hi":15,"b":"L","d":"P","s":"codenames","h":"Draw cards until somebody explodes. Try to make it someone else."},
+{"t":"Finders Seekers","mn":1,"mx":8,"lo":90,"hi":180,"b":"M","d":"CB","s":"othello","h":"A box of odd objects from one city, and a puzzle hunt hiding in them.","n":"Once you've solved the box, it's done."},
+{"t":"Fishing for Words","mn":2,"mx":4,"lo":20,"hi":20,"b":"L","d":"W","s":"codenames","h":"Roll letter dice, grab the best word, and your opponent fishes with what you leave."},
+{"t":"Fluxx","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"P","s":"catan","h":"Draw one, play one, and then the rules change. So does how you win."},
+{"t":"Forest Shuffle","mn":2,"mx":5,"lo":60,"hi":60,"b":"M","d":"SN","s":"floor","h":"Plant trees, then tuck foxes, birds and butterflies around them for points."},
+{"t":"Fujiyama","mn":2,"mx":5,"lo":20,"hi":30,"b":"L","d":"SN","s":"hive","h":"A calm tile game about dressing Mount Fuji in its seasons."},
+{"t":"Furnace","mn":2,"mx":4,"lo":60,"hi":60,"b":"M","d":"S","s":"wingspan","h":"Sometimes losing the auction is exactly what you wanted."},
+{"t":"Genotype","mn":1,"mx":5,"lo":45,"hi":75,"b":"M","d":"SN","s":"catan","h":"Mendel's pea plants as a dice game. You may have opinions about the genetics."},
+{"t":"Glyphics","mn":3,"mx":99,"lo":20,"hi":30,"b":"L","d":"P","s":"codenames","h":"Build a picture out of odd little shapes and see who guesses it first."},
+{"t":"The Grimwood","mn":2,"mx":6,"lo":60,"hi":60,"b":"L","d":"S","s":"codenames","h":"A spooky forest deck full of animals and spirits, mostly used on each other."},
+{"t":"Hanabi","mn":2,"mx":5,"lo":25,"hi":25,"b":"L","d":"CB","s":"othello","h":"Everyone can see your cards except you. Set off the fireworks together."},
+{"t":"Harmonies","mn":1,"mx":4,"lo":30,"hi":45,"b":"M","d":"SN","s":"hive","h":"Stack mountains, rivers and trees until the animals want to move in."},
+{"t":"Hive","mn":2,"mx":2,"lo":20,"hi":20,"b":"M","d":"SD","s":"hive","h":"Chess with insects and no board. Surround the other queen."},
+{"t":"Hot Streak","mn":2,"mx":9,"lo":20,"hi":20,"b":"L","d":"P","s":"hand","o":1,"h":"Bet on four ridiculous mascots and yell while they stumble around the track."},
+{"t":"Iki","mn":2,"mx":4,"lo":90,"hi":90,"b":"H","d":"S","s":"azul","h":"Stroll through old Edo hiring artisans at just the right moment."},
+{"t":"In a Pickle","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"WP","s":"codenames","h":"Argue that a pickle fits in a jar, the jar in a truck, and so on until someone objects."},
+{"t":"Jewel Box","mn":1,"mx":6,"lo":30,"hi":30,"b":"L","d":"SN","s":"floor","o":1,"h":"Pin a perfect tray of beetles, one shiny specimen at a time.","n":"Five or six players need Fluttering Expedition, which you also have."},
+{"t":"Judge for Yourself","mn":2,"mx":6,"lo":90,"hi":90,"b":"L","d":"TP","s":"azul","h":"Real court cases. You rule, then find out what the judge did.","n":"Also plays as two teams."},
+{"t":"Latice Hawai'i","mn":2,"mx":4,"lo":20,"hi":40,"b":"L","d":"SN","s":"othello","h":"Match animals and elements side by side, and chain extra moves off a good spot."},
+{"t":"Lost Cities","mn":2,"mx":2,"lo":20,"hi":40,"b":"L","d":"SD","s":"catan","h":"Five expeditions, and each one you start had better pay off."},
+{"t":"Machi Koro","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"S","s":"codenames","h":"Roll the dice, collect your rent and race to finish your little city."},
+{"t":"Mysterium","mn":2,"mx":7,"lo":42,"hi":42,"b":"L","d":"CB","s":"watergate","h":"A séance where the ghost can only answer in strange, lovely pictures."},
+{"t":"Mysterium Park","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"CB","s":"codenames","h":"A silent ghost sends dreamy picture clues to solve a murder at the fair.","n":"The shorter sibling of Mysterium, which you also have."},
+{"t":"Notre Dame","mn":2,"mx":5,"lo":75,"hi":75,"b":"M","d":"S","s":"watergate","h":"Run a borough of old Paris, and please don't forget about the rats."},
+{"t":"On the Origin of Species","mn":2,"mx":4,"lo":80,"hi":80,"b":"M","d":"SN","s":"wingspan","h":"Sail with Darwin and study the Galápagos, one species at a time."},
+{"t":"Othello","mn":2,"mx":2,"lo":30,"hi":30,"b":"M","d":"SD","s":"othello","h":"Trap the other color between yours and watch the board flip."},
+{"t":"Pan Am","mn":2,"mx":4,"lo":60,"hi":60,"b":"M","d":"S","s":"azul","h":"Grow a small airline, then sell your routes to Pan Am before the jets arrive."},
+{"t":"Pandemic","mn":2,"mx":4,"lo":45,"hi":45,"b":"M","d":"C","s":"catan","h":"Four diseases, one team of specialists, and never quite enough turns."},
+{"t":"Password","mn":4,"mx":99,"lo":30,"hi":30,"b":"L","d":"WP","s":"codenames","h":"One-word clues, one secret word, and a partner who should really know this.","n":"The box asks for four or more."},
+{"t":"Planted","mn":2,"mx":5,"lo":20,"hi":30,"b":"L","d":"SN","s":"azul","h":"Collect sun, water and plant food, and keep all the houseplants happy for once."},
+{"t":"Quiddler","mn":1,"mx":8,"lo":30,"hi":30,"b":"L","d":"W","s":"floor","h":"Spell words from a hand that grows by one card every round."},
+{"t":"The Quiet Year","mn":2,"mx":4,"lo":180,"hi":240,"b":"L","d":"R","h":"Draw a map together and rebuild a community in the one calm year it gets.","n":"A storytelling game for a whole evening."},
+{"t":"The Resistance","mn":5,"mx":10,"lo":30,"hi":30,"b":"L","d":"BP","s":"floor","h":"Vote on missions while the spies at the table swear they're loyal."},
+{"t":"Rook","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"S","s":"watergate","h":"Bid, name trump and count on your partner across the table.","n":"The usual game is four, in partnerships."},
+{"t":"Rummikub","mn":2,"mx":4,"lo":60,"hi":60,"b":"L","d":"S","s":"othello","h":"Rearrange the whole table of tiles until your last one fits."},
+{"t":"The Search for Lost Species","mn":1,"mx":4,"lo":75,"hi":75,"b":"H","d":"BSN","s":"azul","h":"Survey an island and reason out where the missing animal is hiding."},
+{"t":"Sequence","mn":2,"mx":12,"only":[2,3,4,6,8,9,10,12],"lo":30,"hi":30,"b":"L","d":"S","s":"catan","h":"Play a card, place a chip, and get five in a row before they notice.","n":"It needs even teams, so five, seven or eleven players won't work."},
+{"t":"Sibley Birder's Trivia","mn":1,"mx":99,"d":"TN","s":"codenames","h":"400 bird questions, an easy one and a hard one on every card.","n":"No set length. Stop whenever you like."},
+{"t":"Skyrockets: Festivals of Fire","mn":2,"mx":5,"lo":10,"hi":15,"b":"L","d":"C","s":"codenames","o":1,"h":"Keep every sand timer running together until the fireworks show is over."},
+{"t":"Smart Ass","mn":2,"mx":8,"lo":30,"hi":30,"b":"L","d":"TP","s":"watergate","h":"Shout the answer any time you like. Shout wrong and you sit out."},
+{"t":"Starship Captains","mn":1,"mx":4,"lo":25,"hi":100,"b":"M","d":"S","s":"wingspan","h":"A brave captain, a mostly willing crew and three factions to impress.","pp":25},
+{"t":"Sushi Go!","mn":2,"mx":5,"lo":15,"hi":15,"b":"L","d":"S","s":"floor","h":"Grab the good sushi, pass the plate and save room for pudding."},
+{"t":"Taste Test","mn":2,"mx":99,"d":"TP","s":"othello","h":"Food trivia for people who argue about food anyway.","n":"No set length."},
+{"t":"Terraforming Mars","mn":1,"mx":5,"lo":120,"hi":120,"b":"H","d":"S","s":"catan","h":"A long, satisfying evening of giving Mars air, oceans and trees."},
+{"t":"Tunnels & Trolls","mn":1,"mx":99,"d":"R","s":"wingspan","h":"Old-school fantasy role-playing with nothing but six-sided dice.","n":"A role-playing game. It can be played alone with a solo adventure, or as a group with someone running it."},
+{"t":"Watergate","mn":2,"mx":2,"lo":30,"hi":60,"b":"M","d":"SDB","s":"watergate","h":"One of you is Nixon. The other is the press with a wall of evidence."},
+{"t":"We're Not Really Strangers","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"PR","s":"watergate","h":"Three levels of questions that get past small talk quickly.","n":"More of a conversation than a contest."},
+{"t":"Wingspan","mn":1,"mx":5,"lo":40,"hi":70,"b":"M","d":"SN","s":"wingspan","h":"Invite birds to your habitats, each one setting off the next.","n":"You also have the Oceania expansion."},
+{"t":"World Monuments","mn":2,"mx":4,"lo":45,"hi":45,"b":"L","d":"S","s":"catan","h":"Help build a famous landmark and take the most credit for it."}
+];
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const ZERO={kind:'',n:0,time:0,wt:'',rate:0,cat:'',wrap:false};
+let S={...ZERO},hist=[],pos=-1,seen=new Set();
+const KEY='game-night-filters',WT={L:'Light',M:'Medium',H:'Heavy'};
+const RANKED=GAMES.some(g=>g.q);
+const band=g=>!g.q?'Not ranked':g.q===99?'Below 50%':'Top '+g.q+'%';
+const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60:'');
+const high=(g,s=S)=>g.pp&&s.n?g.pp*Math.min(s.n,g.mx):g.hi||0;
+const flex=g=>!g.hi&&g.d.includes('T');
+const who=g=>g.mx>=99?g.mn+'+':g.mn===g.mx?''+g.mn:g.mn+'\u2013'+g.mx;
+const span=g=>g.pp&&S.n?dur(high(g)):!g.hi?(flex(g)?'Any':'Long'):g.lo&&g.lo!==g.hi?(g.hi<60||g.lo<60&&g.hi<=100?`${g.lo}\u2013${g.hi} min`:g.lo%60||g.hi%60?`${g.lo}\u2013${g.hi} min`:`${g.lo/60}\u2013${g.hi/60} h`):dur(g.hi);
+const seats=(g,n)=>!n||(n>=9?(g.only?g.only.some(x=>x>=9):g.mx>=9):g.only?g.only.includes(n):n>=g.mn&&n<=g.mx);
+const fits=(g,s=S)=>(!s.kind||g.d.includes(s.kind))&&seats(g,s.n)&&(!s.time||flex(g)||(g.hi&&high(g,s)<=s.time))&&(!s.wt||g.b===s.wt)&&(!s.rate||(s.rate===99?g.q===99:!!g.q&&g.q<=s.rate))&&(!s.cat||(s.cat[0]==='t'?g.ty||[]:g.c||[]).includes(s.cat.slice(2)))&&(!s.wrap||!!g.o);
+const match=s=>GAMES.filter(g=>fits(g,s));
+const cur=()=>hist[pos];
+function draw(){
+  const ok=match(S);if(!ok.length){hist=hist.slice(0,pos+1);return}
+  let left=ok.filter(g=>!seen.has(g)&&g!==cur());
+  if(!left.length){ok.forEach(g=>seen.delete(g));left=ok.filter(g=>g!==cur());if(!left.length)left=ok}
+  show(left[Math.floor(Math.random()*left.length)]);
+}
+function show(g){hist=hist.slice(0,pos+1);if(cur()!==g){hist.push(g);pos++}seen.add(g)}
+function fitTitle(){
+  const b=$('bt'),w=$('box').clientWidth;b.style.whiteSpace='normal';let z=w*.15;
+  const s=b.firstChild;if(!s)return;
+  for(b.style.fontSize=z+'px';z>13&&(s.offsetHeight>w*.25||s.scrollWidth>b.clientWidth+1||s.offsetWidth>b.clientWidth+1);)b.style.fontSize=(z-=1)+'px';
+}
+const ends=m=>new Date(Date.now()+m*6e4).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function reasons(){
+  const r=[];
+  if(S.n)r.push(S.n===1?'it plays well alone':S.n>=9?'it takes a crowd of nine or more':`it works with ${S.n}`);
+  if(S.time)r.push(`it fits in ${S.time<60?S.time+' minutes':S.time===60?'an hour':S.time===90?'an hour and a half':'two hours'}`);
+  if(S.wt)r.push(`it's ${WT[S.wt].toLowerCase()}`);
+  if(S.rate&&S.rate<99)r.push(`it's in BoardGameGeek's top ${S.rate}%`);
+  return r.length?'Why it fits: '+(r.length>1?r.slice(0,-1).join(', ')+' and '+r.at(-1):r[0])+'.':'';
+}
+function lid(g){
+  const k=g?(S.kind&&g.d.includes(S.kind)?S.kind:[...g.d].find(x=>x!=='S')||'S'):'S',[l,a,i,s]=g?INK[k]:['#c9d3ea','#9fb0d6','#12327f','#7a8cb8'],B=$('box');
+  for(const [p,v] of [['lid',l],['art',a],['lid-ink',i],['side',s]])B.style.setProperty('--'+p,v);
+  $('art').innerHTML=`<g fill="currentColor">${ART[k]}</g>`;
+  $('bt').replaceChildren(el('span',g?g.t:'Nothing fits'));
+  $('bm').textContent=g?(span(g)==='Any'?'Any length':span(g)==='Long'?'An evening':span(g)):'';
+  const m=(x)=>`<svg viewBox="0 0 24 24"${x?' class="x"':''}>${ME}</svg>`;
+  $('bp').innerHTML=!g?'':g.mx>7?m()+'&nbsp;'+who(g):Array.from({length:g.mx},(_,j)=>m(j>=g.mn)).join('');
+}
+function render(roll){
+  K.forEach(([c],i)=>$('k'+i).setAttribute('aria-pressed',S.kind===c));
+  for(const i of ['n','time','wt','rate','cat'])$(i).value=S[i];$('wrap').checked=S.wrap;
+  const ok=match(S),g=ok.length?cur():null,p=$('pick');p.replaceChildren();lid(g);$('act').hidden=!g;
+  if(g){
+    p.append(el('h2',g.t),el('p',g.h,'why'));
+    const n=el('div',null,'nums'),sp=span(g);
+    for(const [v,l] of [[RANKED?band(g):null,'on BoardGameGeek'],[who(g),g.mx===1?'player':'players'],[sp==='Any'?'Any':sp==='Long'?'Long':sp,sp==='Any'?'length you like':g.pp&&S.n?`with ${Math.min(S.n,g.mx)}`:'to play'],[g.b?WT[g.b]:null,g.w?`${g.w.toFixed(1)} of 5 for weight`:RANKED?'weight, a guess':'weight']])if(v){const d=el('div');d.append(el('b',v),l);n.append(d)}
+    p.append(n);
+    const r=reasons();if(r)p.append(el('p',r));
+    if(g.hi)p.append(el('p',`Start now and you'd finish by about ${ends(high(g))}.`));
+    const ty=(g.ty||[]).join(' and ');
+    if(ty)p.append(el('p',`BoardGameGeek type: ${ty}.`));
+    if(g.c)p.append(el('p','Categories: '+g.c.join(', ')+'.'));
+    if(SHELF[g.s])p.append(el('p','Find it: on the shelf with '+SHELF[g.s].filter(x=>x!==g.t).slice(0,2).join(' and ')+'.'));
+    else if(g.s==='floor')p.append(el('p','Find it: last seen out on the floor.'));
+    else if(g.s==='basket')p.append(el('p','Find it: in the wicker basket.'));
+    const nt=[g.o?'Still in its wrapper, so leave time to unpack it and read the rules.':'',g.n||''].filter(Boolean).join(' ');
+    if(nt)p.append(el('p',nt,'note'));
+    $('go').textContent=ok.length>1?'Pick another':'The only one that fits';$('go').disabled=ok.length<2;$('go').style.opacity=ok.length<2?.6:1;
+    $('back').disabled=pos<1||!hist.slice(0,pos).some(x=>fits(x));
+  }else{
+    p.append(el('h2','No game fits all of that'),el('p','Loosen one thing and you\u2019ll have something to play:','why'));
+    const x=el('div',null,'fix');
+    const opt=[[S.time&&{time:0},'Any length'],[S.wt&&{wt:''},'Any weight'],[S.rate&&{rate:0},'Any ranking'],[S.cat&&{cat:''},'Any category'],[S.kind&&{kind:''},'Any kind of game'],[S.wrap&&{wrap:false},'Include opened games'],[S.n&&{n:0},'Any number of players']].filter(o=>o[0]).map(o=>[...o,match({...S,...o[0]}).length]).filter(o=>o[2]);
+    if(!opt.length&&S.n){const c={...ZERO,n:S.n};opt.push([c,`Anything for ${S.n>=9?'nine or more':S.n}`,match(c).length])}
+    if(!opt.length)opt.push([{...ZERO},'Clear everything',GAMES.length]);
+    opt.forEach(([ch,l,c],i)=>{const b=el('button',`${l} (${c} ${c===1?'game':'games'})`);b.id='fix'+i;b.type='button';b.onclick=()=>set(ch);x.append(b)});
+    p.append(x);
+  }
+  fitTitle();
+  if(roll){const D=$('box');D.classList.remove('roll');void D.offsetWidth;D.classList.add('roll')}
+  $('cnt').textContent=ok.length===1?'1 game fits':`${ok.length} games fit`;
+  $('all').replaceChildren(...[...ok].sort((a,b)=>(RANKED?(a.k||1e9)-(b.k||1e9):0)||a.t.localeCompare(b.t)).map(x=>{
+    const li=el('li'),b=el('button');b.type='button';b.append(el('div',x.t));if(x===g)b.setAttribute('aria-current','true');
+    const t=high(x)?dur(high(x)):flex(x)?'any':'long';
+    b.append(el('span',who(x)),el('span',t));if(RANKED)b.append(el('span',x.q?band(x):'\u2013'));
+    b.onclick=()=>{show(x);render(true);save();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};li.append(b);return li}));
+}
+const snap=()=>({S,t:cur()&&cur().t});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(snap)}
+function set(ch){Object.assign(S,ch);const keep=cur()&&fits(cur());if(!keep)draw();render(!keep);save()}
+K.forEach(([c,l],i)=>{const b=el('button',l,'chip');b.type='button';b.id='k'+i;b.onclick=()=>set({kind:c});$('kinds').append(b)});
+for(const [lab,key,pre] of [['BoardGameGeek type','ty','t:'],['Category','c','c:']]){
+  const m={};GAMES.forEach(g=>(g[key]||[]).forEach(v=>m[v]=(m[v]||0)+1));
+  const og=el('optgroup');og.label=lab;Object.keys(m).sort().forEach(v=>{const o=el('option',`${v} (${m[v]})`);o.value=pre+v;og.append(o)});if(og.children.length)$('cat').append(og);
+}
+$('l-rate').hidden=!RANKED;$('l-cat').hidden=$('cat').options.length<2;
+for(const i of ['n','time','rate'])$(i).onchange=e=>set({[i]:+e.target.value});
+for(const i of ['wt','cat'])$(i).onchange=e=>set({[i]:e.target.value});
+$('wrap').onchange=e=>set({wrap:e.target.checked});
+$('go').onclick=()=>{draw();render(true);save()};
+$('back').onclick=()=>{let i=pos-1;while(i>0&&!fits(hist[i]))i--;if(i>=0&&fits(hist[i])){pos=i;render(true);save()}};
+function start(d){
+  let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o)for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k];
+  if(!K.some(k=>k[0]===S.kind))S.kind='';
+  for(const i of ['n','time','wt','rate','cat'])if(![...$(i).options].some(x=>x.value===String(S[i])))S[i]=ZERO[i];
+  const g=d&&d.t&&GAMES.find(x=>x.t===d.t&&fits(x));
+  if(g)show(g);else draw();
+  render(!g);
+}
+window.claude?.hot?.snapshot?.(snap);
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+const ro=new ResizeObserver(fitTitle);ro.observe($('box'));document.fonts?.ready.then(fitTitle);
+}
+</script>
+</body>
+</html>
