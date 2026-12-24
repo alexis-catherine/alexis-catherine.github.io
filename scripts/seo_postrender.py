@@ -283,6 +283,11 @@ def clean_sitemap() -> None:
         r"\s*<url>\s*<loc>[^<]*files/Garretson_CV\.html</loc>.*?</url>", "", xml,
         flags=re.S,
     )
+    # Unlisted pages (shared by direct link only).
+    xml = re.sub(
+        r"\s*<url>\s*<loc>[^<]*speaker-kit\.html</loc>.*?</url>", "", xml,
+        flags=re.S,
+    )
     sitemap.write_text(xml, encoding="utf-8")
 
 
