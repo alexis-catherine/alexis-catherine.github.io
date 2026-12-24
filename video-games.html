@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video game catalog</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--top:light-dark(#4b2183,#331560);--deep:light-dark(#38166a,#240d47);--rim:#b295dd;--pale:#e6d9fb;--key:#5fe3c4;--key-ink:#0c2b28;--bg:light-dark(#fbf8ff,#170c29);--ink:light-dark(#22123b,#f3ecff);--mid:light-dark(#5f4f7c,#bfaedb);--line:light-dark(#dccfee,#3d2a5e);--mark:light-dark(#b9f3e4,#1d6b5c);--link:light-dark(#4b2183,#8df0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.dark{background:var(--top);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:18px 10px}
+h1{font-size:clamp(32px,5vw,44px)}
+.find{position:sticky;top:0;z-index:2}
+.find .wrap{padding-block:8px}
+.box{position:relative}
+.box svg{position:absolute;left:16px;top:16px;width:22px;height:22px;fill:none;stroke:#4b2183;stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+#q{display:block;width:100%;height:54px;padding:0 16px 0 50px;border:0;border-radius:12px;background:#fff;color:#22123b;font-size:18px;appearance:none}
+#q::placeholder{color:#6a5a86;opacity:1}
+.tools .wrap{padding-block:4px 18px}
+.kinds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,4vw));padding:6px max(16px,4vw)}
+.kinds::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--rim);background:none;white-space:nowrap}
+.chip small{font-size:14px;font-weight:500;color:var(--pale);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--key);border-color:var(--key);color:var(--key-ink)}
+.chip[aria-pressed=true] small{color:inherit}
+.sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.sel label{font-size:14px;font-weight:500;color:var(--pale)}
+select{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 32px 0 12px;font-size:16px;font-weight:600;border:2px solid var(--rim);border-radius:10px;appearance:none;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;text-overflow:ellipsis}
+option{background:#38166a;color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:16px}
+#count{font-weight:600;font-size:18px;margin:0;flex:1 1 180px}
+.txt{min-height:44px;border:0;background:none;padding:0 2px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+#list{display:grid;grid-template-columns:minmax(0,1fr);column-gap:36px;padding-bottom:44px}
+#list li{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+#list summary{display:grid;grid-template-columns:50px minmax(0,1fr) 16px;gap:14px;padding:14px 0;align-items:start}
+.cart{display:block;width:50px;height:56px}
+.go{width:16px;height:10px;margin-top:9px;fill:none;stroke:var(--mid);stroke-width:2.5}
+details[open]>summary .go{transform:rotate(180deg)}
+#list h3{font-size:22px;overflow-wrap:break-word}
+#list p{margin:3px 0 0;line-height:1.38}
+#list .facts{font-size:14px;color:var(--mid);font-weight:500}
+#list .won{position:relative;font-size:14px;font-weight:600;padding-left:22px}
+.won svg{position:absolute;left:0;top:2px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#list .tag{font-weight:600;color:var(--ink);background:var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+dl{margin:0 0 16px 64px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:5px 12px;font-size:15px;line-height:1.4}
+dt{color:var(--mid)}dd{margin:0}dd div+div{margin-top:4px}
+dd .txt{min-height:0;padding:0;text-align:left}
+#none{padding:30px 0 60px;max-width:56ch}
+#none h2{font-size:28px}
+.about{border-top:1px solid var(--line);padding-block:8px 44px}
+.about summary{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+.about .go{margin:0}
+.about dl{margin:0;grid-template-columns:minmax(0,1fr);gap:0;font-size:16px;max-width:68ch}
+.about dt{font-weight:600;color:var(--ink);margin-top:10px}
+@media(min-width:700px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}.sel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){.sel{grid-template-columns:repeat(6,minmax(0,1fr))}.kinds{flex-wrap:wrap;margin-inline:0;padding-inline:0}header .wrap{padding-block:26px 12px}}
+@media(min-width:1120px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="dark"><div class="wrap">
+<h1>Video game catalog</h1>
+</div></header>
+<main>
+<section aria-label="Games">
+<div class="find dark"><div class="wrap"><div class="box">
+<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14.5 14.5L20 20"/></svg>
+<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search the games" aria-label="Search the games by title, kind, series, description, award or note">
+</div></div></div>
+<div class="tools dark"><div class="wrap">
+<div class="kinds" id="kinds" role="group" aria-label="Kind of game"></div>
+<div class="sel">
+<label for="who">Who's playing<select id="who"><option value="">Anyone</option><option value="s">Just me</option><option value="m">With other people</option><option value="o">With others, online</option><option value="l">With others, one computer</option><option value="c">Playing as a team</option></select></label>
+<label for="mac">Computer<select id="mac"><option value="">Any computer</option><option value="mac">Runs on a Mac</option><option value="m">Runs on an M-series Mac</option><option value="i">Runs on an Intel Mac</option><option value="t">Mac trouble reported</option><option value="o">Mac version too old</option><option value="w">Windows only</option><option value="x">No longer playable</option></select></label>
+<label for="len">Length<select id="len"><option value="">Any length</option><option value="a">Up to 3 hours</option><option value="b">3 to 10 hours</option><option value="c">Over 10 hours</option><option value="r">Short rounds</option><option value="o">Open-ended</option></select></label>
+<label for="ser">Series<select id="ser"><option value="">Any series</option></select></label>
+<label for="aw">Awards<select id="aw"><option value="">Any or none</option><option value="any">Won an award</option><option value="table">Its board game won</option></select></label>
+<label for="sort">Sort by<select id="sort"><option value="az">Name, A to Z</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="won">Most awards</option><option value="ynew">Newest release</option><option value="yold">Oldest release</option></select></label>
+</div>
+</div></div>
+<div class="wrap">
+<div class="bar"><p id="count" role="status"></p><button class="txt" id="clear" type="button">Clear search and filters</button><button class="txt" id="all" type="button">Open all details</button></div>
+<ul id="list"></ul>
+<div id="none" hidden><h2>No games match that</h2><p>Try a shorter word, or clear the search and filters to see every game.</p></div>
+</div>
+</section>
+<div class="wrap"><details class="about"><summary><svg class="go" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>About this catalog</summary><dl id="about"></dl></details></div>
+</main>
+<script>
+{
+const D={"games": [["Agent A", "Puzzle adventure", "Stylish secret-agent caper through a villain's gadget-filled hideaway", "Solo", "5 to 10 hours", null, 2015, "Yes", null, "Came out on iPhone and iPad first; another review says 3 to 4 hours", "s", "b", 7.5, "mi", "", 0, ["Australian Game Developer Awards: Game of the Year (2016)", "Australian Game Developer Awards: Excellence in Art (2016)", "Australian Game Developer Awards: Excellence in Audio (2016)"],
+[], "", 1],
+["The Battle for Wesnoth", "Strategy", "Command fantasy armies through turn-based battles on hex maps", "Solo or multiplayer", "Open-ended", null, 2003, "Yes", "Online and same computer versus", "Free", "smol", "o", null, "mi", "", 0, [],
+[], "", 1],
+["Behind the Frame", "Puzzle adventure", "Paint your gallery masterpiece while a grumpy neighbor and his cat look on", "Solo", "Under 2 hours", null, 2021, "Yes", null, null, "s", "a", 2.0, "mi", "", 0, ["NYX Game Awards: Silver, Mobile Games - Indie Game (2021)", "Big Indie Pitch at Pocket Gamer Connects Digital: winner (2021)"],
+[], "", 1],
+["Birth", "Puzzle adventure", "Gather bones and organs around a lonely city to build a companion", "Solo", "2 to 3 hours", null, 2023, "Yes", null, null, "s", "a", 2.5, "mi", "", 0, [],
+[], "", 1],
+["Blue Prince", "Puzzle adventure", "Draft the rooms of a shifting mansion in search of hidden Room 46", "Solo", "15 to 20 hours", null, 2025, "Yes", null, "That gets you to Room 46; finding everything can take over 100 hours", "s", "c", 17.5, "mi", "Needs macOS 11 or later", 0, ["BAFTA Games Awards: Game Design (2026)", "D.I.C.E. Awards: Outstanding Achievement in Game Design (2026)", "D.I.C.E. Awards: Outstanding Achievement for an Independent Game (2026)", "Game Developers Choice Awards: Best Design (2026)", "Game Developers Choice Awards: Innovation Award (2026)", "Golden Joystick Awards: Best Indie Game (2025)", "The Indie Game Awards: Game of the Year (2025)", "The Indie Game Awards: Innovation (2025)", "New York Game Awards: Off Broadway Award for Best Indie Game (2026)", "Develop Star Awards: Best Game Design (2026)"],
+[], "", 1],
+["Book of Hours", "Simulation & management", "Restore a crumbling occult library beside a winter sea, book by strange book", "Solo", "20 to 40 hours", "Secret Histories", 2023, "Yes", null, null, "s", "c", 30.0, "mi", "Needs macOS 12 or later", 0, [],
+[], "", 1],
+["Botanicula", "Puzzle adventure", "Five tiny tree creatures set out to save their home's last seed", "Solo", "About 4 hours", null, 2012, "Yes", null, null, "s", "b", 4.0, "mi", "", 0, ["Independent Games Festival: Excellence in Audio (2012)", "IndieCade: Story/World Design (2012)", "European Games Award: Best European Adventure Game (2012)", "Booom: Best Czech video game (2012)", "Anifilm: Czech Video Game of the Year, artistic contribution (2012)"],
+[], "", 1],
+["Cities: Skylines", "City building", "Build a city from scratch and keep it running", "Solo", "Open-ended", "Cities: Skylines", 2015, "Yes", null, null, "s", "o", null, "mi", "", 0, ["Unity Awards: Golden Cube (2015)"],
+[], "", 1],
+["Crusader Kings III", "Strategy", "Scheme, marry and fight to keep your medieval dynasty going", "Solo or multiplayer", "Open-ended", "Crusader Kings", 2020, "Yes", "Online versus", null, "smo", "o", null, "mi", "Needs macOS 15 or later", 0, [],
+[], "", 1],
+["Cube Escape Collection", "Puzzle adventure", "Nine creepy room escapes following detective Dale Vandermeer and a woman's death", "Solo", null, "Rusty Lake", 2020, "Yes", null, "Nine short games in one", "s", "", null, "mi", "One player reports Cube Escape games crashing at launch", 1, [],
+[], "", 1],
+["Cube Escape: Paradox", "Puzzle adventure", "Detective Dale Vandermeer wakes without memories in an old foe's puzzle room", "Solo", "4 to 5 hours", "Rusty Lake", 2018, "Yes", null, "The first chapter is free and the second is paid; the length covers both", "s", "b", 4.5, "mi", "One player reports Cube Escape games crashing at launch", 1, [],
+[], "", 1],
+["Cultist Simulator", "Cards & deckbuilding", "Found a 1920s cult, card by card, chasing forbidden knowledge", "Solo", "20 to 40 hours", null, 2018, "Yes", null, null, "s", "c", 30.0, "mi", "Needs macOS 12 or later", 0, ["Develop Star Awards: Best Game Design (2019)", "Develop Star Awards: Best Innovation (2019)", "Emotional Game Awards: Best Emotional Game Design (2018)"],
+[], "", 1],
+["Dome Keeper", "Survival & action", "Dig for resources, then race back to defend your dome from alien waves", "Solo or multiplayer", "30 minutes to 1 hour per run", null, 2022, "Yes", "Same computer and online co-op or versus, up to 4", "Bigger maps take over an hour", "smolc", "r", null, "mi", "", 0, [],
+[], "", 1],
+["Dredge", "Story & exploration", "Fish remote islands by day; fear what the fog brings at night", "Solo", "10 to 12 hours", null, 2023, "Yes", null, null, "s", "c", 11.0, "mi", "Needs macOS 11.4 or later", 0, ["Apple Design Awards: Interaction (2025)", "App Store Awards: iPad Game of the Year (2025)"],
+[], "", 1],
+["Escape Simulator 2", "Co-op puzzle", "Darker first-person escape rooms to crack alone or with friends", "Solo or multiplayer", "8 to 12 hours", "Escape Simulator", 2025, "Yes", "Online co-op up to 8", null, "smoc", "c", 10.0, "m", "Steam asks for an M1 Mac or newer", 0, [],
+[], "", 0],
+["Europa Universalis IV", "Strategy", "Steer a historical nation through trade, war and diplomacy, rewriting history", "Solo or multiplayer", "Open-ended", "Europa Universalis", 2013, "Yes", "Online co-op and online versus", null, "smoc", "o", null, "mi", "Needs macOS 10.15 or later", 0, [],
+[], "", 1],
+["Faceminer", "Simulation & management", "Grow a shady 1999 face-data business, one click at a time", "Solo", "About 2.5 hours", null, 2025, "Yes", null, "Endless mode unlocks after the story", "s", "a", 2.5, "mi", "", 0, [],
+[], "", 0],
+["Faeria", "Cards & deckbuilding", "A card battler where you build the battlefield's land as you play", "Solo or multiplayer", "20+ hours of solo content", null, 2017, "Yes", "Online versus; online co-op for 2", "Needs an account with the maker", "smoc", "c", 20.0, "mi", "", 0, [],
+[], "", 0],
+["Firewatch", "Story & exploration", "A Wyoming fire lookout, a voice on the radio, a growing mystery", "Solo", "5 to 6 hours", null, 2016, "Yes", null, null, "s", "b", 5.5, "mi", "", 0, ["BAFTA Games Awards: Debut Game (2017)", "BAFTA Games Awards: Performer, Cissy Jones (2017)", "Game Developers Choice Awards: Best Debut (2017)", "Game Developers Choice Awards: Best Narrative (2017)", "Golden Joystick Awards: Best Indie Game (2016)", "Unity Awards: Best 3D Visual Experience (2016)", "National Academy of Video Game Trade Reviewers: Game, Original Adventure (2017)", "National Academy of Video Game Trade Reviewers: Writing in a Drama (2017)", "National Academy of Video Game Trade Reviewers: Performance in a Drama Lead, Rich Sommer (2017)"],
+[], "", 1],
+["Football Manager 2023", "Sports management", "Run a soccer club: sign players, set tactics and chase trophies", "Solo or multiplayer", "Open-ended", "Football Manager", 2022, "Yes", null, "No longer sold on Steam", "sm", "o", null, "mi", "Needs macOS 11 or later", 0, [],
+[], "", 1],
+["Football Manager 2024", "Sports management", "Run a football club: tactics, transfers and all the touchline stress", "Solo or multiplayer", "Open-ended", "Football Manager", 2023, "Yes", "Online or local network", "No longer sold on Steam", "smo", "o", null, "mi", "Needs macOS 11 or later", 0, ["Ukie Video Game Awards: Best UK PC Game (2024)"],
+[], "", 1],
+["Genesis Noir", "Story & exploration", "Jazzy cosmic noir where a love triangle leads you to the Big Bang", "Solo", "2 to 5 hours", null, 2021, "Yes", null, null, "s", "b", 3.5, "mi", "", 0, ["Independent Games Festival: Excellence in Visual Art (2021)", "Independent Games Festival: Excellence in Audio (2021)", "NYS Game Dev Challenge: Independent Developer, first place (2017)"],
+[], "", 1],
+["Gone Home", "Story & exploration", "Come home in 1995, find the house empty, and piece together why", "Solo", "About 2 hours", null, 2013, "Yes", null, null, "s", "a", 2.0, "mi", "", 0, ["BAFTA Games Awards: Debut Game (2014)", "Game Developers Choice Awards: Best Debut, for studio Fullbright (2014)"],
+[], "", 1],
+["Gorogoa", "Puzzle adventure", "Rearrange and combine gorgeous hand-drawn panels until they tell a story", "Solo", "1.5 to 3 hours", null, 2017, "Yes", null, null, "s", "a", 2.25, "mi", "", 0, ["BAFTA Games Awards: Debut Game (2018)", "Game Developers Choice Awards: Best Mobile Game (2018)", "Game Developers Choice Awards: Innovation Award (2018)", "Independent Games Festival: Excellence in Visual Art (2014)", "IndieCade: Visual Design Award (2012)", "Good Game Club: top prize (2013)"],
+[], "", 1],
+["Haven Moon", "Puzzle adventure", "Explore abandoned islands on a distant moon in this Myst-style mystery", "Solo", "About 5 to 10 hours", null, 2016, "Yes", null, null, "s", "b", 7.5, "mi", "", 0, [],
+[], "", 0],
+["Hillthorn", "Detective & deduction", "Wordless card-based hunt for a missing child in a secretive mountain town", "Solo", "About 2 hours", null, 2026, "Yes", null, "Two hours gets you one ending, and there are several", "s", "a", 2.0, "mi", "Needs macOS 12 or later", 0, [],
+[], "", 0],
+["In Other Waters", "Story & exploration", "Be the AI guiding a stranded xenobiologist through a beautiful alien ocean", "Solo", "About 6 hours", null, 2020, "Yes", null, null, "s", "b", 6.0, "mi", "", 0, [],
+[], "", 1],
+["The Jackbox Party Pack 3", "Party", "Five silly party games, with trivia, drawing and jokes", "Group", "Open-ended", "The Jackbox Party Pack", 2016, "Yes", "1 to 8 players, depending on the game", "Everyone joins from their own phone", "ml", "o", null, "mi", "", 0, [],
+[], "", 1],
+["Ken Follett's The Pillars of the Earth", "Story & exploration", "Three lives entwine as a medieval English town builds its cathedral", "Solo", "12 to 20 hours", null, 2017, "Yes", null, null, "s", "c", 16.0, "mi", "", 0, [],
+[], "", 1],
+["Landlord of the Woods", "Puzzle adventure", "Tiny hand-drawn tale about collecting rent from the residents of a forest", "Solo", "About 1 hour", null, 2021, "Yes", null, null, "s", "a", 1.0, "mi", "", 0, [],
+[], "", 1],
+["Layers of Fear", "Horror", "Psychological horror inside a painter's ever-shifting mansion", "Solo", "2 to 5 hours", "Layers of Fear", 2016, "Yes", null, "The 2016 original, not the 2023 remake", "s", "b", 3.5, "mi", "", 0, [],
+[], "", 1],
+["Leila", "Story & exploration", "Hand-animated journey through one woman's memories, told with small puzzles", "Solo", "4 to 5 hours", null, 2025, "Yes", null, null, "s", "b", 4.5, "mi", "", 0, [],
+[], "", 0],
+["The Lord of the Rings: Adventure Card Game", "Cards & deckbuilding", "Build a deck of Middle-earth heroes and quest against Sauron's forces", "Solo or multiplayer", "About 1 hour per scenario", "The Lord of the Rings", 2019, "Yes", "Online co-op for 2", null, "smoc", "r", null, "mi", "", 0, [],
+[], "", 1],
+["Mad Max", "Survival & action", "Roam the wasteland, brawl with bandits and build a monster car", "Solo", "15 to 20 hours or more", "Mad Max (films)", 2015, "Yes", null, null, "s", "c", 17.5, "mi", "", 0, [],
+[], "", 1],
+["Mask of the Rose", "Story & exploration", "Flirt and sleuth through a London that has fallen underground", "Solo", "3 to 4 hours", "Fallen London", 2023, "Yes", null, "That is one run; it is built for replays", "s", "b", 3.5, "mi", "", 0, [],
+[], "", 1],
+["The Mr. Rabbit Magic Show", "Puzzle adventure", "Short, sinister magic show marking ten years of Rusty Lake", "Solo", "About 2 hours", "Rusty Lake", 2025, "Yes", null, "Free", "s", "a", 2.0, "mi", "", 0, [],
+[], "", 1],
+["Myst III: Exile", "Puzzle adventure", "Step through linking books into strange new worlds full of intricate puzzles", "Solo", "About 10 hours", "Myst", 2001, "Yes", null, null, "s", "b", 10.0, "mi", "", 0, [],
+[], "", 1],
+["Myst IV: Revelation", "Puzzle adventure", "Explore lush, living worlds as two old Myst villains stir up trouble", "Solo", "About 20 hours", "Myst", 2004, "Yes", null, "Another review says 35 to 45 hours", "s", "c", 20.0, "mi", "Needs macOS 13 or later", 0, [],
+[], "", 1],
+["Myst V: End of Ages", "Puzzle adventure", "The Myst saga's finale, with a shattered empire's fate in your hands", "Solo", "About 12 hours", "Myst", 2005, "Yes", null, null, "s", "c", 12.0, "mi", "Needs macOS 13 or later", 0, [],
+[], "", 1],
+["Myst: Masterpiece Edition", "Puzzle adventure", "The classic point-and-click island mystery, in a remastered edition", "Solo", "4 to 8 hours", "Myst", 1999, "Yes", null, "A touched-up version of the 1993 original", "s", "b", 6.0, "mi", "", 0, [],
+[], "Original Myst won Codie Awards: Best Adventure/Fantasy Role-Playing Game (1994)", 1],
+["No One Lives Under the Lighthouse", "Horror", "Take over a vanished lighthouse keeper's duties in slow-burning retro horror", "Solo", "1 to 2 hours", null, 2020, "Yes", null, null, "s", "a", 1.5, "mi", "", 0, [],
+[], "", 0],
+["Northgard", "Strategy", "Lead a Viking clan as it settles, feeds itself and fights in real time", "Solo or multiplayer", "About 28 hours for the campaign", null, 2018, "Yes", "Online co-op and online versus", null, "smoc", "c", 28.0, "mi", "", 0, [],
+[], "", 1],
+["Obduction", "Puzzle adventure", "Stranded on a broken alien landscape, puzzle your way home; from Myst's makers", "Solo", "About 10 hours", null, 2016, "Yes", null, "Another reviewer took about 16 hours", "s", "b", 10.0, "mi", "", 0, [],
+[], "", 1],
+["Oceans", "Board game", "Evolve sea creatures to survive the deep in a digital board game", "Solo or multiplayer", "15 to 20 minutes per solo game", null, 2022, "Yes", "Online and same computer versus", "Unlimited online play needs a paid upgrade", "smol", "r", null, "mi", "", 0, [],
+[], "", 1],
+["Old World", "Strategy", "Build an ancient empire while managing heirs, rivals and court drama", "Solo or multiplayer", "Open-ended", null, 2021, "Yes", "Online or same computer, co-op and versus", null, "smolc", "o", null, "mi", "Needs macOS 12 or later; AMD Radeon Macs not supported", 0, ["NYX Game Awards: Grand Winner, PC Game - Strategy Game (2021)", "NYX Game Awards: Gold Winner, PC Game - Best Game Design (2021)"],
+[], "", 1],
+["Out of the Park Baseball 22", "Sports management", "Run a baseball franchise, from minor-league prospects to major-league pennant races", "Solo or multiplayer", "Open-ended", "Out of the Park Baseball", 2021, "Yes", "Online versus", "No longer sold on Steam", "smo", "o", null, "mi", "", 0, [],
+[], "", 1],
+["The Passenger", "Horror", "Text-only cosmic horror: you're a monster hiding in a human life", "Solo", null, null, 2022, "Yes", null, "A 380,000-word choose-your-path novel", "s", "", null, "mi", "", 0, [],
+[], "", 1],
+["The Past Within", "Co-op puzzle", "Two players, one in the past and one in the future, solve linked puzzles", "Co-op only", "About 2 hours", "Rusty Lake", 2022, "Yes", "Online co-op for 2, across platforms", "Each player needs their own copy and a way to talk", "moc", "a", 2.0, "mi", "", 0, [],
+[], "", 1],
+["The Pirate: Caribbean Hunt", "Survival & action", "Captain a pirate fleet, raiding, trading and battling across the Caribbean", "Solo or multiplayer", "Open-ended", null, 2016, "Yes", "Online versus and co-op", "Free", "smoc", "o", null, "mi", "", 0, [],
+[], "", 1],
+["Plague Inc: Evolved", "Strategy", "Evolve a disease and try to outpace the world's scramble for a cure", "Solo or multiplayer", "Open-ended", "Plague Inc.", 2016, "Yes", "Online co-op and online versus", null, "smoc", "o", null, "mi", "One player with an M4 Mac reports a loading screen that never finishes", 1, [],
+[], "Original mobile Plague Inc. won Pocket Gamer Awards: Overall Game of the Year (2013)", 1],
+["Prose & Codes", "Puzzle", "Crack substitution ciphers to reveal over 400 passages from classic literature", "Solo", null, null, 2022, "Yes", null, null, "s", "", null, "mi", "", 0, [],
+[], "", 1],
+["Quern: Undying Thoughts", "Puzzle adventure", "A portal shuts behind you on a mysterious island full of intricate puzzles", "Solo", "8 to 9 hours", null, 2016, "Yes", null, null, "s", "b", 8.5, "mi", "Steam may wrongly warn that it is incompatible", 0, [],
+[], "", 1],
+["realMyst: Masterpiece Edition", "Puzzle adventure", "Myst rebuilt in real-time 3D, so you can roam the island freely", "Solo", "8 to 10 hours", "Myst", 2014, "Yes", null, "The walk-around 3D remake of Myst", "s", "b", 9.0, "mi", "Steam may wrongly warn that it is 32-bit", 0, [],
+[], "Original Myst won Codie Awards: Best Adventure/Fantasy Role-Playing Game (1994)", 1],
+["Rebel Inc: Escalation", "Strategy", "Stabilize a war-torn region by balancing civilian needs against an insurgency", "Solo or multiplayer", "Open-ended", "Rebel Inc.", 2021, "Yes", "Online co-op and online versus", "From the makers of Plague Inc.", "smoc", "o", null, "mi", "Needs macOS 12 or later", 0, [],
+[], "", 0],
+["Relik", "Puzzle", "Race an opponent to solve classic puzzles in head-to-head duels", "Solo or multiplayer", null, null, 2017, "Yes", "Online versus", "Free; unfinished, with no updates in over 5 years", "smo", "", null, "mi", "", 0, [],
+[], "", 0],
+["Resonance of the Ocean", "Puzzle adventure", "Build instruments from washed-up finds and answer echoes across the sea", "Solo", "10 to 30 minutes", null, 2022, "Yes", null, "Free", "s", "a", 0.3333333333333333, "mi", "", 0, [],
+[], "", 0],
+["Return of the Obra Dinn", "Detective & deduction", "Work out the fate of everyone aboard a ghost ship in 1807", "Solo", "10 to 12 hours", null, 2018, "Yes", null, "Times vary a lot; the developer said 6 to 40 hours", "s", "c", 11.0, "mi", "", 0, ["BAFTA Games Awards: Artistic Achievement (2019)", "BAFTA Games Awards: Game Design (2019)", "Independent Games Festival: Seumas McNally Grand Prize (2019)", "Independent Games Festival: Excellence in Narrative (2019)", "Game Developers Choice Awards: Best Narrative (2019)", "The Game Awards: Best Art Direction (2018)", "Peabody Awards: Facebook Futures of Media Award, Video Game (2018)"],
+[], "", 1],
+["Riven: The Sequel to Myst", "Puzzle adventure", "Myst's celebrated sequel: explore a strange world and puzzle out its secrets", "Solo", "About 14 hours", "Myst", 1997, "Yes", null, "The 1997 original, not the 2024 remake", "s", "c", 14.0, "mi", "", 0, ["Interactive Achievement Awards: Outstanding Achievement in Art/Graphics (1998)"],
+[], "", 1],
+["Roguebook", "Cards & deckbuilding", "Two heroes battle through a magical book, building a deck as they go", "Solo", "About 20 hours", "Faeria", 2021, "Yes", null, null, "s", "c", 20.0, "mi", "", 0, ["Belgian Game Awards: Most Anticipated Release (2021)", "NYX Game Awards: Grand Winner, PC Game - Indie (2022)"],
+[], "", 1],
+["The Roottrees are Dead", "Detective & deduction", "Untangle a rich family's tree using the 1998 internet", "Solo", "7 to 8 hours, about double with the second case", null, 2025, "Yes", null, null, "s", "b", 7.5, "mi", "", 0, [],
+[], "", 1],
+["Rusty Lake Hotel", "Puzzle adventure", "Look after hotel guests over five increasingly unsettling dinners", "Solo", "About 3 hours", "Rusty Lake", 2015, "Yes", null, null, "s", "a", 3.0, "mi", "", 0, [],
+[], "", 1],
+["Rusty Lake Paradise", "Puzzle adventure", "Uncover a family's secrets on an island cursed by the ten plagues", "Solo", "3 to 4 hours", "Rusty Lake", 2018, "Yes", null, null, "s", "b", 3.5, "mi", "", 0, [],
+[], "", 1],
+["Rusty Lake: Roots", "Puzzle adventure", "Grow a deeply creepy family tree, one surreal puzzle at a time", "Solo", "About 4 hours", "Rusty Lake", 2016, "Yes", null, null, "s", "b", 4.0, "mi", "", 0, ["Indie Prize Tel Aviv, Casual Connect: Best Narrative (2016)"],
+[], "", 1],
+["Samsara Room", "Puzzle adventure", "Wake in a strange room and find a surreal way out", "Solo", "1 to 2 hours", "Rusty Lake", 2020, "Yes", null, "Free; a remake of the game that came before Rusty Lake", "s", "a", 1.5, "mi", "Some players report crashes; the makers pinned a fix in its Steam forum", 1, [],
+[], "", 1],
+["Scythe: Digital Edition", "Board game", "Rival factions and giant mechs vie for power in an alternate 1920s Europe", "Solo or multiplayer", "About 20 minutes per game", null, 2018, "Yes", "Online and same computer versus, up to 5", null, "smol", "r", null, "mi", "", 0, [],
+["Golden Geek Awards: Board Game of the Year (2016)", "Golden Geek Awards: Strategy Game (2016)", "Golden Geek Awards: Artwork & Presentation (2016)", "Golden Geek Awards: Solo Game (2016)", "Origins Awards: Game of the Year (2017)", "Origins Awards: Board Game of the Year (2017)"], "", 1],
+["Servant of the Lake", "Puzzle adventure", "Serve the Vanderboom household, solving eerie puzzles and unearthing alchemical secrets", "Solo", "3 to 5 hours", "Rusty Lake", 2026, "Yes", null, null, "s", "b", 4.0, "mi", "", 0, [],
+[], "", 1],
+["Shroom and Gloom", "Cards & deckbuilding", "First-person dungeon crawl with two decks and a lot of angry mushrooms", "Solo", "Open-ended", null, 2026, "Yes", null, "Still in early access", "s", "o", null, "mi", "", 0, [],
+[], "", 0],
+["Sid Meier's Civilization V", "Strategy", "Take a people from the dawn of man to the space age", "Solo or multiplayer", "Open-ended", "Civilization", 2010, "Yes", "Online versus and co-op", null, "smoc", "o", null, "mi", "", 0, ["BAFTA Games Awards: Strategy (2011)"],
+[], "", 1],
+["Sid Meier's Civilization VI", "Strategy", "Guide a civilization through history, one more turn at a time", "Solo or multiplayer", "Open-ended", "Civilization", 2016, "Yes", "Online, local network and same computer versus", null, "smol", "o", null, "mi", "", 0, ["The Game Awards: Best Strategy Game (2016)", "D.I.C.E. Awards: Strategy/Simulation Game of the Year (2017)", "Game Critics Awards: Best PC Game (2016)", "Game Critics Awards: Best Strategy Game (2016)"],
+[], "", 1],
+["Silence", "Puzzle adventure", "Painterly quest to find a lost sister in a world between life and death", "Solo", "5 to 7 hours", "The Whispered World", 2016, "Yes", null, null, "s", "b", 6.0, "mi", "Apple silicon Macs need Rosetta 2 installed", 0, [],
+[], "", 1],
+["SimCity 4", "City building", "Zone, build and budget a sprawling city, then keep its residents happy", "Solo", "Open-ended", "SimCity", 2003, "Yes", null, null, "s", "o", null, "mi", "", 0, [],
+[], "", 1],
+["Slay the Spire", "Cards & deckbuilding", "Build a deck as you climb, fight odd creatures and collect relics", "Solo", "Up to about 1 hour per run", "Slay the Spire", 2019, "Yes", null, "Endlessly replayable; a run to the true ending takes about 1.5 hours", "s", "r", null, "mi", "", 0, [],
+[], "", 1],
+["Slay the Spire II", "Cards & deckbuilding", "Build a deck, collect relics and climb the Spire again, now with friends", "Solo or multiplayer", "Open-ended", "Slay the Spire", 2026, "Yes", "Online co-op up to 4", "Still in early access", "smoc", "o", null, "mi", "", 0, [],
+[], "", 1],
+["Slots & Daggers", "Cards & deckbuilding", "Retro mini-roguelike fought by spinning a slot machine", "Solo", "4 to 8 hours", null, 2025, "Yes", null, null, "s", "b", 6.0, "mi", "Needs macOS 13 (Ventura) or later", 0, [],
+[], "", 1],
+["Small World", "Board game", "Send quirky fantasy races out to conquer a crowded map", "Solo or multiplayer", "10 to 30 minutes per game", null, 2013, "Yes", "Online, local network and same computer versus, up to 5", null, "smol", "r", null, "mi", "", 0, [],
+["Festival International des Jeux, Cannes (As d'Or): Jury Prize (2010)", "Dice Tower Awards: Game of the Year (2009)", "Dice Tower Awards: Best Family Game (2009)", "Dice Tower Awards: Best Game Artwork (2009)", "Gra Roku: Game of the Year (2013)"], "The iPad version won Pocket Gamer Awards: Best Strategy/Simulation Game, iPad (2011)", 1],
+["Spiritfarer: Farewell Edition", "Simulation & management", "Ferry spirits to the afterlife, building up your boat and caring for them", "Solo or multiplayer", "About 30 hours", null, 2020, "Yes", "Optional shared-screen co-op; second player is Daffodil the cat", "A second player can join as the cat", "smlc", "c", 30.0, "mi", "", 0, [],
+[], "The original release won Canadian Game Awards 2021: Best Indie Game, Best Art Direction, Best Score / Soundtrack", 1],
+["Stellaris", "Strategy", "Explore a galaxy, meet alien civilizations and grow your own space empire", "Solo or multiplayer", "Open-ended", null, 2016, "Yes", "Online and local network, co-op and versus", null, "smoc", "o", null, "mi", "Needs macOS 13 (Ventura) or later", 0, [],
+[], "", 1],
+["Storyteller", "Puzzle adventure", "Arrange characters and scenes in comic panels to make each story come true", "Solo", "2 to 3 hours", null, 2023, "Yes", null, null, "s", "a", 2.5, "mi", "", 0, ["Independent Games Festival: Nuovo Award (2012)"],
+[], "Won as an early prototype, before the 2023 release", 1],
+["Strange Antiquities", "Detective & deduction", "Run an occult curio shop, identifying odd artifacts for troubled townsfolk", "Solo", "About 12 hours", "Strange Horticulture", 2025, "Yes", null, "Sequel to Strange Horticulture", "s", "c", 12.0, "mi", "", 0, [],
+[], "", 1],
+["Strange Horticulture", "Detective & deduction", "Run an occult plant shop, identify odd specimens and unravel a dark mystery", "Solo", "5 to 6 hours", "Strange Horticulture", 2022, "Yes", null, null, "s", "b", 5.5, "mi", "", 0, [],
+[], "", 1],
+["Sunless Sea", "RPG", "Captain a steamship across a dark underground ocean, trying to stay sane", "Solo", "40 to 50 hours", "Fallen London", 2015, "Yes", null, "Length is one player's estimate", "s", "c", 45.0, "mi", "On notched MacBooks, turn on \"Scale to fit below built-in camera\"", 0, ["XYZZY Awards: Best Setting (2015)"],
+[], "", 1],
+["Tabletop Simulator", "Board game", "A virtual table for any board game, and yes, you can flip it", "Solo or multiplayer", "Open-ended", null, 2015, "Yes", "Online or same computer, up to 10", null, "smol", "o", null, "mi", "Needs macOS 12 (Monterey) or later", 0, [],
+[], "", 1],
+["Technotopia", "City building", "Play an AI building an art deco city from cards while factions squabble", "Solo", "About 1.5 hours", null, 2024, "Yes", null, "One player's time for the main story; another spent 14 hours", "s", "a", 1.5, "m", "Steam asks for an M1 Mac or newer", 0, [],
+[], "", 1],
+["Terra Nil", "City building", "A city builder in reverse: revive a wasteland, then leave no trace", "Solo", "6 to 8 hours", null, 2023, "Yes", null, null, "s", "b", 7.0, "m", "Steam asks for an M1 Mac or newer", 0, [],
+[], "", 1],
+["Terraforming Mars", "Board game", "Rival corporations race to give Mars heat, air and oceans", "Solo or multiplayer", "About 40 minutes per game", null, 2018, "Yes", "Online and same computer versus, up to 5", null, "smol", "r", null, "mi", "", 0, [],
+["As d'Or: Expert Game (2018)", "Deutscher Spiele Preis: Best Family/Adult Game (2017)"], "", 1],
+["Ticket to Ride", "Board game", "Claim railway routes and link far-flung cities before your rivals block you", "Solo or multiplayer", "Open-ended", "Ticket to Ride", 2012, "Yes", "Same computer and local network versus; online play has been discontinued", "The older digital edition, no longer sold; online play has ended", "sml", "o", null, "mi", "", 0, [],
+["Spiel des Jahres: Game of the Year (2004)", "Origins Awards: Best Board Game (2004)", "Diana Jones Award: Excellence in Gaming (2005)", "As d'Or (France): Game of the Year (2005)", "Japan Boardgame Prize: Best Advanced Game (2004)"], "iPad version won Guldbrikken (Denmark): Digital Game of the Year (2011)", 1],
+["Timberborn", "City building", "Humans are gone, so beavers build cities, dam rivers and survive droughts", "Solo", "Open-ended", null, 2026, "Yes", null, "Full release in 2026, after early access from 2021", "s", "o", null, "m", "Steam asks for an M1 Mac or newer", 0, [],
+[], "", 1],
+["To the Moon", "Story & exploration", "Two doctors travel a dying man's memories to grant his last wish", "Solo", "About 4 hours", "To the Moon", 2011, "Yes", null, null, "s", "b", 4.0, "mi", "", 0, [],
+[], "", 1],
+["Underground Blossom", "Puzzle adventure", "Ride the metro through Laura Vanderboom's life, one puzzling station at a time", "Solo", "About 2 hours", "Rusty Lake", 2023, "Yes", null, null, "s", "a", 2.0, "mi", "", 0, [],
+[], "", 1],
+["Undertale", "RPG", "Fall into a monster world where you can befriend enemies instead of fighting", "Solo", "6 to 8 hours", null, 2015, "Yes", null, null, "s", "b", 7.0, "mi", "", 0, ["Independent Games Festival: Audience Award (2016)", "SXSW Gaming Awards: Matthew Crump Cultural Innovation Award (2016)", "SXSW Gaming Awards: Most Fulfilling Crowdfunded Game (2016)", "Japan Game Awards: Award for Excellence (2018)"],
+[], "", 1],
+["Universe for Sale", "Story & exploration", "Meet a woman who makes universes in a shantytown above Jupiter", "Solo", "4 to 7 hours", null, 2023, "Yes", null, "Reviews disagree on length", "s", "b", 5.5, "mi", "", 0, ["BIG Festival: Best Art (2023)", "Italian Video Game Awards: Outstanding Art (2024)", "Overcome Film Festival: Best Game Narrative (2023)"],
+[], "", 1],
+["Uru: Complete Chronicles", "Puzzle adventure", "Explore surreal worlds in this Myst spin-off, bundled with both expansions", "Solo", "About 16 hours, or 34 with both expansions", "Myst", 2004, "Intel Macs only", null, null, "s", "c", 16.0, "i", "Not supported on M-series Macs; needs macOS 13 or later", 0, [],
+[], "Uru: Ages Beyond Myst won Game Audio Network Guild: Best Original Vocal Song, Choral (2004)", 1],
+["Verne: The Shape of Fantasy", "Puzzle adventure", "Play Jules Verne himself, hunting Atlantis's secret in a world he imagined", "Solo", "3 to 6 hours", null, 2023, "Yes", null, "Reviews disagree on length", "s", "b", 4.5, "mi", "", 0, [],
+[], "", 1],
+["Virtual Cottage", "Focus timer", "A cozy lo-fi room that keeps you company while you get things done", "Solo", "Open-ended", "Virtual Cottage", 2020, "Yes", null, "More a focus timer than a game; free", "s", "o", null, "mi", "", 0, [],
+[], "", 1],
+["We Were Here", "Co-op puzzle", "Two friends, split up in a castle, solve puzzles by walkie-talkie", "Co-op only", "About 2 hours", "We Were Here", 2017, "Yes", "Online co-op for 2", "Free; each player needs a computer and a microphone", "moc", "a", 2.0, "mi", "", 0, ["Indigo showcase (Netherlands): Best Indie Game Award (2017)"],
+[], "", 1],
+["What Never Was", "Puzzle adventure", "Clear out your late grandfather's attic and discover it hides something odd", "Solo", "20 to 30 minutes", null, 2019, "Yes", null, "Free", "s", "a", 0.41666666666666663, "mi", "", 0, [],
+[], "", 1],
+["When the Past Was Around", "Puzzle adventure", "A hand-drawn point-and-click about love, moving on and letting go", "Solo", "Under 2 hours", null, 2020, "Yes", null, null, "s", "a", 2.0, "mi", "", 0, ["Indie Arena Booth Awards (gamescom): Best Game (2020)", "SEA Game Awards: Best Visual Art (2019)"],
+[], "", 1],
+["The White Door", "Puzzle adventure", "Piece together a forgetful patient's memories through split-screen puzzles in a strange clinic", "Solo", "About 2 hours", "Rusty Lake", 2020, "Yes", null, null, "s", "a", 2.0, "mi", "", 0, ["Dutch Game Awards: Best Commercial Achievement (2021)"],
+[], "", 1],
+["Wildermyth", "RPG", "Storybook heroes fight, make hard choices and grow old across generated legends", "Solo or multiplayer", "5 to 10 hours per campaign", null, 2021, "Yes", "Online and local network co-op up to 5", null, "smoc", "b", 7.5, "mi", "The makers warn it may run slowly on M-series Macs", 1, ["DreamHack Dallas Indie Playground: Best Strat/Sim (2019)"],
+[], "", 1],
+["Wingspan", "Board game", "Attract beautiful birds to your wildlife preserve in this soothing card-driven strategy game", "Solo or multiplayer", "About 20 minutes per game", null, 2020, "Yes", "Online and same computer, versus or co-op, up to 5", null, "smolc", "r", null, "mi", "", 0, [],
+["Spiel des Jahres: Kennerspiel des Jahres (2019)", "Deutscher Spiele Preis: Game of the Year (2019)", "Golden Geek: Board Game of the Year and six other categories (2019)", "American Tabletop Awards: Strategy Game of the Year (2020)"], "", 1],
+["The Witness", "Puzzle adventure", "Wander a gorgeous, silent island packed with over 500 puzzles", "Solo", "25 to 40 hours", null, 2016, "Yes", null, "Length is the developer's estimate from before release", "s", "c", 32.5, "mi", "", 0, [],
+[], "", 1],
+["Wytchwood", "Story & exploration", "Be a forest witch, brewing spells and judging folktale oddballs", "Solo", "8 to 15 hours", null, 2021, "Yes", null, null, "s", "c", 11.5, "mi", "", 0, ["Ubisoft Indie Series: Grand Prize (2018)"],
+[], "", 1],
+["Nancy Drew: Alibi in Ashes", "Detective & deduction", "A fire tears through Nancy's own hometown, and the intrigue is thick with smoke", "Solo", "About 6 hours", "Nancy Drew", 2011, "Yes", null, null, "s", "b", 6.0, "o", "Needs macOS 10.13 High Sierra or older", 0, ["Parents' Choice Awards: Silver Award (2012)"],
+[], "", 1],
+["Nancy Drew: Curse of Blackmoor Manor", "Detective & deduction", "A sick newlywed, a gloomy English manor and a family curse to unpick", "Solo", "20 to 25 hours", "Nancy Drew", 2004, "No", null, null, "s", "c", 22.5, "w", "", 0, ["Parents' Choice Awards: Gold Award (2004)", "iParenting Media Awards: Great Holiday Award (2004)"],
+[], "", 1],
+["Nancy Drew: Ghost Dogs of Moon Lake", "Detective & deduction", "Phantom hounds circle a remote lakeside cabin, and you are stuck inside", "Solo", "About 8 hours", "Nancy Drew", 2002, "No", null, null, "s", "b", 8.0, "w", "", 0, ["Parents' Choice Awards: Gold Award"],
+[], "The Parents’ Choice award has no year on the maker’s list", 1],
+["Nancy Drew: Ghost of Thornton Hall", "Detective & deduction", "A bride-to-be vanishes from her family's abandoned, haunted estate", "Solo", "About 7 hours", "Nancy Drew", 2013, "Yes", null, null, "s", "b", 7.0, "o", "Needs macOS 10.13 High Sierra or older", 0, ["Parents' Choice Awards: Gold Award (2013)"],
+[], "", 1],
+["Nancy Drew: Legend of the Crystal Skull", "Detective & deduction", "Hunt a missing crystal skull through a creepy New Orleans manor", "Solo", "About 8 hours", "Nancy Drew", 2007, "No", null, null, "s", "b", 8.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2007)"],
+[], "", 1],
+["Nancy Drew: Message in a Haunted Mansion", "Detective & deduction", "Restore a San Francisco Victorian while spirits, or greed, get in the way", "Solo", "About 8 hours", "Nancy Drew", 2000, "No", null, null, "s", "b", 8.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2001)", "Parent's Guide to Children's Media: Outstanding Achievement in Computer Programs (2001)"],
+[], "", 1],
+["Nancy Drew: Shadow at the Water's Edge", "Detective & deduction", "A vengeful ghost is emptying a traditional Japanese inn of its guests", "Solo", null, "Nancy Drew", 2010, "Yes", null, null, "s", "", null, "o", "Needs macOS 10.13 High Sierra or older", 0, ["Parents' Choice Awards: Gold Award (2011)"],
+[], "", 1],
+["Nancy Drew: The Final Scene", "Detective & deduction", "Find a kidnapped friend in an old theater before demolition in three days", "Solo", "About 8 hours", "Nancy Drew", 2001, "No", null, null, "s", "b", 8.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2002)"],
+[], "", 1],
+["Nancy Drew: The Haunting of Castle Malloy", "Detective & deduction", "The groom has vanished from an Irish castle wedding; blame the banshee", "Solo", "A few hours", "Nancy Drew", 2008, "No", null, null, "s", "a", 3, "w", "", 0, ["Parents' Choice Awards: Gold Award (2009)"],
+[], "", 1],
+["Nancy Drew: The Silent Spy", "Detective & deduction", "Stop a sleeper cell's toxic plot and learn how Nancy's spy mother died", "Solo", null, "Nancy Drew", 2013, "Yes", null, null, "s", "", null, "o", "Needs macOS 10.13 High Sierra or older", 0, ["Parents' Choice Awards: Gold Award (2014)"],
+[], "", 1],
+["Nancy Drew: Last Train to Blue Moon Canyon", "Detective & deduction", "Ride a haunted train west with the Hardy Boys after a lost mine", "Solo", "About 10 hours", "Nancy Drew", 2005, "No", null, null, "s", "b", 10.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2005)", "iParenting Media Awards: Best Software (2005)"],
+[], "", 1],
+["Nancy Drew: Secret of the Old Clock", "Detective & deduction", "It's 1930, and an explosion rocks the Lilac Inn; a millionaire's will may help", "Solo", null, "Nancy Drew", 2005, "No", null, null, "s", "", null, "w", "", 0, ["Parents' Choice Awards: Gold Award (2005)"],
+[], "", 1],
+["Nancy Drew: Secrets Can Kill Remastered", "Detective & deduction", "There's been a murder at the local school, and Nancy is on the case", "Solo", "About 2 hours", "Nancy Drew", 2010, "Yes", null, "Remake of the 1998 game that started the series", "s", "a", 2.0, "o", "Needs a macOS older than 10.14 Mojave", 0, ["Parents' Choice Awards: Gold Award (2011)"],
+[], "", 1],
+["Nancy Drew: Treasure in the Royal Tower", "Detective & deduction", "Snowed in at a ski castle hiding Marie Antoinette's secret", "Solo", "About 8 hours", "Nancy Drew", 2001, "No", null, null, "s", "b", 8.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2001)", "Parent's Guide to Children's Media: Outstanding Achievement in Computer Programs (2001)"],
+[], "", 1],
+["Nancy Drew: Warnings at Waverly Academy", "Detective & deduction", "Threatening notes haunt an elite girls' boarding school; you're the new student", "Solo", "12 to 18 hours", "Nancy Drew", 2009, "No", null, null, "s", "c", 15.0, "w", "", 0, ["Parents' Choice Awards: Gold Award (2010)"],
+[], "", 1],
+["Cypher", "Puzzle", "Wander a silent museum and crack its codes, from simple ciphers to fiendish ones", "Solo", null, null, 2018, "No", null, null, "s", "", null, "w", "", 0, [],
+[], "", 1],
+["Portal", "Puzzle", "Bend space with a portal gun while a sly computer promises you cake", "Solo", "3 to 4 hours", "Portal", 2007, "No", null, null, "s", "b", 3.5, "w", "Its old Mac version was dropped in 2024", 0, ["Game Developers Choice Awards: Game of the Year (2008)", "Game Developers Choice Awards: Innovation Award (2008)", "Game Developers Choice Awards: Best Game Design (2008)", "Interactive Achievement Awards: Outstanding Achievement in Game Design (2008)", "Interactive Achievement Awards: Outstanding Achievement in Gameplay Engineering (2008)", "Interactive Achievement Awards: Outstanding Character Performance, GLaDOS (2008)"],
+[], "", 1],
+["Chants of Sennaar", "Puzzle adventure", "Climb a great tower by deciphering the languages of its divided peoples", "Solo", "About 10 hours", null, 2023, "No", null, null, "s", "b", 10.0, "w", "", 0, ["Pégases: Best Video Game (2024)", "Pégases: Best Independent Video Game (2024)", "Pégases: Best Game Design (2024)", "New York Game Awards: Off Broadway Award for Best Indie Game (2024)", "gamescom latam awards: Game of the Year (2024)"],
+[], "", 1],
+["Planet of Lana", "Puzzle adventure", "A girl and her catlike companion cross a painted world invaded by machines", "Solo", "5 to 6 hours", "Planet of Lana", 2023, "No", null, null, "s", "b", 5.5, "w", "", 0, [],
+[], "", 1],
+["Spirit of the North", "Story & exploration", "Roam wild Icelandic landscapes as a fox guided by a guardian spirit", "Solo", "5 to 10 hours", "Spirit of the North", 2019, "No", null, null, "s", "b", 7.5, "w", "", 0, [],
+[], "", 1],
+["Titan Station", "Story & exploration", "Take a job on a retro space station and uncover its secrets", "Solo", "3 to 4 hours", null, 2022, "No", null, "VR headset is optional", "s", "b", 3.5, "w", "", 0, [],
+[], "", 1],
+["Call of the Sea", "Puzzle adventure", "Follow a missing husband's trail across a strange and gorgeous 1930s island", "Solo", "5 to 6 hours", null, 2020, "No", null, null, "s", "b", 5.5, "w", "", 0, ["NYX Game Awards: Grand Winner, Microsoft Xbox Game - Best Storytelling (2021)"],
+[], "", 1],
+["Scorn", "Horror", "Solve grisly puzzles in a nightmare world built of flesh and bone", "Solo", "6 to 8 hours", null, 2022, "No", null, "Very graphic gore and body horror", "s", "b", 7.0, "w", "", 0, [],
+[], "", 1],
+["The Sims 4", "Simulation & management", "Create people, build their homes, and steer or sabotage their lives", "Solo", "Open-ended", "The Sims", 2014, "No", null, "Free base game; needs an EA account", "s", "o", null, "w", "EA has a Mac version in its own app, but packs bought on Steam reportedly don’t carry over", 0, ["The Steam Awards: Sit Back and Relax Award (2020)"],
+[], "", 1],
+["Spore", "Simulation & management", "Raise a wriggling cell into a creature, a tribe, and a space empire", "Solo", "Open-ended", null, 2008, "No", null, "Needs online activation", "s", "o", null, "w", "EA’s separate Mac version is too old to open on a current Mac", 0, ["BAFTA Games Awards: Technical Achievement (2009)", "Interactive Achievement Awards: Outstanding Achievement in Gameplay Engineering (2009)"],
+[], "", 1],
+["XenoShyft", "Cards & deckbuilding", "Build a deck of troops together and hold the base against alien swarms", "Solo or multiplayer", "Open-ended", null, 2016, "Yes", "Online and same computer co-op, up to 4", null, "smolc", "o", null, "uo", "Steam asks for Mac OS X 10.7, from 2011", 0, [],
+[], "", 1],
+["Victoria II", "Strategy", "Guide a nation through industry, politics, and empire in the 1800s", "Solo or multiplayer", "Open-ended", "Victoria", 2010, "No", "Online, up to 32 players", null, "smo", "o", null, "w", "", 0, [],
+[], "", 1],
+["Spellweaver", "Cards & deckbuilding", "Duel with heroes, spells, and creatures where speed matters as much as strength", "Solo or multiplayer", "Open-ended", null, 2016, "No", "Online versus", "Free; needs its servers, and players report connection trouble", "smo", "o", null, "w", "", 0, [],
+[], "", 1],
+["Ortus Regni", "Cards & deckbuilding", "Scheme as a feuding Anglo-Saxon earl while Vikings circle your castles", "Solo or multiplayer", "Open-ended", null, 2016, "Yes", "Online, across platforms", "Free to play", "smo", "o", null, "uo", "Steam asks for Mac OS X 10.8, and the last update was in 2016", 0, [],
+[], "", 1],
+["OneShot", "Puzzle adventure", "Guide a lost child carrying the sun through a world that knows you’re there", "Solo", "About 4 hours", null, 2016, "Yes", null, null, "s", "b", 4.0, "uo", "Steam's Mac-only view leaves it out, so it is probably too old", 0, [],
+[], "", 1],
+["Sid Meier's Civilization III Complete", "Strategy", "Build an empire from the Stone Age to space, with both expansions included", "Solo or multiplayer", "Open-ended", "Civilization", 2001, "No", "Local network; online play ended in 2014", null, "smo", "o", null, "w", "", 0, [],
+[], "The original 2001 game won Interactive Achievement Awards: PC Strategy (2002)", 1],
+["Sid Meier's Civilization IV", "Strategy", "Lead a people across history with religion, great people and a famous theme song", "Solo or multiplayer", "Open-ended", "Civilization", 2005, "Yes", "Online and local network versus", "Steam shows it twice, as two versions", "smo", "o", null, "o", "It is 32-bit, so it needs macOS 10.14 or older", 0, ["Interactive Achievement Awards: Strategy Game of the Year (2006)"],
+[], "Its theme song, Baba Yetu, later won a Grammy", 1],
+["Civilization IV: Warlords", "Strategy", "Expansion that adds vassal states, great generals and war-heavy scenarios", "Solo or multiplayer", "Open-ended", "Civilization", 2006, "Yes", "Online and local network versus", "Expansion, needs Civilization IV; Steam shows it twice", "smo", "o", null, "o", "It is 32-bit, so it needs macOS 10.14 or older", 0, [],
+[], "", 1],
+["Civilization IV: Beyond the Sword", "Strategy", "Big expansion with corporations, spies and richer late-game space races", "Solo or multiplayer", "Open-ended", "Civilization", 2007, "Yes", "Online and local network versus", "Expansion, needs Civilization IV; Steam shows it twice", "smo", "o", null, "o", "It is 32-bit, so it needs macOS 10.14 or older", 0, [],
+[], "", 1],
+["Sid Meier's Civilization IV: Colonization", "Strategy", "Settle the New World, trade with the old one, then fight for independence", "Solo or multiplayer", "Open-ended", "Civilization", 2008, "Yes", "Online, by email, local network and same computer versus", "Plays without Civilization IV", "smol", "o", null, "o", "It is 32-bit, so it needs macOS 10.14 or older", 0, [],
+[], "", 1],
+["LEGO Star Wars: The Complete Saga", "Survival & action", "Smash bricks through all six original films, alone or with a friend", "Solo or multiplayer", null, "LEGO Star Wars", 2007, "No", "Same computer co-op for 2", null, "smlc", "", null, "w", "An older Mac version was sold, but Steam no longer lists it", 0, [],
+[], "", 1],
+["Duelyst", "Cards & deckbuilding", "Fast card duels fought with pixel-art armies on a small battlefield", "Solo or multiplayer", null, null, 2016, "No", "Online versus", "Servers closed on February 27, 2020", "smo", "", null, "x", "", 0, [],
+[], "", 1]], "series": [["Civilization", 7],
+["Fallen London", 2],
+["Football Manager", 2],
+["Myst", 7],
+["Nancy Drew", 15],
+["Rusty Lake", 11],
+["Slay the Spire", 2],
+["Strange Horticulture", 2]], "about": [["Where this comes from", "The 139 games in one Steam library as of December 2026, each listed once."],
+["Length", "Rough hours for one playthrough, mostly from one review or guide each. \"Open-ended\" games have no finish line. “Not known” means no trusted figure turned up. For five Nancy Drew games it is one reviewer’s estimate for the whole series."],
+["Mac", "“Runs on a Mac” means the game has a 64-bit Mac version, going by Steam’s own records. Macs since 2019 can’t open older 32-bit games. The Intel Mac list leaves out games whose store page asks for an M1 or newer. These come from records, not from running each game."],
+["Awards", "Wins only, no nominations, from award sites, Wikipedia and the makers’ own pages. Smaller awards may be missing. A win by the original board game is listed apart from the video game’s own."]]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2019']/g,'');
+/* kind: [colour, drawing on the cartridge label] */
+const K={
+'Puzzle adventure':['#7b4fd0','<circle cx="12" cy="8" r="4"/><path d="M12 12v9M12 16h4M12 20h3"/>'],
+'Story & exploration':['#1f7f9e','<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>'],
+'Strategy':['#b23a48','<path d="M6 21V3l12 4-12 5"/>'],
+'Cards & deckbuilding':['#c2571a','<path d="M4 7l8-2 3 13-8 2zM14 5h6v13h-3"/>'],
+'Board game':['#1b5fb8','<path d="M12 3a3 3 0 013 3c0 2 6 2 6 5 0 2-3 2-4 2l3 8h-6l-2-4-2 4H4l3-8c-1 0-4 0-4-2 0-3 6-3 6-5a3 3 0 013-3z"/>'],
+'City building':['#8a6a10','<path d="M3 21V11h6v10M9 21V4h6v17M15 21V9h6v12M2 21h20"/>'],
+'Detective & deduction':['#454a86','<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'],
+'Simulation & management':['#2f7a5b','<path d="M4 20V12M10 20V5M16 20v-6M22 20V9"/>'],
+'Survival & action':['#a8432a','<path d="M12 3c1 5 6 6 6 12a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-3 2-6 1-10z"/>'],
+'Co-op puzzle':['#a03a86','<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-8 10-8 10 0 0-8 10-8 10 0"/>'],
+'Sports management':['#35702c','<circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-2 5h-4l-2-5zM12 3v5M21 11l-5 0M8 11H3M14 16l3 4M10 16l-3 4"/>'],
+'Horror':['#4a4453','<path d="M5 21V11a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2zM9 11v1M15 11v1"/>'],
+'RPG':['#8c4a9c','<path d="M20 3l-1 5-9 9-3-3 9-9zM5 12l7 7M8 16l-5 5"/>'],
+'Puzzle':['#6a56c4','<path d="M4 8h5a2.5 2.5 0 115 0h5v5a2.5 2.5 0 110 0v7H4z"/>'],
+'Party':['#c13b6e','<path d="M4 21l5-13 8 8zM14 7c0-3 2-4 4-3M17 11c2-2 4-1 5 0"/>'],
+'Focus timer':['#4d6470','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>']};
+const cart=k=>`<svg class="cart" viewBox="0 0 50 56" aria-hidden="true"><path d="M4 0h42a4 4 0 014 4v42h-4v10H4V46H0V4a4 4 0 014-4z" fill="#a99fbd"/><path d="M4 46h42v10H4z" fill="#7d7296"/><path d="M12 50h26" stroke="#d8d0e6" stroke-width="2"/><rect x="5" y="8" width="40" height="34" rx="3" fill="${K[k][0]}"/><path d="M12 4h26" stroke="#7d7296" stroke-width="2"/><g transform="translate(13 13)" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${K[k][1]}</g></svg>`;
+const MAC={mi:'Has a 64-bit Mac version',m:'M-series Macs only',i:'Intel Macs only',w:'Windows only',o:'Its Mac version is too old to open on a current Mac',uo:'Its Mac version may be too old to open on a current Mac',x:'No longer playable on any computer'};
+const TAG={m:'M-series Macs only',i:'Intel Macs only',w:'Windows only',o:'Too old for a current Mac',uo:'Maybe too old for a current Mac',x:'No longer playable'};
+const G=D.games.map((g,i)=>({i,n:g[0],k:g[1],d:g[2],p:g[3],l:g[4],s:g[5],y:g[6],m:g[7],t:g[8],x:g[9],w:g[10],b:g[11],h:g[12],sys:g[13],mn:g[14],tr:g[15],aw:g[16],tt:g[17],an:g[18],ok:g[19]}));
+for(const g of G){g.az=fold(g.n).replace(/^the /,'');g.top=fold([g.n,g.k,g.d,g.y].join(' '));g.lead=' '+fold(g.n+' '+(g.s||'')).replace(/[^a-z0-9]+/g,' ');g.more=fold([g.s,g.t,g.x,g.p,g.l,g.mn,TAG[g.sys],...g.aw,...g.tt].filter(Boolean).join(' '))}
+const S={q:'',k:[],who:'',mac:'',len:'',ser:'',aw:'',sort:'az',open:false};
+const by={az:(a,b)=>a.az<b.az?-1:a.az>b.az?1:0,ynew:(a,b)=>b.y-a.y,yold:(a,b)=>a.y-b.y,short:(a,b)=>(a.h??1e6)-(b.h??1e6),long:(a,b)=>(b.h??-1)-(a.h??-1),won:(a,b)=>b.aw.length-a.aw.length||b.tt.length-a.tt.length};
+const words=()=>fold(S.q).split(/\s+/).filter(Boolean);
+/* marks the matched words, in the text as written */
+const hi=(s,w)=>{s=String(s);if(!w.length)return esc(s);let f='',at=[];[...s].reduce((o,c)=>{for(const x of fold(c)){f+=x;at.push([o,o+c.length])}return o+c.length},0);const on=new Set;for(const x of w)for(let i=f.indexOf(x);i>=0;i=f.indexOf(x,i+1))for(let j=i;j<i+x.length;j++)for(let z=at[j][0];z<at[j][1];z++)on.add(z);let out='',m=false;for(let i=0;i<s.length;i++){if(on.has(i)!==m){m=!m;out+=m?'<mark>':'</mark>'}out+=esc(s[i])}return out+(m?'</mark>':'')};
+const hit=(g,w,skipKind)=>w.every(x=>g.top.includes(x)||g.more.includes(x))&&(skipKind||!S.k.length||S.k.includes(g.k))&&(!S.who||g.w.includes(S.who))&&(!S.mac||(S.mac==='t'?g.tr:S.mac==='mac'?/[mi]/.test(g.sys):g.sys.includes(S.mac)))&&(!S.len||g.b===S.len)&&(!S.aw||(S.aw==='any'?g.aw.length:S.aw==='table'?g.tt.length:S.aw==='none'?!g.aw.length&&!g.tt.length:g.aw.some(x=>x.startsWith(S.aw+':'))))&&(!S.ser||g.s===S.ser);
+const cup='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v4a4 4 0 01-8 0zM4 3H1.5c0 3 1 4 2.8 4M12 3h2.500c0 3-1 4-2.800 4M8 10v3M5 14h6"/></svg>';
+const bodies=a=>{const b=[...new Set(a.map(x=>x.split(':')[0]))];return b.length>2?`${b[0]}, ${b[1]} and more`:b.join(', ')};
+const row=(g,w)=>{
+const open=S.open||w.some(x=>!g.top.includes(x));
+const f=(t,v)=>v?`<dt>${t}</dt><dd>${hi(v,w)}</dd>`:'';
+const more=g.s&&D.series.find(x=>x[0]===g.s);
+return`<li><details${open?' open':''}><summary>${cart(g.k)}<div><h3>${hi(g.n,w)}</h3><p>${hi(g.d,w)}</p><p class="facts">${hi(g.k,w)}, ${g.y}. ${esc(g.p)}${g.l?'. '+esc(g.l):''}.${TAG[g.sys]?` <b class="tag ${g.sys}">${TAG[g.sys]}</b>`:''}</p>${g.aw.length?`<p class="won">${cup}${g.aw.length===1?'1 award':g.aw.length+' awards'}: ${hi(bodies(g.aw),w)}</p>`:g.tt.length?`<p class="won">${cup}The board game won ${g.tt.length} awards</p>`:''}</div><svg class="go" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></summary><dl>${f('Good to know',g.x)}${f("Multiplayer",g.t)}${f('Series',g.s)}${more&&S.ser!==g.s?`<dt></dt><dd><button class="txt" type="button" data-ser="${esc(g.s)}">See all ${more[1]} in this series</button></dd>`:''}${f(/[wx]/.test(g.sys)?'Computer':'Mac',MAC[g.sys]+(g.mn?'. '+g.mn:'')+'.')}${list('Awards',g.aw,w)||(g.ok?f('Awards','None found'):f('Awards','None found so far; not fully checked'))}${list('Board game awards',g.tt,w)}${f('About the awards',g.an)}${g.l?'':f('Length','Not known')}</dl></details></li>`};
+const list=(t,a,w)=>a.length?`<dt>${t}</dt><dd>${a.map(x=>`<div>${hi(x,w)}</div>`).join('')}</dd>`:'';
+const save=()=>{try{localStorage.setItem('vg-sort',S.sort);localStorage.setItem('vg-mac',S.mac)}catch(e){}};
+/* sorted by name, a search puts title and series matches first */
+const first=(g,w)=>w.every(x=>g.lead.includes(' '+x))?1:0;
+const draw=()=>{
+const w=words(),r=G.filter(g=>hit(g,w)).sort((a,b)=>(S.sort==='az'&&w.length?first(b,w)-first(a,w):0)||by[S.sort](a,b)||by.az(a,b));
+$('list').innerHTML=r.map(g=>row(g,w)).join('');
+$('list').hidden=!r.length;$('none').hidden=!!r.length;
+const f=w.length||S.k.length||S.who||S.mac||S.len||S.ser||S.aw;
+$('count').textContent=f?`${r.length} of ${G.length} games`:`${G.length} games`;
+$('clear').hidden=!f;$('all').hidden=!r.length;
+$('all').textContent=S.open?'Close all details':'Open all details';
+const n={};for(const g of G)if(hit(g,w,true))n[g.k]=(n[g.k]||0)+1;
+for(const b of $('kinds').children){b.setAttribute('aria-pressed',S.k.includes(b.dataset.k));b.lastChild.textContent=n[b.dataset.k]||0}
+};
+const SEL=['who','mac','len','ser','aw','sort'];
+const put=()=>{$('q').value=S.q;for(const i of SEL)$(i).value=S[i]};
+const top=()=>{const t=document.querySelector('.find');if(scrollY>t.parentNode.offsetTop)scrollTo(0,t.parentNode.offsetTop)};
+const start=()=>{
+try{const s=localStorage.getItem('vg-sort');if(by[s])S.sort=s;const c=localStorage.getItem('vg-mac');if([...$('mac').options].some(x=>x.value===c))S.mac=c}catch(e){}
+if(!by[S.sort])S.sort='az';
+put();draw();
+};
+$('kinds').innerHTML=Object.keys(K).map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(k)}<small></small></button>`).join('');
+$('ser').insertAdjacentHTML('beforeend',D.series.map(s=>`<option value="${esc(s[0])}">${esc(s[0])} (${s[1]})</option>`).join(''));
+{const c={};for(const g of G)for(const b of new Set(g.aw.map(x=>x.split(':')[0])))c[b]=(c[b]||0)+1;
+$('aw').insertAdjacentHTML('beforeend','<optgroup label="Won at">'+Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<option value="${esc(b)}">${esc(b)} (${n})</option>`).join('')+'</optgroup>');
+}
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.k=S.k.includes(k)?S.k.filter(x=>x!==k):[...S.k,k];draw()};
+$('q').oninput=()=>{S.q=$('q').value;draw();top()};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+for(const i of SEL)$(i).onchange=()=>{S[i]=$(i).value;if(i==='sort'||i==='mac')save();draw()};
+$('clear').onclick=()=>{Object.assign(S,{q:'',k:[],who:'',mac:'',len:'',ser:'',aw:''});save();put();draw();$('q').focus({preventScroll:true})};
+$('all').onclick=()=>{S.open=!S.open;draw()};
+$('list').onclick=e=>{const b=e.target.closest('[data-ser]');if(!b)return;Object.assign(S,{q:'',k:[],who:'',mac:'',len:'',ser:b.dataset.ser,aw:''});put();draw();top();$('ser').focus({preventScroll:true})};
+$('about').innerHTML=D.about.map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('');
+start();
+}
+</script>
+</body>
+</html>

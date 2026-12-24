@@ -20,6 +20,7 @@ project:
     # Unlisted pages: not in the menu, and they ask search engines to skip them.
     - movie-night.html
     - game-night.html
+    - video-games.html
 
 website:
   title: "Alexis Garretson"
