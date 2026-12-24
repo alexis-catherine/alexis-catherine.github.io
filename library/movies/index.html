@@ -15,7 +15,7 @@ button,select{font:inherit;font-weight:600;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--deep);padding-block:14px 16px}
+header{background:var(--deep);padding-block:4px 16px}
 header h1{font-size:32px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .kind{display:flex;border:2px solid var(--line);border-radius:24px;overflow:hidden}
@@ -32,6 +32,7 @@ select{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 34px 0 
 .sel .tog{grid-column:1/-1}.sel .tog label{width:auto;font-size:16px;color:#fff;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
 .tog input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--soft);border-radius:5px;background:none}
 .tog input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9l4 4 7-8' fill='none' stroke='%236b0a1c' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#fff}
+.up{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--soft);font-weight:600;text-underline-offset:3px}
 [hidden]{display:none!important}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 28px;justify-items:center}
 .disc{position:relative;width:min(64vw,260px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#dfe3ea,#fff 8%,#bcd9f2 16%,#e9d3f0 24%,#fbe9c9 31%,#dfe3ea 40%,#fff 52%,#c2ecdf 62%,#f2cfdc 72%,#cfd6e6 84%,#dfe3ea);box-shadow:0 14px 0 -4px #5d0716;color:var(--print-ink)}
@@ -72,6 +73,7 @@ details p,details li{color:var(--soft);max-width:68ch;margin:0 0 8px}
 </head>
 <body>
 <header><div class="wrap">
+<nav aria-label="Library"><a class="up" href="/library/"><span aria-hidden="true">←</span> Library</a></nav>
 <div class="top"><h1>Movie night</h1><div class="kind" role="group" aria-label="What to watch"><button id="k-film" type="button">Movie</button><button id="k-tv" type="button">TV set</button></div></div>
 <div class="moods" id="moods" role="group" aria-label="Mood"></div>
 <div class="sel">

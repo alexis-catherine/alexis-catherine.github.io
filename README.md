@@ -14,6 +14,7 @@ directly on github.com and the site updates a minute or two later.
 | Papers | `publications.yml` (copy an entry, edit the fields, set `section`) |
 | CV styling (fonts, colors, spacing) | `_cv/cv-preamble.tex` |
 | Navigation bar, social links | `_quarto.yml` |
+| Library page (unlisted) and the movie, board game and video game pages under it | `library/` |
 
 ## The CV
 
