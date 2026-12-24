@@ -7,6 +7,7 @@ project:
     - "news/**/*.qmd"
     - "news-archive/**/*.qmd"
     - "files/Garretson_CV.qmd"
+    - "library/index.qmd"
   output-dir: _site
   resources:
     - google121a4942a06505e2.html
@@ -17,10 +18,11 @@ project:
     - images/data-impact-card.png
     - images/gene-game-card.png
     - gene-game/
-    # Unlisted pages: not in the menu, and they ask search engines to skip them.
-    - movie-night.html
-    - game-night.html
-    - video-games.html
+    # Unlisted pages under library/index.qmd: not in the menu, and they ask
+    # search engines to skip them.
+    - library/movies/index.html
+    - library/board-games/index.html
+    - library/video-games/index.html
 
 website:
   title: "Alexis Garretson"

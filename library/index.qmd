@@ -1,0 +1,27 @@
+---
+title: "Library"
+description-meta: "Searchable lists of Alexis Garretson's movies, board games and video games."
+# Unlisted: no menu link, kept out of the site search and the sitemap, and
+# search engines are asked to skip it. To list it, delete the next lines up to
+# the closing ---, and add it to the navbar in _quarto.yml.
+search: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex,nofollow">
+---
+
+My movies, board games and video games, each on its own page.
+
+```{=html}
+<ul class="library">
+<li><a class="library-row library-movies" href="movies/">
+<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#dfe3ea"/><path d="M40 2a38 38 0 0 1 33 19L40 40z" fill="#fff"/><path d="M40 78A38 38 0 0 1 7 59l33-19z" fill="#bcd9f2"/><circle cx="40" cy="40" r="35" fill="#ffd23f"/><circle cx="40" cy="40" r="12" fill="#f4f6f9"/><circle cx="40" cy="40" r="6" fill="#8c1027"/></svg>
+<span><strong>Movies</strong> Pick one by mood, length and rating.</span></a></li>
+<li><a class="library-row library-board-games" href="board-games/">
+<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M2 2h68v68H2z" fill="#ffd23f"/><path d="M70 2l8 8v68l-8-8z" fill="#a87500"/><path d="M2 70h68l8 8H10z" fill="#855c00"/><g fill="#1d1403"><circle cx="24" cy="24" r="8"/><path d="M20 31h8l5 21H15z"/><rect x="12" y="51" width="23" height="9" rx="2"/></g><g fill="#c22f24"><circle cx="49" cy="24" r="8"/><path d="M45 31h8l5 21H40z"/><rect x="37" y="51" width="23" height="9" rx="2"/></g></svg>
+<span><strong>Board games</strong> Find one for the players and time you have.</span></a></li>
+<li><a class="library-row library-video-games" href="video-games/">
+<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 2h60a5 5 0 0 1 5 5v57h-6v14H11V64H5V7a5 5 0 0 1 5-5z" fill="#c9bfdc"/><path d="M11 64h58v14H11z" fill="#8d82a6"/><path d="M22 71h36M22 8h36" stroke="#4b2183" stroke-width="3"/><rect x="12" y="15" width="56" height="42" rx="4" fill="#5fe3c4"/><path d="M28 27v18M19 36h18" stroke="#0c2b28" stroke-width="6"/><circle cx="50" cy="41" r="4.500" fill="#0c2b28"/><circle cx="59" cy="31" r="4.500" fill="#0c2b28"/></svg>
+<span><strong>Video games</strong> Search by kind, series, length and awards.</span></a></li>
+</ul>
+```

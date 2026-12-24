@@ -1,8 +1,13 @@
-# Old URLs from the Hugo site (2020-2024) that search engines and other sites
-# still link to. scripts/seo_postrender.py writes a redirect page for each one.
+# Old URLs, mostly from the Hugo site (2020-2024), that search engines and
+# other sites still link to. scripts/seo_postrender.py writes a redirect page for each one.
 # Keys are old paths; values are pages on the current site.
 # Old /post/<Name>/ links are handled automatically from the `aliases` in each
 # news item (a lower-case copy is added, since Hugo served lower-case URLs).
+
+# Library pages, which sat at the top level until December 2026
+/movie-night.html: library/movies/
+/game-night.html: library/board-games/
+/video-games.html: library/video-games/
 
 # Hugo section and taxonomy pages
 /authors/admin/: /

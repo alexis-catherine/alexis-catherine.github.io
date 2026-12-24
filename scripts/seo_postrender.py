@@ -6,8 +6,9 @@ Runs after `quarto render` (see post-render in _quarto.yml) and edits _site/:
 1. Adds <link rel="canonical"> to every page, using clean URLs
    (https://.../ instead of .../index.html), and copies description-meta
    into the link-preview description.
-2. Rewrites sitemap.xml to use the same clean URLs.
-3. Writes redirect pages for old Hugo URLs listed in data/redirects.yml, and
+2. Rewrites sitemap.xml to use the same clean URLs, and leaves out pages
+   that ask search engines to skip them (noindex).
+3. Writes redirect pages for old URLs listed in data/redirects.yml, and
    lower-case copies of the /post/<Name>/ aliases (Hugo served lower case).
 4. Copies the CV to old PDF paths that are still linked from elsewhere, and
    copies the papers, slides and handouts the Hugo site kept in its page
@@ -256,6 +257,15 @@ def add_canonical_tags() -> None:
         path.write_text(html, encoding="utf-8")
 
 
+def asks_noindex(url: str) -> bool:
+    page = SITE / url.removeprefix(BASE)
+    if page.is_dir():
+        page = page / "index.html"
+    return page.is_file() and bool(
+        re.search(r'<meta name="robots" content="noindex', page.read_text(encoding="utf-8"))
+    )
+
+
 def clean_sitemap() -> None:
     sitemap = SITE / "sitemap.xml"
     if not sitemap.exists():
@@ -267,16 +277,23 @@ def clean_sitemap() -> None:
         r"\s*<url>\s*<loc>[^<]*files/Garretson_CV\.html</loc>.*?</url>", "", xml,
         flags=re.S,
     )
+    xml = re.sub(
+        r"\s*<url>\s*<loc>([^<]*)</loc>.*?</url>",
+        lambda m: "" if asks_noindex(m.group(1)) else m.group(0),
+        xml,
+        flags=re.S,
+    )
     sitemap.write_text(xml, encoding="utf-8")
 
 
 def write_redirect(old_path: str, target: str) -> None:
-    old_dir = SITE / old_path.strip("/")
-    page = old_dir / "index.html"
+    page = SITE / old_path.strip("/")
+    if page.suffix != ".html":
+        page = page / "index.html"
     if page.exists() and not is_redirect_page(page.read_text(encoding="utf-8")):
         return  # never overwrite a real page
     url = target if target.startswith("http") else BASE + target.lstrip("/")
-    old_dir.mkdir(parents=True, exist_ok=True)
+    page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(REDIRECT_TEMPLATE.format(url=url), encoding="utf-8")
 
 

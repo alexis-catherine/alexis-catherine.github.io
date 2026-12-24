@@ -16,10 +16,11 @@ h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-we
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;font-weight:600}
 :focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.up{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--pale);font-weight:600;text-underline-offset:3px}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 .dark{background:var(--top);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:18px 10px}
+header .wrap{padding-block:6px 10px}
 h1{font-size:clamp(32px,5vw,44px)}
 .find{position:sticky;top:0;z-index:2}
 .find .wrap{padding-block:8px}
@@ -68,12 +69,13 @@ dd .txt{min-height:0;padding:0;text-align:left}
 .about dl{margin:0;grid-template-columns:minmax(0,1fr);gap:0;font-size:16px;max-width:68ch}
 .about dt{font-weight:600;color:var(--ink);margin-top:10px}
 @media(min-width:700px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}.sel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media(min-width:1000px){.sel{grid-template-columns:repeat(6,minmax(0,1fr))}.kinds{flex-wrap:wrap;margin-inline:0;padding-inline:0}header .wrap{padding-block:26px 12px}}
+@media(min-width:1000px){.sel{grid-template-columns:repeat(6,minmax(0,1fr))}.kinds{flex-wrap:wrap;margin-inline:0;padding-inline:0}header .wrap{padding-block:12px}}
 @media(min-width:1120px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="dark"><div class="wrap">
+<nav aria-label="Library"><a class="up" href="/library/"><span aria-hidden="true">←</span> Library</a></nav>
 <h1>Video game catalog</h1>
 </div></header>
 <main>
