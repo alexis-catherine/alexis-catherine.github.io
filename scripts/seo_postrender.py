@@ -272,15 +272,15 @@ def clean_sitemap() -> None:
         return
     xml = sitemap.read_text(encoding="utf-8")
     xml = re.sub(r"<loc>([^<]*?)index\.html</loc>", r"<loc>\1</loc>", xml)
-    # The CV is published as a PDF; drop any HTML build of it.
-    xml = re.sub(
-        r"\s*<url>\s*<loc>[^<]*files/Garretson_CV\.html</loc>.*?</url>", "", xml,
-        flags=re.S,
-    )
     xml = re.sub(
         r"\s*<url>\s*<loc>([^<]*)</loc>.*?</url>",
         lambda m: "" if asks_noindex(m.group(1)) else m.group(0),
         xml,
+        flags=re.S,
+    )
+    # The CV is published as a PDF; drop any HTML build of it.
+    xml = re.sub(
+        r"\s*<url>\s*<loc>[^<]*files/Garretson_CV\.html</loc>.*?</url>", "", xml,
         flags=re.S,
     )
     sitemap.write_text(xml, encoding="utf-8")
