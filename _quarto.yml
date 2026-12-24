@@ -17,6 +17,8 @@ project:
     - images/data-impact-card.png
     - images/gene-game-card.png
     - gene-game/
+    # Unlisted page: not in the menu, and it asks search engines to skip it.
+    - movie-night.html
 
 website:
   title: "Alexis Garretson"
