@@ -4,8 +4,6 @@
 # redirect a PDF, so scripts/seo_postrender.py copies each file back to its old
 # path after every render. Keys are old paths (Hugo lower-cased the folder
 # names, not the file names); values are files in this repository.
-"/project/biology-education/Comparisons_between_groups.pdf": "files/legacy/Comparisons_between_groups.pdf"
-"/project/biology-education/Descriptive_Statistics.pdf": "files/legacy/Descriptive_Statistics.pdf"
 "/project/biology-education/R_Regression.pdf": "files/legacy/R_Regression.pdf"
 "/project/biology-education/R_Regression_exercise.pdf": "files/legacy/R_Regression_exercise.pdf"
 "/publication/aaa/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf": "files/taylor-et-al-2024-a-mixed-methods-approach-to-understanding-the-public-health-impact-of-a-school-based-citizen-science.pdf"
