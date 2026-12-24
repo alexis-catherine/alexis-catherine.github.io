@@ -28,7 +28,7 @@ header h1{font-size:32px}
 .sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .sel label{font-size:14px;font-weight:500;color:var(--soft)}
 select{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 34px 0 12px;font-size:16px;border:2px solid var(--line);border-radius:10px;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff}
-.tog{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.tog{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 .sel .tog{grid-column:1/-1}.sel .tog label{width:auto;font-size:16px;color:#fff;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
 .tog input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--soft);border-radius:5px;background:none}
 .tog input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9l4 4 7-8' fill='none' stroke='%236b0a1c' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#fff}
@@ -77,7 +77,7 @@ details p,details li{color:var(--soft);max-width:68ch;margin:0 0 8px}
 <div class="sel">
 <label id="l-time" for="time">Time you have<select id="time"><option value="0">Any length</option><option value="90">1 h 30 or less</option><option value="105">1 h 45 or less</option><option value="120">2 h or less</option><option value="150">2 h 30 or less</option></select></label>
 <label for="rate">Lowest IMDb rating<select id="rate"><option value="0">Any rating</option><option value="6">6.0 and up</option><option value="6.5">6.5 and up</option><option value="7">7.0 and up</option><option value="7.5">7.5 and up</option><option value="8">8.0 and up</option></select></label>
-<div class="tog"><label id="l-fam" for="fam"><input type="checkbox" id="fam">G or PG</label><label for="dvd"><input type="checkbox" id="dvd">DVD only</label></div>
+<div class="tog"><label id="l-fam" for="fam"><input type="checkbox" id="fam">G or PG</label><label for="dvd"><input type="checkbox" id="dvd">DVD only</label><label id="l-seq" for="seq"><input type="checkbox" id="seq">No sequels</label></div>
 </div>
 </div></header>
 <main>
@@ -92,6 +92,7 @@ details p,details li{color:var(--soft);max-width:68ch;margin:0 0 8px}
 <p>These discs are in the catalog but never get picked:</p>
 <ul><li>Only a bonus or digital copy disc is in the catalog: Cold Mountain, Green Zone, Mission: Impossible 2, The LEGO Movie, The Missing, Top Gun.</li><li>Only Disc 2 is in the catalog, which may be extras: Brother Bear, Moulin Rouge!, No Strings Attached.</li><li>Single discs from the middle of a season: Breaking Bad, The Sopranos, The Wire.</li><li>Music: Blues Brothers 2000 soundtrack, Brothers of the Heart, Elvis: Aloha from Hawaii.</li><li>5 compilation discs with several titles each, and 12 fitness discs.</li></ul>
 <p>Ratings, years and disc locations come from your DVD catalog. Running times were looked up on Dec 23, 2026, nearly all on Rotten Tomatoes, and can be a few minutes off for your edition. For 6 longer cuts the time is for that cut. Moods and one-line pitches are Claude's own reading of each title. G or PG also includes three unrated children's titles.</p>
+<p>No sequels hides the 59 movies that continue an earlier one, including later entries in a long series. First films, remakes and fresh starts stay in, like Casino Royale and Batman Begins.</p>
 </details>
 </div></section>
 </main>
@@ -99,7 +100,7 @@ details p,details li{color:var(--soft);max-width:68ch;margin:0 0 8px}
 {
 const M=[['','Surprise me'],['L','Laugh'],['C','Cozy'],['A','Action'],['T','Suspense'],['W','Other worlds'],['R','Romance'],['M','Good cry'],['K','Thoughtful'],['D','Dark and creepy'],['H','Holiday']];
 const INK={L:['#ffd23f','#2a0710'],C:['#ffb48f','#3a0d08'],A:['#7fcbff','#04263f'],T:['#c3bdf0','#1c1444'],W:['#79e0c8','#03332a'],R:['#ffa3cf','#430522'],M:['#a9c7f5','#0a2350'],K:['#f1f3f6','#1b1d24'],D:['#1d141b','#ffd9dc'],H:['#45c779','#03301a']};
-// t title, y year, m minutes, p MPAA, s IMDb, c/a Rotten Tomatoes critics/audience, h pitch, d moods (first sets the disc color), w copies, n note, cut, f family rated, se which seasons
+// t title, y year, m minutes, p MPAA, s IMDb, c/a Rotten Tomatoes critics/audience, h pitch, d moods (first sets the disc color), w copies, n note, cut, f family rated, q sequel, se which seasons
 const FILMS=[
 {"t":"...And Justice for All","y":1979,"m":120,"p":"R","s":7.4,"c":85,"a":81,"h":"Al Pacino as a lawyer losing patience with the whole system.","d":"KT","w":[["binder photo 7","DVD"]],"f":0},
 {"t":"127 Hours","y":2011,"m":93,"p":"R","s":7.5,"c":93,"a":85,"h":"James Franco, one boulder, and a true story you'll feel in your arm.","d":"TM","w":[["binder photo 27","DVD"]],"f":0},
@@ -114,18 +115,18 @@ const FILMS=[
 {"t":"The A-Team","y":2010,"m":118,"p":"PG-13","s":6.7,"c":48,"a":66,"h":"A plan comes together, including a tank with parachutes.","d":"AL","w":[["binder photo 35","DVD"]],"f":0},
 {"t":"ATL","y":2006,"m":100,"p":"PG-13","s":6.2,"c":63,"a":86,"h":"Friends, roller skating and growing up in Atlanta.","d":"CM","w":[["binder photo 17","DVD"]],"f":0},
 {"t":"Ace Ventura: Pet Detective","y":1994,"m":86,"p":"PG-13","s":6.9,"c":48,"a":57,"h":"Jim Carrey at full volume, looking for a stolen dolphin.","d":"L","w":[["binder photo 2","DVD"]],"f":0},
-{"t":"Air Buddies","y":2006,"m":80,"p":"PG","s":4.7,"c":64,"h":"Five golden retriever puppies who talk. That's the whole pitch.","d":"C","w":[["binder photo 2","DVD"]],"f":1},
+{"t":"Air Buddies","y":2006,"m":80,"p":"PG","s":4.7,"c":64,"h":"Five golden retriever puppies who talk. That's the whole pitch.","d":"C","w":[["binder photo 2","DVD"]],"f":1,"q":1},
 {"t":"Alice in Wonderland","y":2010,"m":109,"p":"PG","s":6.4,"c":51,"a":55,"h":"Tim Burton sends a grown-up Alice back down the rabbit hole.","d":"W","w":[["binder photo 9","DVD"]],"f":1},
 {"t":"Allied","y":2016,"m":119,"p":"R","s":7.1,"c":60,"a":64,"h":"Brad Pitt and Marion Cotillard fall in love as spies, then doubt sets in.","d":"RT","w":[["binder photo 9","DVD"]],"f":0},
 {"t":"Almost a Bride","y":1949,"m":88,"s":5.8,"h":"A light vintage comedy about a teenager and a made-up romance.","d":"LR","w":[["binder photo 15","DVD"]],"f":0},
 {"t":"American History X","y":1998,"m":118,"p":"R","s":8.5,"c":84,"a":96,"h":"Edward Norton in a hard, powerful story about unlearning hate.","d":"KM","w":[["binder photo 17","DVD"]],"f":0},
-{"t":"American Wedding","y":2003,"m":97,"p":"R","s":6.3,"c":53,"a":63,"h":"The wedding goes about as smoothly as you'd expect with Stifler there.","d":"L","w":[["binder photo 10","DVD"]],"f":0},
-{"t":"Angel Has Fallen","y":2019,"m":121,"p":"R","s":6.4,"c":38,"a":93,"h":"Gerard Butler gets framed and has to outrun everybody.","d":"A","w":[["binder photo 43","Blu-ray"]],"f":0},
+{"t":"American Wedding","y":2003,"m":97,"p":"R","s":6.3,"c":53,"a":63,"h":"The wedding goes about as smoothly as you'd expect with Stifler there.","d":"L","w":[["binder photo 10","DVD"]],"f":0,"q":1},
+{"t":"Angel Has Fallen","y":2019,"m":121,"p":"R","s":6.4,"c":38,"a":93,"h":"Gerard Butler gets framed and has to outrun everybody.","d":"A","w":[["binder photo 43","Blu-ray"]],"f":0,"q":1},
 {"t":"Anger Management","y":2003,"m":106,"p":"PG-13","s":6.3,"c":42,"a":59,"h":"Jack Nicholson is the worst possible therapist for Adam Sandler.","d":"L","w":[["binder photo 14","DVD"]],"f":0},
 {"t":"Annapolis","y":2006,"m":98,"p":"PG-13","s":5.8,"c":10,"a":60,"h":"A shipyard kid tries to make it through the Naval Academy.","d":"M","w":[["binder photo 9","DVD"]],"f":0},
-{"t":"Austin Powers in Goldmember","y":2002,"m":94,"p":"PG-13","s":6.3,"c":52,"a":44,"h":"Beyoncé, roller disco and Michael Caine as Austin's dad.","d":"L","w":[["binder photo 13","DVD"]],"f":0},
+{"t":"Austin Powers in Goldmember","y":2002,"m":94,"p":"PG-13","s":6.3,"c":52,"a":44,"h":"Beyoncé, roller disco and Michael Caine as Austin's dad.","d":"L","w":[["binder photo 13","DVD"]],"f":0,"q":1},
 {"t":"Australia","y":2008,"m":165,"p":"PG-13","s":6.6,"c":53,"a":65,"h":"A sweeping old-style epic with Nicole Kidman, Hugh Jackman and a lot of cattle.","d":"RM","w":[["binder photo 24","DVD"]],"f":0},
-{"t":"The Avengers","y":2012,"m":143,"p":"PG-13","s":8.0,"c":91,"a":91,"h":"The gang gets together for the first time. Still a crowd-pleaser.","d":"A","w":[["binder photo 13","DVD"]],"f":0},
+{"t":"The Avengers","y":2012,"m":143,"p":"PG-13","s":8.0,"c":91,"a":91,"h":"The gang gets together for the first time. Still a crowd-pleaser.","d":"A","w":[["binder photo 13","DVD"]],"f":0,"q":1},
 {"t":"The BFG","y":2016,"m":115,"p":"PG","s":6.3,"c":74,"h":"A lonely girl, a gentle giant and fizzy drinks with the Queen.","d":"WC","w":[["binder photo 55","Blu-ray"]],"f":1},
 {"t":"Balls of Fury","y":2007,"m":90,"p":"PG-13","s":5.4,"c":21,"h":"Underground ping-pong, with Christopher Walken as the villain.","d":"L","w":[["in the case stack","DVD"]],"f":0},
 {"t":"Batman Begins","y":2005,"m":140,"p":"PG-13","s":8.2,"c":85,"a":94,"h":"The one that made Batman serious, starting from the beginning.","d":"AT","w":[["binder photo 32","DVD"]],"f":0},
@@ -139,11 +140,11 @@ const FILMS=[
 {"t":"The Big Lebowski","y":1998,"m":117,"p":"R","s":8.1,"c":79,"h":"The rug really tied the room together.","d":"L","w":[["on the shelf","DVD"]],"f":0},
 {"t":"The Big Sleep","y":1946,"m":114,"s":7.9,"c":95,"a":91,"h":"Bogart and Bacall flirt through a plot nobody can fully explain.","d":"TRK","w":[["binder photo 26","DVD"]],"f":0},
 {"t":"Bill & Ted's Excellent Adventure","y":1989,"m":90,"p":"PG","s":6.9,"c":82,"a":75,"h":"Two sweet slackers borrow a time machine to pass history class.","d":"LW","w":[["binder photo 14","DVD"]],"f":1},
-{"t":"Blade: Trinity","y":2004,"m":114,"p":"R","s":5.8,"c":24,"a":58,"h":"Vampires, swords and Ryan Reynolds warming up for Deadpool.","d":"AD","w":[["binder photo 27","DVD"]],"f":0},
+{"t":"Blade: Trinity","y":2004,"m":114,"p":"R","s":5.8,"c":24,"a":58,"h":"Vampires, swords and Ryan Reynolds warming up for Deadpool.","d":"AD","w":[["binder photo 27","DVD"]],"f":0,"q":1},
 {"t":"Blades of Glory","y":2007,"m":93,"p":"PG-13","s":6.3,"c":70,"h":"Will Ferrell and Jon Heder as figure skating's first male pair.","d":"L","w":[["in the case stack","DVD"]],"f":0},
 {"t":"The Bone Collector","y":1999,"m":113,"p":"R","s":6.7,"c":33,"a":63,"h":"Denzel Washington solves murders from bed, with Angelina Jolie on site.","d":"TD","w":[["binder photo 28","DVD"]],"f":0},
 {"t":"Bound for Glory","y":1976,"m":147,"p":"PG","s":7.2,"c":82,"a":76,"h":"Woody Guthrie's road through the Dust Bowl, beautifully shot.","d":"MK","w":[["binder photo 28","DVD"]],"f":1},
-{"t":"The Bourne Supremacy","y":2004,"m":108,"p":"PG-13","s":7.7,"c":81,"a":90,"h":"Jason Bourne wants to be left alone, and nobody listens.","d":"TA","w":[["binder photo 8","DVD"]],"f":0},
+{"t":"The Bourne Supremacy","y":2004,"m":108,"p":"PG-13","s":7.7,"c":81,"a":90,"h":"Jason Bourne wants to be left alone, and nobody listens.","d":"TA","w":[["binder photo 8","DVD"]],"f":0,"q":1},
 {"t":"The Break-Up","y":2006,"m":107,"p":"PG-13","s":5.8,"c":34,"a":46,"h":"A breakup where neither one will move out.","d":"RL","w":[["binder photo 11","DVD"]],"f":0},
 {"t":"Bridesmaids","y":2011,"m":130,"p":"R","s":6.8,"c":89,"a":76,"h":"Very funny, a bit gross, and really about friendship.","d":"LM","w":[["binder photo 13","DVD"],["binder photo 49","DVD"]],"cut":"unrated cut on this disc","f":0},
 {"t":"Bug","y":2007,"m":102,"p":"R","s":6.1,"c":62,"a":34,"h":"Two people, one motel room, and a great deal of paranoia.","d":"D","w":[["binder photo 22","DVD"]],"f":0},
@@ -154,31 +155,31 @@ const FILMS=[
 {"t":"Casino Royale","y":2006,"m":144,"p":"PG-13","s":8.0,"c":94,"a":90,"h":"Daniel Craig's first Bond, and one very tense poker game.","d":"AT","w":[["binder photo 30","DVD"]],"f":0},
 {"t":"Charlie and the Chocolate Factory","y":2005,"m":115,"p":"PG","s":6.7,"c":83,"a":51,"h":"Johnny Depp's strangest candy maker and a very good squirrel scene.","d":"WL","w":[["binder photo 1","DVD"]],"f":1},
 {"t":"Chicken Little","y":2005,"m":81,"p":"G","s":5.7,"c":36,"a":47,"h":"A small chicken, a big sky, and nobody believes him.","d":"CL","w":[["binder photo 4","DVD"]],"f":1},
-{"t":"The Chronicles of Riddick","y":2004,"m":135,"p":"PG-13","s":6.6,"c":28,"a":65,"h":"Vin Diesel, a prison planet and a very serious villain army.","d":"WA","w":[["binder photo 27","DVD"]],"cut":"unrated cut on this disc","f":0},
+{"t":"The Chronicles of Riddick","y":2004,"m":135,"p":"PG-13","s":6.6,"c":28,"a":65,"h":"Vin Diesel, a prison planet and a very serious villain army.","d":"WA","w":[["binder photo 27","DVD"]],"cut":"unrated cut on this disc","f":0,"q":1},
 {"t":"Clash of the Titans","y":2010,"m":106,"p":"PG-13","s":5.8,"c":27,"a":40,"h":"Gods, monsters and a very large kraken.","d":"WA","w":[["binder photo 29","DVD"]],"f":0},
 {"t":"The Clearing","y":2004,"m":95,"p":"R","s":5.8,"c":44,"a":32,"h":"Robert Redford is kidnapped while Helen Mirren waits at home.","d":"T","w":[["binder photo 29","DVD"]],"f":0},
 {"t":"Coming to America","y":1988,"m":116,"p":"R","s":7.1,"c":70,"a":85,"h":"Eddie Murphy is a prince mopping floors in Queens to find true love.","d":"LR","w":[["binder photo 28","DVD"]],"f":0},
 {"t":"The Condemned","y":2007,"m":113,"p":"R","s":6.0,"c":16,"a":58,"h":"Prisoners on an island, one survivor, streamed live.","d":"A","w":[["binder photo 6","DVD"]],"f":0},
 {"t":"Cowboys & Aliens","y":2011,"m":118,"p":"PG-13","s":6.0,"c":44,"a":43,"h":"Daniel Craig and Harrison Ford against aliens in the Old West.","d":"AW","w":[["binder photo 22","DVD"]],"f":0},
 {"t":"Cowgirls 'n Angels","y":2012,"m":92,"p":"PG","s":6.1,"c":78,"h":"A girl joins a team of rodeo trick riders to look for her dad.","d":"C","w":[["binder photo 1","DVD"]],"f":1},
-{"t":"Creed","y":2015,"m":133,"p":"PG-13","s":7.6,"c":95,"a":89,"h":"Apollo Creed's son talks Rocky into one more trip to the gym.","d":"MA","w":[["binder photo 29","DVD"]],"f":0},
-{"t":"Creed II","y":2018,"m":130,"p":"PG-13","s":7.1,"c":83,"a":81,"h":"Creed against Drago again, one generation later.","d":"MA","w":[["binder photo 8","DVD"]],"f":0},
+{"t":"Creed","y":2015,"m":133,"p":"PG-13","s":7.6,"c":95,"a":89,"h":"Apollo Creed's son talks Rocky into one more trip to the gym.","d":"MA","w":[["binder photo 29","DVD"]],"f":0,"q":1},
+{"t":"Creed II","y":2018,"m":130,"p":"PG-13","s":7.1,"c":83,"a":81,"h":"Creed against Drago again, one generation later.","d":"MA","w":[["binder photo 8","DVD"]],"f":0,"q":1},
 {"t":"The Da Vinci Code","y":2006,"m":149,"p":"PG-13","s":6.7,"c":25,"a":57,"h":"Tom Hanks runs around Paris solving church puzzles.","d":"T","w":[["binder photo 26","DVD"]],"f":0},
 {"t":"Dance with Me","y":1998,"m":126,"p":"PG","s":6.0,"c":50,"a":67,"h":"Vanessa Williams, Chayanne and a Houston dance studio.","d":"R","w":[["binder photo 18","DVD"]],"f":1},
 {"t":"The Danish Girl","y":2015,"m":120,"p":"R","s":7.1,"c":66,"h":"Eddie Redmayne and Alicia Vikander in a quiet, painful love story.","d":"MK","w":[["in the case stack","DVD"]],"f":0},
 {"t":"Dark Blue","y":2002,"m":113,"p":"R","s":6.6,"c":59,"a":52,"h":"Kurt Russell as a crooked cop in Los Angeles in 1992.","d":"TK","w":[["binder photo 8","DVD"]],"f":0},
-{"t":"The Dark Knight Rises","y":2012,"m":165,"p":"PG-13","s":8.4,"c":87,"a":90,"h":"Bane takes Gotham, and Batman has to climb back.","d":"AT","w":[["binder photo 32","DVD"]],"f":0},
+{"t":"The Dark Knight Rises","y":2012,"m":165,"p":"PG-13","s":8.4,"c":87,"a":90,"h":"Bane takes Gotham, and Batman has to climb back.","d":"AT","w":[["binder photo 32","DVD"]],"f":0,"q":1},
 {"t":"Date Movie","y":2006,"m":82,"p":"PG-13","s":2.8,"c":7,"a":35,"h":"Every romantic comedy you know, made fun of at once.","d":"L","w":[["binder photo 16","DVD"]],"n":"Yours is the unrated disc, which may run a little longer.","f":0},
 {"t":"Daybreakers","y":2009,"m":98,"p":"R","s":6.4,"c":69,"a":49,"h":"Vampires run the world and they're running out of blood.","d":"DW","w":[["binder photo 42","Blu-ray"]],"f":0},
 {"t":"Deadpool","y":2016,"m":108,"p":"R","s":8.0,"c":85,"a":90,"h":"Ryan Reynolds in the rude, funny superhero movie that broke the rules.","d":"LA","w":[["binder photo 43","Blu-ray"]],"f":0},
-{"t":"Deadpool 2","y":2018,"m":134,"p":"R","s":7.6,"c":83,"a":85,"h":"More jokes, more swords, and a surprisingly soft heart.","d":"LA","w":[["binder photo 40","Blu-ray"]],"cut":"Super Duper Cut on this disc","f":0},
+{"t":"Deadpool 2","y":2018,"m":134,"p":"R","s":7.6,"c":83,"a":85,"h":"More jokes, more swords, and a surprisingly soft heart.","d":"LA","w":[["binder photo 40","Blu-ray"]],"cut":"Super Duper Cut on this disc","f":0,"q":1},
 {"t":"Dear John","y":2010,"m":107,"p":"PG-13","s":6.3,"c":28,"a":55,"h":"Channing Tatum and Amanda Seyfried, mostly by letter.","d":"RM","w":[["binder photo 12","DVD"]],"f":0},
 {"t":"Deep Blue","y":2003,"m":90,"p":"G","s":7.4,"h":"Whales, penguins and the deep ocean, with very little talking.","d":"KC","w":[["in the case stack","DVD"]],"f":1},
 {"t":"The Deer Hunter","y":1978,"m":183,"p":"R","s":8.1,"c":86,"a":91,"h":"Three friends, a wedding and Vietnam. Long, and worth it.","d":"MK","w":[["binder photo 9","DVD"]],"f":0},
 {"t":"Definitely, Maybe","y":2008,"m":111,"p":"PG-13","s":7.1,"c":72,"a":72,"h":"Ryan Reynolds tells his daughter how he met her mom, as a mystery.","d":"RC","w":[["binder photo 11","DVD"]],"f":0},
 {"t":"The Derby Stallion","y":2005,"m":99,"p":"PG","s":5.5,"c":65,"h":"A boy, a horse and a young Zac Efron.","d":"C","w":[["binder photo 14","DVD"]],"f":1},
 {"t":"Despicable Me","y":2010,"m":95,"p":"PG","s":7.6,"c":80,"a":83,"h":"A supervillain plans to steal the moon and gets three daughters.","d":"CL","w":[["binder photo 5","DVD"],["binder photo 39","Blu-ray"],["binder photo 42","Blu-ray"]],"f":1},
-{"t":"Despicable Me 2","y":2013,"m":98,"p":"PG","s":7.3,"c":75,"h":"Gru tries to be a good dad and a secret agent at once.","d":"CL","w":[["binder photo 39","Blu-ray"]],"f":1},
+{"t":"Despicable Me 2","y":2013,"m":98,"p":"PG","s":7.3,"c":75,"h":"Gru tries to be a good dad and a secret agent at once.","d":"CL","w":[["binder photo 39","Blu-ray"]],"f":1,"q":1},
 {"t":"Diary of a Wimpy Kid","y":2010,"m":94,"p":"PG","s":6.3,"c":54,"a":50,"h":"Middle school, drawn in stick figures and full of bad ideas.","d":"LC","w":[["binder photo 4","DVD"]],"f":1},
 {"t":"Distorted","y":2018,"m":87,"p":"R","s":4.4,"c":18,"a":73,"h":"Christina Ricci thinks her smart apartment is messing with her head.","d":"TK","w":[["binder photo 8","DVD"]],"f":0},
 {"t":"Disturbia","y":2007,"m":105,"p":"PG-13","s":6.8,"c":69,"a":77,"h":"Rear Window for teenagers, with Shia LaBeouf and an ankle monitor.","d":"T","w":[["binder photo 9","DVD"]],"f":0},
@@ -194,13 +195,13 @@ const FILMS=[
 {"t":"Elizabethtown","y":2005,"m":123,"p":"PG-13","s":6.3,"c":27,"a":66,"h":"A bad week turns into a road trip with a great soundtrack.","d":"RM","w":[["binder photo 29","DVD"]],"f":0},
 {"t":"The Emperor's New Groove","y":2000,"m":80,"p":"G","s":7.4,"c":86,"h":"An emperor is a llama, and Kronk makes spinach puffs.","d":"LC","w":[["on the shelf","DVD"]],"f":1},
 {"t":"Everest","y":2015,"m":121,"p":"PG-13","s":7.1,"c":73,"a":68,"h":"Two climbing teams, one storm, and a true story from 1996.","d":"T","w":[["binder photo 10","DVD"]],"f":0},
-{"t":"The Expendables 2","y":2012,"m":103,"p":"R","s":6.6,"c":67,"h":"Stallone and every action star he could call.","d":"A","w":[["binder photo 52","Blu-ray"],["binder photo 55","Blu-ray"]],"f":0},
+{"t":"The Expendables 2","y":2012,"m":103,"p":"R","s":6.6,"c":67,"h":"Stallone and every action star he could call.","d":"A","w":[["binder photo 52","Blu-ray"],["binder photo 55","Blu-ray"]],"f":0,"q":1},
 {"t":"Fanboys","y":2009,"m":90,"p":"PG-13","s":6.5,"c":32,"a":57,"h":"Friends road trip to steal an early look at The Phantom Menace.","d":"LC","w":[["binder photo 30","DVD"]],"f":0},
 {"t":"Fantastic Beasts and Where to Find Them","y":2016,"m":127,"p":"PG-13","s":7.2,"c":74,"a":79,"h":"1920s New York with a suitcase full of escaped creatures.","d":"W","w":[["binder photo 41","Blu-ray"]],"f":0},
-{"t":"Fast & Furious","y":2009,"m":107,"p":"PG-13","s":6.5,"c":28,"a":67,"h":"Dom and Brian get back together, and so do the cars.","d":"A","w":[["binder photo 19","DVD"]],"f":0},
-{"t":"Fast Five","y":2011,"m":130,"p":"PG-13","s":7.3,"c":77,"a":83,"h":"The one with the bank vault dragged through Rio.","d":"A","w":[["binder photo 40","Blu-ray"]],"f":0},
-{"t":"The Fast and the Furious: Tokyo Drift","y":2006,"m":110,"p":"PG-13","s":6.1,"c":37,"a":69,"h":"Sideways driving through Tokyo at night.","d":"A","w":[["binder photo 19","DVD"]],"f":0},
-{"t":"Finding Dory","y":2016,"m":97,"p":"PG","s":7.2,"c":94,"h":"Dory remembers she has parents and sets off to find them.","d":"C","w":[["binder photo 55","Blu-ray"]],"f":1},
+{"t":"Fast & Furious","y":2009,"m":107,"p":"PG-13","s":6.5,"c":28,"a":67,"h":"Dom and Brian get back together, and so do the cars.","d":"A","w":[["binder photo 19","DVD"]],"f":0,"q":1},
+{"t":"Fast Five","y":2011,"m":130,"p":"PG-13","s":7.3,"c":77,"a":83,"h":"The one with the bank vault dragged through Rio.","d":"A","w":[["binder photo 40","Blu-ray"]],"f":0,"q":1},
+{"t":"The Fast and the Furious: Tokyo Drift","y":2006,"m":110,"p":"PG-13","s":6.1,"c":37,"a":69,"h":"Sideways driving through Tokyo at night.","d":"A","w":[["binder photo 19","DVD"]],"f":0,"q":1},
+{"t":"Finding Dory","y":2016,"m":97,"p":"PG","s":7.2,"c":94,"h":"Dory remembers she has parents and sets off to find them.","d":"C","w":[["binder photo 55","Blu-ray"]],"f":1,"q":1},
 {"t":"Finding Neverland","y":2004,"m":106,"p":"PG","s":7.6,"c":82,"a":87,"h":"Johnny Depp as the man who wrote Peter Pan, and the boys behind it.","d":"MC","w":[["binder photo 15","DVD"]],"f":1},
 {"t":"First Knight","y":1995,"m":133,"p":"PG-13","s":6.0,"c":43,"a":54,"h":"Sean Connery is Arthur, Richard Gere is Lancelot, and it gets awkward.","d":"RA","w":[["binder photo 19","DVD"]],"f":0},
 {"t":"A Fish Called Wanda","y":1988,"m":107,"p":"R","s":7.5,"c":95,"a":84,"h":"Diamond thieves double-cross each other, with Kevin Kline at his silliest.","d":"L","w":[["binder photo 19","DVD"]],"f":0},
@@ -210,45 +211,45 @@ const FILMS=[
 {"t":"Footloose","y":1984,"m":107,"p":"PG","s":6.6,"c":55,"a":71,"h":"Kevin Bacon against a town that banned dancing.","d":"RC","w":[["binder photo 24","DVD"]],"f":1},
 {"t":"The Forbidden Kingdom","y":2008,"m":105,"p":"PG-13","s":6.5,"c":63,"a":60,"h":"Jackie Chan and Jet Li finally fight, then team up.","d":"AW","w":[["binder photo 18","DVD"]],"f":0},
 {"t":"Force of Nature","y":2020,"m":91,"p":"R","s":4.6,"c":8,"a":17,"h":"A heist in the middle of a hurricane.","d":"A","w":[["binder photo 7","DVD"]],"f":0},
-{"t":"The Fox and the Hound 2","y":2006,"m":69,"p":"G","s":5.1,"c":20,"a":44,"h":"Copper joins a singing dog band, in just over an hour.","d":"C","w":[["binder photo 4","DVD"]],"f":1},
+{"t":"The Fox and the Hound 2","y":2006,"m":69,"p":"G","s":5.1,"c":20,"a":44,"h":"Copper joins a singing dog band, in just over an hour.","d":"C","w":[["binder photo 4","DVD"]],"f":1,"q":1},
 {"t":"Funny People","y":2009,"m":146,"p":"R","s":6.3,"c":69,"a":48,"h":"Adam Sandler gets serious about comedy and dying.","d":"LM","w":[["binder photo 28","DVD"]],"f":0},
 {"t":"G.I. Joe: The Rise of Cobra","y":2009,"m":118,"p":"PG-13","s":5.7,"c":32,"a":50,"h":"Ninjas, lasers and a chase through Paris. Don't overthink it.","d":"A","w":[["binder photo 5","DVD"]],"f":0},
 {"t":"GoodFellas","y":1990,"m":146,"p":"R","s":8.7,"c":93,"a":97,"h":"Scorsese's fastest, funniest and scariest mob story.","d":"TK","w":[["binder photo 36","Blu-ray"]],"f":0},
 {"t":"Green Lantern","y":2011,"m":114,"p":"PG-13","s":5.5,"c":25,"a":45,"h":"Ryan Reynolds gets a magic ring. He's made jokes about it ever since.","d":"AW","w":[["binder photo 17","DVD"],["binder photo 50","DVD"]],"f":0},
 {"t":"The Green Mile","y":1999,"m":189,"p":"R","s":8.6,"c":78,"a":94,"h":"Tom Hanks, a gentle giant and a small miracle. Bring tissues.","d":"MKW","w":[["binder photo 11","DVD"]],"f":0},
-{"t":"Guardians of the Galaxy Vol. 2","y":2017,"m":135,"p":"PG-13","s":7.6,"c":85,"h":"Baby Groot, great songs and a lot of family issues.","d":"LWA","w":[["binder photo 43","Blu-ray"]],"f":0},
+{"t":"Guardians of the Galaxy Vol. 2","y":2017,"m":135,"p":"PG-13","s":7.6,"c":85,"h":"Baby Groot, great songs and a lot of family issues.","d":"LWA","w":[["binder photo 43","Blu-ray"]],"f":0,"q":1},
 {"t":"Half Past Dead","y":2002,"m":98,"p":"PG-13","s":4.6,"c":3,"a":37,"h":"Steven Seagal and Ja Rule are stuck in Alcatraz during a heist.","d":"A","w":[["binder photo 17","DVD"]],"f":0},
 {"t":"Hall Pass","y":2011,"m":106,"p":"R","s":5.9,"c":33,"a":40,"h":"Two husbands get a week off from marriage and waste it well.","d":"L","w":[["binder photo 13","DVD"],["binder photo 52","DVD"]],"f":0},
 {"t":"Harsh Times","y":2005,"m":115,"p":"R","s":6.8,"c":48,"a":55,"h":"Christian Bale as a veteran coming apart in Los Angeles.","d":"DT","w":[["binder photo 26","DVD"]],"f":0},
 {"t":"The Heat","y":2013,"m":117,"p":"R","s":6.6,"c":65,"a":71,"h":"Sandra Bullock is by the book, and Melissa McCarthy threw the book.","d":"LA","w":[["binder photo 5","DVD"]],"f":0},
 {"t":"Hercules","y":2014,"m":97,"p":"PG-13","s":6.0,"c":58,"a":48,"h":"Dwayne Johnson as a Hercules who's mostly good marketing.","d":"AW","w":[["binder photo 26","DVD"]],"f":0},
 {"t":"The Hobbit: An Unexpected Journey","y":2012,"m":169,"p":"PG-13","s":7.8,"c":64,"a":83,"h":"Bilbo leaves home without a handkerchief, and riddles follow.","d":"W","w":[["binder photo 43","Blu-ray"]],"f":0},
-{"t":"The Hobbit: The Desolation of Smaug","y":2013,"m":160,"p":"PG-13","s":7.8,"c":74,"a":85,"h":"Barrels, spiders and a very chatty dragon.","d":"WA","w":[["binder photo 27","DVD"]],"f":0},
+{"t":"The Hobbit: The Desolation of Smaug","y":2013,"m":160,"p":"PG-13","s":7.8,"c":74,"a":85,"h":"Barrels, spiders and a very chatty dragon.","d":"WA","w":[["binder photo 27","DVD"]],"f":0,"q":1},
 {"t":"Hocus Pocus","y":1993,"m":95,"p":"PG","s":6.9,"c":42,"a":72,"h":"Three witches, one black cat and Bette Midler singing.","d":"CLW","w":[["binder photo 39","Blu-ray"]],"f":1},
 {"t":"Home","y":2015,"m":94,"p":"PG","s":6.5,"c":53,"a":64,"h":"A lost alien and a girl on a road trip to find her mom.","d":"C","w":[["binder photo 38","Blu-ray"]],"f":1},
 {"t":"Hook","y":1991,"m":144,"p":"PG","s":6.8,"c":37,"h":"Robin Williams grows up, then remembers how not to.","d":"CWM","w":[["on the shelf","DVD"]],"f":1},
-{"t":"How to Train Your Dragon 2","y":2014,"m":102,"p":"PG","s":7.8,"c":92,"a":90,"h":"Dragons, bigger skies, and one scene that hurts.","d":"WCM","w":[["binder photo 4","DVD"]],"f":1},
+{"t":"How to Train Your Dragon 2","y":2014,"m":102,"p":"PG","s":7.8,"c":92,"a":90,"h":"Dragons, bigger skies, and one scene that hurts.","d":"WCM","w":[["binder photo 4","DVD"]],"f":1,"q":1},
 {"t":"Hugo","y":2011,"m":126,"p":"PG","s":7.5,"c":93,"a":78,"h":"An orphan, a clockwork man and a love letter to early film.","d":"WCM","w":[["binder photo 38","Blu-ray"]],"f":1},
-{"t":"The Hunger Games: Mockingjay - Part 1","y":2014,"m":123,"p":"PG-13","s":6.6,"c":70,"a":71,"h":"Katniss becomes the face of the rebellion.","d":"WK","w":[["binder photo 26","DVD"]],"f":0},
+{"t":"The Hunger Games: Mockingjay - Part 1","y":2014,"m":123,"p":"PG-13","s":6.6,"c":70,"a":71,"h":"Katniss becomes the face of the rebellion.","d":"WK","w":[["binder photo 26","DVD"]],"f":0,"q":1},
 {"t":"The Hunt for Red October","y":1990,"m":135,"p":"PG","s":7.5,"c":89,"a":88,"h":"Sean Connery, a silent submarine and a game of nerves.","d":"T","w":[["binder photo 29","DVD"]],"f":1},
 {"t":"I Am Legend","y":2007,"m":101,"p":"PG-13","s":7.2,"c":68,"a":68,"h":"Will Smith, a very good dog and an empty New York.","d":"DWT","w":[["binder photo 25","DVD"]],"f":0},
 {"t":"I Spy","y":2002,"m":96,"p":"PG-13","s":5.4,"c":13,"a":33,"h":"Eddie Murphy and Owen Wilson bicker their way through a spy mission.","d":"LA","w":[["binder photo 7","DVD"]],"f":0},
 {"t":"I, Frankenstein","y":2014,"m":93,"p":"PG-13","s":5.1,"c":5,"h":"Frankenstein's creature fights demons alongside gargoyles.","d":"WAD","w":[["binder photo 56","Blu-ray"]],"n":"The catalog lists this as a 3D Blu-ray, so check that your player and TV can show it.","f":0},
-{"t":"Ice Age: The Meltdown","y":2006,"m":91,"p":"PG","s":6.8,"c":56,"a":71,"h":"The herd heads for higher ground, and a squirrel still wants that acorn.","d":"CL","w":[["binder photo 2","DVD"]],"f":1},
+{"t":"Ice Age: The Meltdown","y":2006,"m":91,"p":"PG","s":6.8,"c":56,"a":71,"h":"The herd heads for higher ground, and a squirrel still wants that acorn.","d":"CL","w":[["binder photo 2","DVD"]],"f":1,"q":1},
 {"t":"In the Name of the King: A Dungeon Siege Tale","y":2008,"m":127,"p":"PG-13","s":3.8,"c":4,"a":23,"h":"Jason Statham as a farmer named Farmer in a fantasy war.","d":"WA","w":[["binder photo 19","DVD"]],"f":0},
 {"t":"The Indian in the Cupboard","y":1995,"m":96,"p":"PG","s":6.0,"c":70,"a":41,"h":"A boy's toy cupboard brings a tiny warrior to life.","d":"WC","w":[["binder photo 1","DVD"]],"f":1},
 {"t":"Interstellar","y":2014,"m":169,"p":"PG-13","s":8.7,"c":73,"a":87,"h":"Space, time, and a dad trying to keep a promise.","d":"WMK","w":[["binder photo 9","DVD"]],"f":0},
 {"t":"The Iron Giant","y":1999,"m":86,"p":"PG","s":8.1,"c":96,"h":"A boy and his giant robot. You will probably cry.","d":"CWM","w":[["on the shelf","DVD"]],"n":"Yours is the Signature Edition, which may run a little longer.","f":1},
-{"t":"Iron Man 2","y":2010,"m":124,"p":"PG-13","s":6.9,"c":72,"a":71,"h":"Tony Stark throws a party, picks fights and meets Black Widow.","d":"A","w":[["binder photo 17","DVD"]],"f":0},
-{"t":"Iron Man 3","y":2013,"m":130,"p":"PG-13","s":7.1,"c":79,"a":78,"h":"A Marvel movie that's secretly set at Christmas.","d":"AH","w":[["binder photo 17","DVD"]],"f":0},
+{"t":"Iron Man 2","y":2010,"m":124,"p":"PG-13","s":6.9,"c":72,"a":71,"h":"Tony Stark throws a party, picks fights and meets Black Widow.","d":"A","w":[["binder photo 17","DVD"]],"f":0,"q":1},
+{"t":"Iron Man 3","y":2013,"m":130,"p":"PG-13","s":7.1,"c":79,"a":78,"h":"A Marvel movie that's secretly set at Christmas.","d":"AH","w":[["binder photo 17","DVD"]],"f":0,"q":1},
 {"t":"Jack Ryan: Shadow Recruit","y":2014,"m":105,"p":"PG-13","s":6.2,"c":55,"h":"Chris Pine as a young Jack Ryan on his first messy job.","d":"TA","w":[["binder photo 56","Blu-ray"]],"f":0},
 {"t":"Jeff Dunham: Spark of Insanity","y":2007,"m":79,"s":7.9,"h":"Stand-up with Walter, Peanut and Achmed the Dead Terrorist.","d":"L","w":[["binder photo 14","DVD"]],"f":0},
 {"t":"Jersey Girl","y":2004,"m":103,"p":"PG-13","s":6.2,"c":43,"a":48,"h":"Ben Affleck as a single dad learning to like New Jersey.","d":"RM","w":[["binder photo 31","DVD"]],"f":0},
-{"t":"John Wick: Chapter 2","y":2017,"m":122,"p":"R","s":7.4,"c":89,"a":85,"h":"John Wick pays an old debt in Rome, stylishly.","d":"A","w":[["binder photo 7","DVD"],["binder photo 50","DVD"]],"f":0},
-{"t":"John Wick: Chapter 3 - Parabellum","y":2019,"m":131,"p":"R","s":7.4,"c":89,"a":95,"h":"Everyone in New York is after John Wick, plus there are dogs and horses.","d":"A","w":[["binder photo 41","Blu-ray"]],"f":0},
+{"t":"John Wick: Chapter 2","y":2017,"m":122,"p":"R","s":7.4,"c":89,"a":85,"h":"John Wick pays an old debt in Rome, stylishly.","d":"A","w":[["binder photo 7","DVD"],["binder photo 50","DVD"]],"f":0,"q":1},
+{"t":"John Wick: Chapter 3 - Parabellum","y":2019,"m":131,"p":"R","s":7.4,"c":89,"a":95,"h":"Everyone in New York is after John Wick, plus there are dogs and horses.","d":"A","w":[["binder photo 41","Blu-ray"]],"f":0,"q":1},
 {"t":"Jumanji","y":1995,"m":104,"p":"PG","s":7.1,"c":56,"a":63,"h":"Robin Williams, a board game and a living room full of animals.","d":"WC","w":[["binder photo 2","DVD"]],"f":1},
 {"t":"The Jungle Book","y":1967,"m":78,"p":"G","s":7.6,"c":86,"h":"Baloo, Bagheera and the bare necessities.","d":"C","w":[["on the shelf","DVD"]],"f":1},
-{"t":"Jurassic World","y":2015,"m":124,"p":"PG-13","s":6.9,"c":72,"a":78,"h":"The park is finally open, which goes as well as you'd think.","d":"AW","w":[["binder photo 44","Blu-ray"]],"f":0},
+{"t":"Jurassic World","y":2015,"m":124,"p":"PG-13","s":6.9,"c":72,"a":78,"h":"The park is finally open, which goes as well as you'd think.","d":"AW","w":[["binder photo 44","Blu-ray"]],"f":0,"q":1},
 {"t":"The Karate Kid","y":1984,"m":126,"p":"PG","s":7.4,"c":81,"a":83,"h":"Wax on, wax off, and one perfect kick.","d":"CM","w":[["binder photo 3","DVD"]],"f":1},
 {"t":"Killer Elite","y":2011,"m":120,"p":"R","s":6.4,"c":26,"a":42,"h":"Jason Statham, Clive Owen and Robert De Niro in a hitman standoff.","d":"AT","w":[["binder photo 6","DVD"]],"f":0},
 {"t":"Killers","y":2010,"m":100,"p":"PG-13","s":5.5,"c":10,"a":41,"h":"Katherine Heigl finds out her husband's old job was killing people.","d":"LRA","w":[["binder photo 22","DVD","Killers / The Switch"]],"f":0},
@@ -261,7 +262,7 @@ const FILMS=[
 {"t":"Letters from Iwo Jima","y":2006,"m":141,"p":"R","s":7.8,"c":91,"a":86,"h":"The same battle as Flags of Our Fathers, from the Japanese side.","d":"MK","w":[["binder photo 25","DVD"]],"f":0},
 {"t":"Lewis Black: Stark Raving Black","y":2009,"m":80,"s":7.2,"c":71,"h":"An hour and a bit of Lewis Black being furious.","d":"L","w":[["binder photo 6","DVD"]],"f":0},
 {"t":"The Lion King","y":1994,"m":88,"p":"G","s":8.5,"c":92,"h":"You know every song, and it still gets you.","d":"CM","w":[["binder photo 55","Blu-ray"]],"f":1},
-{"t":"Little Fockers","y":2010,"m":97,"p":"PG-13","s":5.5,"c":9,"h":"The Fockers again, with a Christmas ending.","d":"LH","w":[["binder photo 56","Blu-ray"]],"f":0},
+{"t":"Little Fockers","y":2010,"m":97,"p":"PG-13","s":5.5,"c":9,"h":"The Fockers again, with a Christmas ending.","d":"LH","w":[["binder photo 56","Blu-ray"]],"f":0,"q":1},
 {"t":"The Long Ride Home","y":2001,"m":87,"p":"PG-13","s":5.1,"a":32,"h":"Randy Travis is framed for murder in the Old West.","d":"A","w":[["binder photo 44","DVD"]],"f":0},
 {"t":"Looper","y":2012,"m":119,"p":"R","s":7.4,"c":93,"a":82,"h":"Hitmen, time travel, and Bruce Willis hunted by his younger self.","d":"WTK","w":[["binder photo 11","DVD"]],"f":0},
 {"t":"Lord of War","y":2005,"m":122,"p":"R","s":7.6,"c":62,"a":85,"h":"Nicolas Cage sells guns to everyone and tells you exactly how.","d":"KT","w":[["binder photo 12","DVD"],["binder photo 44","DVD"]],"f":0},
@@ -270,32 +271,32 @@ const FILMS=[
 {"t":"Marley & Me","y":2008,"m":116,"p":"PG","s":7.0,"c":64,"a":75,"h":"The world's worst dog. Have tissues ready for the end.","d":"CM","w":[["binder photo 3","DVD"],["binder photo 54","Blu-ray"]],"f":1},
 {"t":"Master and Commander: The Far Side of the World","y":2003,"m":139,"p":"PG-13","s":7.5,"c":85,"h":"Russell Crowe at sea, with storms, cannons and a cello.","d":"AK","w":[["on the second shelf","DVD"]],"f":0},
 {"t":"The Matrix","y":1999,"m":136,"p":"R","s":8.7,"c":83,"a":85,"h":"Red pill or blue pill. Still the coolest one in the binder.","d":"WAK","w":[["binder photo 16","DVD"]],"f":0},
-{"t":"The Matrix Reloaded","y":2003,"m":138,"p":"R","s":7.2,"c":73,"a":72,"h":"The freeway chase alone is worth the evening.","d":"WA","w":[["binder photo 16","DVD"],["binder photo 52","DVD"]],"f":0},
+{"t":"The Matrix Reloaded","y":2003,"m":138,"p":"R","s":7.2,"c":73,"a":72,"h":"The freeway chase alone is worth the evening.","d":"WA","w":[["binder photo 16","DVD"],["binder photo 52","DVD"]],"f":0,"q":1},
 {"t":"The Matrix Revisited","y":2001,"m":123,"p":"R","s":7.4,"c":71,"a":64,"h":"How they made The Matrix, for when you've already seen The Matrix.","d":"K","w":[["binder photo 16","DVD"]],"f":0},
 {"t":"Mean Streets","y":1973,"m":112,"p":"R","s":7.1,"c":92,"h":"Early Scorsese, with De Niro as the friend who always owes money.","d":"TK","w":[["binder photo 25","DVD"]],"f":0},
-{"t":"Meet the Fockers","y":2004,"m":109,"p":"PG-13","s":6.4,"c":39,"a":58,"h":"Ben Stiller's parents are Dustin Hoffman and Barbra Streisand.","d":"L","w":[["binder photo 12","DVD"]],"f":0},
+{"t":"Meet the Fockers","y":2004,"m":109,"p":"PG-13","s":6.4,"c":39,"a":58,"h":"Ben Stiller's parents are Dustin Hoffman and Barbra Streisand.","d":"L","w":[["binder photo 12","DVD"]],"f":0,"q":1},
 {"t":"Meet the Parents","y":2000,"m":108,"p":"PG-13","s":7.0,"c":85,"a":79,"h":"One weekend with Robert De Niro as your future father-in-law.","d":"L","w":[["binder photo 12","DVD"]],"f":0},
 {"t":"Melinda and Melinda","y":2005,"m":100,"p":"PG-13","s":6.4,"c":52,"a":47,"h":"Woody Allen tells the same story twice, as comedy and as tragedy.","d":"KRL","w":[["binder photo 20","DVD"]],"f":0},
 {"t":"Meltdown","y":1995,"m":101,"p":"R","s":6.1,"a":57,"h":"Jet Li in a Die Hard spoof with real stunts.","d":"AL","w":[["binder photo 21","DVD"]],"f":0},
 {"t":"Memoirs of a Geisha","y":2005,"m":145,"p":"PG-13","s":7.3,"c":34,"a":83,"h":"A lush drama about a girl raised to be a geisha in Kyoto.","d":"RM","w":[["binder photo 20","DVD"]],"f":0},
 {"t":"Men in Black","y":1997,"m":98,"p":"PG-13","s":7.3,"c":91,"a":80,"h":"Will Smith, Tommy Lee Jones and the best suits in the galaxy.","d":"LWA","w":[["binder photo 20","DVD","Men in Black / Men in Black II"]],"f":0},
-{"t":"Men in Black II","y":2002,"m":88,"p":"PG-13","s":6.2,"c":38,"a":45,"h":"Jay needs Kay's memory back, and the worms get more to do.","d":"LWA","w":[["binder photo 20","DVD","Men in Black / Men in Black II"]],"f":0},
+{"t":"Men in Black II","y":2002,"m":88,"p":"PG-13","s":6.2,"c":38,"a":45,"h":"Jay needs Kay's memory back, and the worms get more to do.","d":"LWA","w":[["binder photo 20","DVD","Men in Black / Men in Black II"]],"f":0,"q":1},
 {"t":"Miami Vice","y":2006,"m":135,"p":"R","s":6.1,"c":47,"a":43,"h":"Speedboats, night skies and Michael Mann at his moodiest.","d":"TA","w":[["binder photo 16","DVD"]],"f":0},
 {"t":"Mile 22","y":2018,"m":95,"p":"R","s":6.1,"c":23,"a":44,"h":"Twenty-two miles across a city with everyone shooting.","d":"A","w":[["binder photo 18","DVD"]],"f":0},
 {"t":"Miss March","y":2009,"m":89,"p":"R","s":5.0,"c":5,"a":30,"h":"A very silly, very rude road trip out of a coma.","d":"L","w":[["binder photo 45","DVD"]],"n":"Yours is the unrated disc, which may run a little longer.","f":0},
-{"t":"Mission: Impossible - Rogue Nation","y":2015,"m":131,"p":"PG-13","s":7.4,"c":94,"a":87,"h":"Tom Cruise hangs off a plane, and then it gets better.","d":"AT","w":[["binder photo 40","Blu-ray"]],"f":0},
-{"t":"Mission: Impossible III","y":2006,"m":126,"p":"PG-13","s":6.9,"c":73,"a":70,"h":"Philip Seymour Hoffman is the scariest villain in the series.","d":"AT","w":[["binder photo 26","DVD"]],"f":0},
+{"t":"Mission: Impossible - Rogue Nation","y":2015,"m":131,"p":"PG-13","s":7.4,"c":94,"a":87,"h":"Tom Cruise hangs off a plane, and then it gets better.","d":"AT","w":[["binder photo 40","Blu-ray"]],"f":0,"q":1},
+{"t":"Mission: Impossible III","y":2006,"m":126,"p":"PG-13","s":6.9,"c":73,"a":70,"h":"Philip Seymour Hoffman is the scariest villain in the series.","d":"AT","w":[["binder photo 26","DVD"]],"f":0,"q":1},
 {"t":"The Mod Squad","y":1999,"m":94,"p":"R","s":4.4,"c":3,"h":"Three young offenders go undercover, very much in 1999.","d":"TA","w":[["binder photo 45","DVD"]],"f":0},
 {"t":"Mona Lisa Smile","y":2003,"m":117,"p":"PG-13","s":6.6,"c":33,"a":61,"h":"Julia Roberts asks 1950s Wellesley students what they want.","d":"KM","w":[["binder photo 26","DVD"]],"f":0},
 {"t":"Monty Python and the Holy Grail","y":1975,"m":91,"p":"PG","s":8.1,"c":92,"a":95,"h":"Coconuts, a killer rabbit and the Knights Who Say Ni.","d":"L","w":[["binder photo 24","DVD"]],"f":1},
 {"t":"Mortal Kombat","y":1995,"m":101,"p":"PG-13","s":5.9,"c":44,"a":58,"h":"Lightning gods, a fighting tournament and that theme song.","d":"AW","w":[["binder photo 33","DVD","Mortal Kombat / Mortal Kombat: Annihilation"]],"f":0},
-{"t":"Mortal Kombat: Annihilation","y":1997,"m":95,"p":"PG-13","s":3.6,"c":4,"a":24,"h":"A sequel so messy it's fun with the right friends.","d":"A","w":[["binder photo 33","DVD","Mortal Kombat / Mortal Kombat: Annihilation"]],"f":0},
+{"t":"Mortal Kombat: Annihilation","y":1997,"m":95,"p":"PG-13","s":3.6,"c":4,"a":24,"h":"A sequel so messy it's fun with the right friends.","d":"A","w":[["binder photo 33","DVD","Mortal Kombat / Mortal Kombat: Annihilation"]],"f":0,"q":1},
 {"t":"Mr. & Mrs. Smith","y":2005,"m":120,"p":"PG-13","s":6.5,"c":60,"a":58,"h":"Brad Pitt and Angelina Jolie are married assassins with trust issues.","d":"ARL","w":[["binder photo 5","DVD"]],"f":0},
 {"t":"Mr. Deeds","y":2002,"m":96,"p":"PG-13","s":5.8,"c":22,"a":59,"h":"Adam Sandler inherits billions and would rather have pizza.","d":"LC","w":[["binder photo 23","DVD"]],"f":0},
 {"t":"Mr. Popper's Penguins","y":2011,"m":94,"p":"PG","s":6.0,"c":47,"a":53,"h":"Jim Carrey shares a Manhattan apartment with six penguins.","d":"LC","w":[["binder photo 45","DVD"]],"f":1},
 {"t":"Mulan","y":1998,"m":87,"p":"G","s":7.7,"c":91,"h":"She saves China, with songs you already know.","d":"CMA","w":[["on the shelf","DVD","Mulan / Mulan II"]],"f":1},
-{"t":"Mulan II","y":2004,"m":79,"p":"G","s":5.6,"c":0,"h":"Mulan, three princesses and Mushu causing trouble.","d":"C","w":[["on the shelf","DVD","Mulan / Mulan II"]],"f":1},
-{"t":"The Mummy: Tomb of the Dragon Emperor","y":2008,"m":112,"p":"PG-13","s":5.3,"c":13,"a":30,"h":"Brendan Fraser, Jet Li and some helpful yetis.","d":"AW","w":[["binder page not noted","DVD"]],"f":0},
+{"t":"Mulan II","y":2004,"m":79,"p":"G","s":5.6,"c":0,"h":"Mulan, three princesses and Mushu causing trouble.","d":"C","w":[["on the shelf","DVD","Mulan / Mulan II"]],"f":1,"q":1},
+{"t":"The Mummy: Tomb of the Dragon Emperor","y":2008,"m":112,"p":"PG-13","s":5.3,"c":13,"a":30,"h":"Brendan Fraser, Jet Li and some helpful yetis.","d":"AW","w":[["binder page not noted","DVD"]],"f":0,"q":1},
 {"t":"Munich","y":2005,"m":164,"p":"R","s":7.5,"c":78,"a":83,"h":"Spielberg's tense, uneasy thriller about revenge after 1972.","d":"TK","w":[["binder photo 25","DVD"]],"f":0},
 {"t":"Murph: The Protector","y":2013,"m":79,"p":"PG","c":75,"a":89,"h":"Friends and family remember Navy SEAL Michael Murphy.","d":"M","w":[["binder photo 20","DVD"]],"f":1},
 {"t":"Music from Another Room","y":1998,"m":104,"p":"PG-13","s":6.2,"c":43,"h":"Jude Law is sure he met the love of his life at her birth.","d":"R","w":[["binder photo 45","DVD"]],"f":0},
@@ -313,7 +314,7 @@ const FILMS=[
 {"t":"The Nun","y":2018,"m":96,"p":"R","s":5.4,"c":24,"a":35,"h":"A nun, an abbey in Romania and something in the hallway.","d":"D","w":[["binder photo 40","Blu-ray"]],"f":0},
 {"t":"Office Space","y":1999,"m":89,"p":"R","s":7.6,"c":82,"a":93,"h":"For anyone who's ever wanted to take a bat to the printer.","d":"L","w":[["binder photo 34","DVD"]],"f":0},
 {"t":"Old School","y":2003,"m":90,"p":"R","s":7.0,"c":61,"a":86,"h":"Grown men start a fraternity, and Will Ferrell goes streaking.","d":"L","w":[["binder photo 15","DVD"]],"f":0},
-{"t":"Once Upon a Time in Mexico","y":2003,"m":101,"p":"R","s":6.3,"c":67,"a":64,"h":"Antonio Banderas, Johnny Depp and a guitar case full of trouble.","d":"A","w":[["binder photo 12","DVD"],["binder photo 51","DVD"]],"f":0},
+{"t":"Once Upon a Time in Mexico","y":2003,"m":101,"p":"R","s":6.3,"c":67,"a":64,"h":"Antonio Banderas, Johnny Depp and a guitar case full of trouble.","d":"A","w":[["binder photo 12","DVD"],["binder photo 51","DVD"]],"f":0,"q":1},
 {"t":"One Night at McCool's","y":2001,"m":93,"p":"R","s":6.2,"c":33,"a":41,"h":"Three men tell three versions of the same dangerous woman.","d":"LD","w":[["binder photo 21","DVD"]],"f":0},
 {"t":"Ottolenghi and the Cakes of Versailles","y":2020,"m":75,"s":6.1,"h":"Jelly, chocolate and wobbling cake at the Met. Have dessert ready.","d":"KC","w":[["in the case stack","DVD"]],"f":0},
 {"t":"Ouija","y":2014,"m":85,"p":"PG-13","s":4.5,"c":6,"h":"Teenagers and a Ouija board, so you know how this goes.","d":"D","w":[["binder photo 41","Blu-ray"]],"f":0},
@@ -333,7 +334,7 @@ const FILMS=[
 {"t":"Peter Pan","y":1953,"m":76,"p":"G","s":7.2,"c":78,"h":"Flying, pirates and a crocodile with a clock, in 76 minutes.","d":"CW","w":[["on the shelf","DVD"]],"f":1},
 {"t":"Philomena","y":2013,"m":97,"p":"PG-13","s":7.6,"c":91,"a":89,"h":"Judi Dench looks for her son, with Steve Coogan along for the drive.","d":"MK","w":[["binder photo 22","DVD"]],"f":0},
 {"t":"Pioneer","y":2013,"m":106,"p":"R","s":6.0,"c":55,"a":32,"h":"Norwegian deep-sea divers, big oil and a cover-up.","d":"T","w":[["binder photo 21","DVD"]],"f":0},
-{"t":"Pirates of the Caribbean: At World's End","y":2007,"m":168,"p":"PG-13","s":7.2,"c":43,"a":72,"h":"Pirates, a whirlpool battle and three hours of double-crossing.","d":"AW","w":[["binder photo 27","DVD"]],"f":0},
+{"t":"Pirates of the Caribbean: At World's End","y":2007,"m":168,"p":"PG-13","s":7.2,"c":43,"a":72,"h":"Pirates, a whirlpool battle and three hours of double-crossing.","d":"AW","w":[["binder photo 27","DVD"]],"f":0,"q":1},
 {"t":"Platoon","y":1986,"m":120,"p":"R","s":8.0,"c":89,"a":93,"h":"Oliver Stone's Vietnam, from someone who was there.","d":"MK","w":[["binder photo 23","DVD"]],"f":0},
 {"t":"Police Academy","y":1984,"m":95,"p":"R","s":6.8,"c":58,"a":64,"h":"The recruits nobody wanted, plus the guy who does the noises.","d":"L","w":[["binder photo 8","DVD"]],"f":0},
 {"t":"Presumed Innocent","y":1990,"m":127,"p":"R","s":6.9,"c":86,"a":67,"h":"Harrison Ford is on trial for murder, and the ending stays with you.","d":"TK","w":[["binder photo 16","DVD"]],"f":0},
@@ -342,7 +343,7 @@ const FILMS=[
 {"t":"A Quiet Place","y":2018,"m":92,"p":"PG-13","s":7.5,"c":96,"a":83,"h":"A family has to live in total silence, so mute your phone.","d":"TD","w":[["binder photo 37","Blu-ray"]],"f":0},
 {"t":"Quills","y":2000,"m":123,"p":"R","s":7.2,"c":74,"a":83,"h":"Geoffrey Rush as the Marquis de Sade, who won't stop writing.","d":"KD","w":[["binder photo 11","DVD"]],"f":0},
 {"t":"Rain Man","y":1988,"m":133,"p":"R","s":8.0,"c":88,"a":90,"h":"Tom Cruise and Dustin Hoffman, coast to coast and through Vegas.","d":"MK","w":[["binder photo 17","DVD"]],"f":0},
-{"t":"Ralph Breaks the Internet","y":2018,"m":112,"p":"PG","s":7.0,"c":88,"a":64,"h":"Ralph breaks into the internet, and the princesses steal it.","d":"CL","w":[["binder photo 38","Blu-ray"]],"f":1},
+{"t":"Ralph Breaks the Internet","y":2018,"m":112,"p":"PG","s":7.0,"c":88,"a":64,"h":"Ralph breaks into the internet, and the princesses steal it.","d":"CL","w":[["binder photo 38","Blu-ray"]],"f":1,"q":1},
 {"t":"The Ranger, the Cook and a Hole in the Sky","y":1995,"m":97,"p":"PG","s":6.4,"a":60,"h":"A summer with the Forest Service in Montana, 1919.","d":"CK","w":[["binder photo 7","DVD"]],"f":1},
 {"t":"Reservation Road","y":2007,"m":102,"p":"R","s":6.6,"c":36,"a":52,"h":"Two fathers and one accident neither can get past.","d":"M","w":[["binder photo 30","DVD"]],"f":0},
 {"t":"RoboCop","y":2014,"m":117,"p":"PG-13","s":6.1,"c":49,"a":49,"h":"A detective wakes up as a machine, with Gary Oldman to blame.","d":"AW","w":[["binder photo 18","DVD"]],"f":0},
@@ -356,40 +357,40 @@ const FILMS=[
 {"t":"Signs","y":2002,"m":106,"p":"PG-13","s":6.8,"c":76,"a":67,"h":"Crop circles, tinfoil hats and Shyamalan at his creepiest.","d":"TDW","w":[["binder photo 6","DVD"]],"f":0},
 {"t":"Sing","y":2016,"m":108,"p":"PG","s":7.1,"c":71,"a":73,"h":"Animals, a singing contest and a theater that needs saving.","d":"C","w":[["binder photo 39","Blu-ray"]],"f":1},
 {"t":"Sisters","y":2015,"m":122,"p":"R","s":6.0,"c":60,"h":"Tina Fey and Amy Poehler throw one last party at their parents' house.","d":"L","w":[["binder photo 56","Blu-ray"]],"cut":"unrated cut on this disc","f":0},
-{"t":"Skyfall","y":2012,"m":143,"p":"PG-13","s":7.8,"c":92,"a":86,"h":"The best-looking Bond, with a villain who gets personal.","d":"AT","w":[["binder photo 41","Blu-ray"]],"f":0},
+{"t":"Skyfall","y":2012,"m":143,"p":"PG-13","s":7.8,"c":92,"a":86,"h":"The best-looking Bond, with a villain who gets personal.","d":"AT","w":[["binder photo 41","Blu-ray"]],"f":0,"q":1},
 {"t":"Sleeping Beauty","y":1959,"m":75,"p":"G","s":7.2,"c":94,"a":80,"h":"The prettiest Disney classic, with Maleficent in charge.","d":"CW","w":[["binder photo 4","DVD"]],"f":1},
 {"t":"Speechless","y":1994,"m":99,"p":"PG-13","s":5.8,"c":15,"a":33,"h":"Michael Keaton and Geena Davis write speeches for rival candidates.","d":"RL","w":[["binder photo 12","DVD"]],"f":0},
-{"t":"Spider-Man 2","y":2004,"m":127,"p":"PG-13","s":7.5,"c":93,"a":82,"h":"Doc Ock, the train scene, and Peter having a terrible week.","d":"AM","w":[["binder photo 23","DVD"],["binder photo 53","DVD"]],"f":0},
-{"t":"Spider-Man 3","y":2007,"m":139,"p":"PG-13","s":6.3,"c":62,"a":51,"h":"Three villains, one black suit and that dance.","d":"A","w":[["binder photo 23","DVD"]],"f":0},
-{"t":"Spy Kids 3-D: Game Over","y":2003,"m":89,"p":"PG","s":4.5,"c":45,"a":25,"h":"A kid gets stuck in a video game, very loudly.","d":"CW","w":[["binder photo 3","DVD"]],"n":"You have two discs, one in 2-D and one in 3-D. They are together in the binder.","f":1},
+{"t":"Spider-Man 2","y":2004,"m":127,"p":"PG-13","s":7.5,"c":93,"a":82,"h":"Doc Ock, the train scene, and Peter having a terrible week.","d":"AM","w":[["binder photo 23","DVD"],["binder photo 53","DVD"]],"f":0,"q":1},
+{"t":"Spider-Man 3","y":2007,"m":139,"p":"PG-13","s":6.3,"c":62,"a":51,"h":"Three villains, one black suit and that dance.","d":"A","w":[["binder photo 23","DVD"]],"f":0,"q":1},
+{"t":"Spy Kids 3-D: Game Over","y":2003,"m":89,"p":"PG","s":4.5,"c":45,"a":25,"h":"A kid gets stuck in a video game, very loudly.","d":"CW","w":[["binder photo 3","DVD"]],"n":"You have two discs, one in 2-D and one in 3-D. They are together in the binder.","f":1,"q":1},
 {"t":"Star Trek","y":2009,"m":126,"p":"PG-13","s":7.9,"c":94,"a":91,"h":"Young Kirk and Spock, fast and fun even if you're new to it.","d":"WA","w":[["binder photo 22","DVD"]],"f":0},
-{"t":"Star Trek Beyond","y":2016,"m":122,"p":"PG-13","s":7.0,"c":86,"a":79,"h":"The crew gets stranded, and the Beastie Boys save the day.","d":"WA","w":[["binder photo 22","DVD"]],"f":0},
-{"t":"Star Trek: Nemesis","y":2002,"m":117,"p":"PG-13","s":6.4,"c":37,"a":48,"h":"Picard meets his clone, a young Tom Hardy.","d":"WA","w":[["binder photo 8","DVD"]],"f":0},
-{"t":"Star Wars: Episode III - Revenge of the Sith","y":2005,"m":140,"p":"PG-13","s":7.7,"c":79,"a":66,"h":"Anakin falls, and the lightsaber fight is a long one.","d":"WA","w":[["binder photo 12","DVD"]],"f":0},
-{"t":"Star Wars: The Force Awakens","y":2015,"m":138,"p":"PG-13","s":7.7,"c":93,"h":"New heroes, old friends and the Falcon back in the air.","d":"WA","w":[["binder photo 55","Blu-ray"]],"f":0},
-{"t":"Stuart Little 2","y":2002,"m":78,"p":"PG","s":5.5,"c":82,"a":42,"h":"A small mouse in a small plane, in under an hour and a half.","d":"C","w":[["binder photo 2","DVD"]],"f":1},
+{"t":"Star Trek Beyond","y":2016,"m":122,"p":"PG-13","s":7.0,"c":86,"a":79,"h":"The crew gets stranded, and the Beastie Boys save the day.","d":"WA","w":[["binder photo 22","DVD"]],"f":0,"q":1},
+{"t":"Star Trek: Nemesis","y":2002,"m":117,"p":"PG-13","s":6.4,"c":37,"a":48,"h":"Picard meets his clone, a young Tom Hardy.","d":"WA","w":[["binder photo 8","DVD"]],"f":0,"q":1},
+{"t":"Star Wars: Episode III - Revenge of the Sith","y":2005,"m":140,"p":"PG-13","s":7.7,"c":79,"a":66,"h":"Anakin falls, and the lightsaber fight is a long one.","d":"WA","w":[["binder photo 12","DVD"]],"f":0,"q":1},
+{"t":"Star Wars: The Force Awakens","y":2015,"m":138,"p":"PG-13","s":7.7,"c":93,"h":"New heroes, old friends and the Falcon back in the air.","d":"WA","w":[["binder photo 55","Blu-ray"]],"f":0,"q":1},
+{"t":"Stuart Little 2","y":2002,"m":78,"p":"PG","s":5.5,"c":82,"a":42,"h":"A small mouse in a small plane, in under an hour and a half.","d":"C","w":[["binder photo 2","DVD"]],"f":1,"q":1},
 {"t":"Submarine","y":2010,"m":97,"p":"R","s":7.3,"c":88,"a":82,"h":"A funny, awkward Welsh teenager tries to manage first love and his parents.","d":"LRK","w":[["binder photo 17","DVD"]],"n":"This is a UK disc (region 2), so it may not play on a US player.","f":0},
 {"t":"Sully","y":2016,"m":96,"p":"PG-13","s":7.4,"c":85,"a":84,"h":"Tom Hanks lands on the Hudson, then has to defend it.","d":"TK","w":[["binder photo 10","DVD"]],"f":0},
 {"t":"Swingers","y":1996,"m":96,"p":"R","s":7.2,"c":87,"a":88,"h":"Vince Vaughn, swing dancing and terrible dating advice.","d":"LC","w":[["binder photo 30","DVD"]],"f":0},
 {"t":"The Switch","y":2010,"m":101,"p":"PG-13","s":6.1,"c":54,"a":44,"h":"Jason Bateman has a secret, and it looks just like him.","d":"RLM","w":[["binder photo 22","DVD","Killers / The Switch"]],"f":0},
-{"t":"Taken 2","y":2012,"m":92,"p":"PG-13","s":6.2,"c":22,"a":52,"h":"Liam Neeson's family trip to Istanbul, with grenades.","d":"A","w":[["binder photo 7","DVD"]],"f":0},
+{"t":"Taken 2","y":2012,"m":92,"p":"PG-13","s":6.2,"c":22,"a":52,"h":"Liam Neeson's family trip to Istanbul, with grenades.","d":"A","w":[["binder photo 7","DVD"]],"f":0,"q":1},
 {"t":"Talk to Her","y":2002,"m":112,"p":"R","s":7.9,"c":91,"a":92,"h":"Almodóvar's strange, tender story of two men at two bedsides.","d":"MRK","w":[["binder photo 25","DVD"]],"f":0},
 {"t":"Tarzan","y":1999,"m":88,"p":"G","s":7.3,"c":90,"h":"Vines, gorillas and a Phil Collins soundtrack.","d":"CM","w":[["on the second shelf","DVD"]],"f":1},
 {"t":"Ted","y":2012,"m":106,"p":"R","s":6.9,"c":68,"a":73,"h":"A grown man and his foul-mouthed teddy bear.","d":"L","w":[["binder photo 14","DVD"],["binder photo 50","DVD"]],"f":0},
 {"t":"Teenage Mutant Ninja Turtles","y":2014,"m":101,"p":"PG-13","s":5.8,"c":20,"a":50,"h":"Four turtles, one truck and a very long snow slide.","d":"A","w":[["binder photo 33","DVD"]],"f":0},
-{"t":"Thor: The Dark World","y":2013,"m":111,"p":"PG-13","s":6.7,"c":67,"a":74,"h":"Thor and Loki have to work together, which is the fun part.","d":"WA","w":[["binder photo 8","DVD"]],"f":0},
+{"t":"Thor: The Dark World","y":2013,"m":111,"p":"PG-13","s":6.7,"c":67,"a":74,"h":"Thor and Loki have to work together, which is the fun part.","d":"WA","w":[["binder photo 8","DVD"]],"f":0,"q":1},
 {"t":"The Three Stooges","y":2012,"m":92,"p":"PG","s":5.2,"c":51,"a":48,"h":"Eye pokes and nyuk nyuks, updated but not by much.","d":"L","w":[["binder photo 16","DVD"]],"f":1},
 {"t":"Titanic","y":1997,"m":195,"p":"PG-13","s":8.0,"c":88,"a":69,"h":"Three hours, one iceberg and there was room on the door.","d":"RM","w":[["binder photo 34","DVD"]],"f":0},
 {"t":"Tom and Jerry: Shiver Me Whiskers","y":2006,"m":74,"s":6.4,"a":63,"h":"Tom and Jerry go looking for pirate treasure.","d":"C","w":[["binder photo 18","DVD"]],"f":1},
 {"t":"Tom and Jerry: The Movie","y":1992,"m":84,"p":"G","s":5.5,"c":15,"a":41,"h":"The one where the cat and mouse talk to each other.","d":"C","w":[["binder photo 3","DVD"]],"f":1},
 {"t":"Tora! Tora! Tora!","y":1970,"m":143,"p":"G","s":7.5,"c":59,"a":81,"h":"Pearl Harbor told from both sides, hour by hour.","d":"TK","w":[["binder photo 33","DVD"]],"f":1},
 {"t":"The Tourist","y":2010,"m":104,"p":"PG-13","s":6.0,"c":21,"a":42,"h":"Angelina Jolie, Johnny Depp and a lot of Venice.","d":"RT","w":[["binder photo 29","DVD"]],"f":0},
-{"t":"Twin Peaks: Fire Walk with Me","y":1992,"m":135,"p":"R","s":7.3,"c":63,"h":"Laura Palmer's last week. Save it for a brave night.","d":"DK","w":[["on the shelf","Blu-ray"]],"f":0},
+{"t":"Twin Peaks: Fire Walk with Me","y":1992,"m":135,"p":"R","s":7.3,"c":63,"h":"Laura Palmer's last week. Save it for a brave night.","d":"DK","w":[["on the shelf","Blu-ray"]],"f":0,"q":1},
 {"t":"Tyler Perry's Acrimony","y":2018,"m":120,"p":"R","s":5.9,"c":19,"a":67,"h":"Taraji P. Henson has had enough, and tells you why.","d":"TD","w":[["binder photo 35","DVD"]],"f":0},
 {"t":"Up","y":2009,"m":96,"p":"PG","s":8.3,"c":98,"a":90,"h":"The first ten minutes, then balloons, then a good dog.","d":"CMW","w":[["binder photo 3","DVD"]],"f":1},
 {"t":"The Upside","y":2019,"m":126,"p":"PG-13","s":7.1,"c":43,"a":81,"h":"Kevin Hart and Bryan Cranston make an unlikely, warm pair.","d":"CML","w":[["binder photo 24","DVD"]],"f":0},
-{"t":"Vacation","y":2015,"m":99,"p":"R","s":6.2,"c":27,"a":45,"h":"A new Griswold drives his own family to Walley World.","d":"L","w":[["binder photo 24","DVD"]],"f":0},
-{"t":"Vegas Vacation","y":1997,"m":95,"p":"PG","s":6.0,"c":14,"a":51,"h":"The Griswolds lose their savings in Las Vegas.","d":"L","w":[["binder photo 7","DVD"]],"f":1},
+{"t":"Vacation","y":2015,"m":99,"p":"R","s":6.2,"c":27,"a":45,"h":"A new Griswold drives his own family to Walley World.","d":"L","w":[["binder photo 24","DVD"]],"f":0,"q":1},
+{"t":"Vegas Vacation","y":1997,"m":95,"p":"PG","s":6.0,"c":14,"a":51,"h":"The Griswolds lose their savings in Las Vegas.","d":"L","w":[["binder photo 7","DVD"]],"f":1,"q":1},
 {"t":"Walking with Dinosaurs: The Movie","y":2013,"m":87,"p":"PG","s":5.2,"c":23,"a":41,"h":"A small dinosaur grows up on a long walk.","d":"C","w":[["binder photo 5","DVD"],["binder photo 49","DVD"],["binder photo 51","DVD"]],"f":1},
 {"t":"War","y":2007,"m":103,"p":"R","s":6.2,"c":14,"a":51,"h":"Jet Li against Jason Statham, with a twist.","d":"A","w":[["binder photo 36","Blu-ray"]],"f":0},
 {"t":"The Warrior's Way","y":2010,"m":100,"p":"R","s":6.3,"c":34,"a":47,"h":"A swordsman, a baby and a circus town in the Old West.","d":"AW","w":[["binder photo 15","DVD"]],"f":0},
@@ -400,15 +401,15 @@ const FILMS=[
 {"t":"What's Your Number?","y":2011,"m":106,"p":"R","s":6.1,"c":23,"a":44,"h":"Anna Faris looks through her exes, helped by Chris Evans.","d":"RL","w":[["binder photo 15","DVD"]],"f":0},
 {"t":"Wild Hogs","y":2007,"m":99,"p":"PG-13","s":5.9,"c":14,"a":61,"h":"Four suburban guys on motorcycles meet actual bikers.","d":"LC","w":[["binder photo 14","DVD"]],"f":0},
 {"t":"The Wizard of Oz","y":1939,"m":101,"p":"G","s":8.1,"c":98,"h":"Off to see the wizard, in color, after a while.","d":"WC","w":[["binder photo 54","Blu-ray"]],"f":1},
-{"t":"The Wolverine","y":2013,"m":126,"p":"PG-13","s":6.7,"c":70,"a":69,"h":"Hugh Jackman in Japan, with a fight on top of a bullet train.","d":"A","w":[["binder photo 19","DVD"]],"f":0},
-{"t":"Wrath of the Titans","y":2012,"m":99,"p":"PG-13","s":5.7,"c":26,"h":"More gods, more monsters and a very big lava titan.","d":"WA","w":[["binder photo 24","DVD"]],"f":0},
+{"t":"The Wolverine","y":2013,"m":126,"p":"PG-13","s":6.7,"c":70,"a":69,"h":"Hugh Jackman in Japan, with a fight on top of a bullet train.","d":"A","w":[["binder photo 19","DVD"]],"f":0,"q":1},
+{"t":"Wrath of the Titans","y":2012,"m":99,"p":"PG-13","s":5.7,"c":26,"h":"More gods, more monsters and a very big lava titan.","d":"WA","w":[["binder photo 24","DVD"]],"f":0,"q":1},
 {"t":"X-Men","y":2000,"m":104,"p":"PG-13","s":7.3,"c":82,"a":83,"h":"Wolverine meets Professor X, back when this was new.","d":"AW","w":[["binder photo 32","DVD"]],"f":0},
-{"t":"X-Men: Apocalypse","y":2016,"m":143,"p":"PG-13","s":6.8,"c":47,"a":64,"h":"An ancient mutant wakes up and wants to start over.","d":"AW","w":[["binder photo 32","DVD"]],"f":0},
+{"t":"X-Men: Apocalypse","y":2016,"m":143,"p":"PG-13","s":6.8,"c":47,"a":64,"h":"An ancient mutant wakes up and wants to start over.","d":"AW","w":[["binder photo 32","DVD"]],"f":0,"q":1},
 {"t":"The Year Without a Santa Claus","y":1974,"m":51,"s":7.7,"c":90,"a":83,"h":"Snow Miser and Heat Miser, in under an hour.","d":"HC","w":[["binder photo 31","DVD"]],"f":1},
 {"t":"You Don't Mess with the Zohan","y":2008,"m":113,"p":"PG-13","s":5.6,"c":37,"a":45,"h":"Adam Sandler is a commando who only wants to cut hair.","d":"L","w":[["binder photo 14","DVD"]],"f":0},
 {"t":"You, Me and Dupree","y":2006,"m":109,"p":"PG-13","s":5.6,"c":21,"a":50,"h":"Owen Wilson won't leave his newlywed friends' couch.","d":"L","w":[["binder photo 13","DVD"]],"f":0},
 {"t":"Zootopia","y":2016,"m":108,"p":"PG","s":8.0,"c":98,"h":"A bunny cop, a fox con man and a sloth at the DMV.","d":"CLK","w":[["binder photo 55","Blu-ray"]],"f":1},
-{"t":"xXx: Return of Xander Cage","y":2017,"m":102,"p":"PG-13","s":5.2,"c":46,"a":37,"h":"Skateboards, surfing motorcycles and no gravity.","d":"A","w":[["binder photo 37","Blu-ray"]],"f":0}
+{"t":"xXx: Return of Xander Cage","y":2017,"m":102,"p":"PG-13","s":5.2,"c":46,"a":37,"h":"Skateboards, surfing motorcycles and no gravity.","d":"A","w":[["binder photo 37","Blu-ray"]],"f":0,"q":1}
 ];
 const TV=[
 {"t":"SpongeBob SquarePants","y":1999,"s":8.2,"c":78.0,"h":"Two discs of SpongeBob for when nobody can agree.","d":"LC","w":[["binder photo 3","DVD"]],"f":0,"se":"Discs 1 and 2"},
@@ -432,7 +433,7 @@ const TV=[
 {"t":"Twin Peaks","y":1990,"s":8.7,"h":"Who killed Laura Palmer, with cherry pie and good coffee.","d":"DTK","w":[["on the second shelf","DVD"]],"f":0,"se":"The original series"}
 ];
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-let S={kind:'film',mood:'',time:0,rate:0,fam:false,dvd:false},hist=[],pos=-1,seen=new Set();
+let S={kind:'film',mood:'',time:0,rate:0,fam:false,dvd:false,seq:false},hist=[],pos=-1,seen=new Set();
 const KEY='movie-night-filters';
 const nm=c=>M.find(m=>m[0]===c)[1];
 const len=m=>m?`${Math.floor(m/60)?Math.floor(m/60)+' h ':''}${m%60?m%60+(m<60?' min':''):''}`.trim():'length unknown';
@@ -440,7 +441,7 @@ const pool=()=>S.kind==='tv'?TV:FILMS;
 const copies=(f,s=S)=>s.dvd?f.w.filter(w=>w[1]==='DVD'):f.w;
 function fits(f,s=S){
   return (!s.mood||f.d.includes(s.mood))&&(!s.rate||(f.s!=null&&f.s>=s.rate))&&copies(f,s).length>0&&
-    (s.kind==='tv'||((!s.time||(f.m!=null&&f.m<=s.time))&&(!s.fam||f.f)));
+    (s.kind==='tv'||((!s.time||(f.m!=null&&f.m<=s.time))&&(!s.fam||f.f)&&(!s.seq||!f.q)));
 }
 const match=s=>(s.kind==='tv'?TV:FILMS).filter(f=>fits(f,s));
 const cur=()=>hist[pos];
@@ -459,8 +460,8 @@ function ends(m){const d=new Date(Date.now()+m*6e4);return d.toLocaleTimeString(
 function render(spin){
   M.forEach(([c],i)=>$('m'+i).setAttribute('aria-pressed',S.mood===c));
   $('k-film').setAttribute('aria-pressed',S.kind==='film');$('k-tv').setAttribute('aria-pressed',S.kind==='tv');
-  $('l-time').hidden=$('l-fam').hidden=S.kind==='tv';
-  $('time').value=S.time;$('rate').value=S.rate;$('fam').checked=S.fam;$('dvd').checked=S.dvd;
+  $('l-time').hidden=$('l-fam').hidden=$('l-seq').hidden=S.kind==='tv';
+  $('time').value=S.time;$('rate').value=S.rate;$('fam').checked=S.fam;$('dvd').checked=S.dvd;$('seq').checked=S.seq;
   const ok=match(S),f=ok.length?cur():null,p=$('pick'),D=$('disc');p.replaceChildren();
   const [bg,ink]=f?INK[S.mood&&f.d.includes(S.mood)?S.mood:f.d[0]]:['#d5dae2','#33060f'];
   D.style.setProperty('--print',bg);D.style.setProperty('--print-ink',ink);
@@ -485,8 +486,8 @@ function render(spin){
     $('dt').textContent='Nothing fits';$('ds').textContent='';
     p.append(el('h2','No disc fits all of that'),el('p','Loosen one thing and you\u2019ll have something to watch:','why'));
     const x=el('div',null,'fix');
-    const opt=[[S.time&&{time:0},'Any length'],[S.rate&&{rate:0},'Any rating'],[S.mood&&{mood:''},'Any mood'],[S.fam&&{fam:false},'Any age rating'],[S.dvd&&{dvd:false},'Include Blu-rays']].filter(o=>o[0]).map(o=>[...o,match({...S,...o[0]}).length]).filter(o=>o[2]);
-    if(!opt.length)opt.push([{mood:'',time:0,rate:0,fam:false,dvd:false},'Clear everything',match({kind:S.kind}).length||pool().length]);
+    const opt=[[S.time&&{time:0},'Any length'],[S.rate&&{rate:0},'Any rating'],[S.mood&&{mood:''},'Any mood'],[S.fam&&{fam:false},'Any age rating'],[S.dvd&&{dvd:false},'Include Blu-rays'],[S.kind==='film'&&S.seq&&{seq:false},'Include sequels']].filter(o=>o[0]).map(o=>[...o,match({...S,...o[0]}).length]).filter(o=>o[2]);
+    if(!opt.length)opt.push([{mood:'',time:0,rate:0,fam:false,dvd:false,seq:false},'Clear everything',match({kind:S.kind}).length||pool().length]);
     opt.forEach(([ch,l,c],i)=>{const b=el('button',`${l} (${c} ${c===1?'title':'titles'})`);b.id='fix'+i;b.type='button';b.onclick=()=>set(ch);x.append(b)});
     p.append(x);
   }
@@ -510,7 +511,7 @@ function set(ch){
 M.forEach(([c,l],i)=>{const b=el('button',l,'chip');b.type='button';b.id='m'+i;b.onclick=()=>set({mood:c});$('moods').append(b)});
 $('k-film').onclick=()=>set({kind:'film'});$('k-tv').onclick=()=>set({kind:'tv'});
 $('time').onchange=e=>set({time:+e.target.value});$('rate').onchange=e=>set({rate:+e.target.value});
-$('fam').onchange=e=>set({fam:e.target.checked});$('dvd').onchange=e=>set({dvd:e.target.checked});
+$('fam').onchange=e=>set({fam:e.target.checked});$('dvd').onchange=e=>set({dvd:e.target.checked});$('seq').onchange=e=>set({seq:e.target.checked});
 $('go').onclick=()=>{draw();render(true);save()};
 $('back').onclick=()=>{let i=pos-1;while(i>0&&!fits(hist[i]))i--;if(i>=0&&fits(hist[i])){pos=i;render(true);save()}};
 function start(d){
