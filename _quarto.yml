@@ -23,6 +23,7 @@ project:
     - library/movies/index.html
     - library/board-games/index.html
     - library/video-games/index.html
+    - library/books/index.html
 
 website:
   title: "Alexis Garretson"
