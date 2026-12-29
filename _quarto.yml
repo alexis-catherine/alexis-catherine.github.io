@@ -24,6 +24,8 @@ project:
     - library/board-games/index.html
     - library/video-games/index.html
     - library/books/index.html
+    # Unlisted: shared by direct link only, not in the menu or sitemap.
+    - files/Columba-beta-testing-guide.pdf
 
 website:
   title: "Alexis Garretson"
