@@ -212,7 +212,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits. \textit{Probabilistic Modeling in Genomics, Berkeley, CA.} Mar. 2026.
 
-\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq), Cambridge, MA.} Apr. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{Research in Computational Molecular Biology Satellite Conference on Biological Sequence Analysis (RECOMB-Seq), Cambridge, MA.} Apr. 2024.
 
 \item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success. \textit{International Mammalian Genome Society (IMGS) Trainee Symposium, The Allied Genetics Conference, Washington, DC.} Mar. 2024.
 

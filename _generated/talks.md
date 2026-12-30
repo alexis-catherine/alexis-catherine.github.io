@@ -9,7 +9,7 @@
 - **Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits**\
   **Garretson, A.**, Goldberg, M., Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Probabilistic Modeling in Genomics, Berkeley, CA* · Mar. 2026
 - **Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice**\
-  **Garretson, A.**, Dumont, B. · *Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq), Cambridge, MA* · Apr. 2024
+  **Garretson, A.**, Dumont, B. · *Research in Computational Molecular Biology Satellite Conference on Biological Sequence Analysis (RECOMB-Seq), Cambridge, MA* · Apr. 2024
 - **Relationships between germline mutation rates and reproductive success**\
   **Garretson, A.**, Dumont, B. · *International Mammalian Genome Society (IMGS) Trainee Symposium, The Allied Genetics Conference, Washington, DC* · Mar. 2024
 - **Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity**\
