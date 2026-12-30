@@ -8,8 +8,8 @@ image-alt: "A DNA double helix beside the words Gene game: how many genes can yo
 <!-- DRAFT copy: Alexis to rewrite the text on this page. -->
 
 How many genes can you name in one minute? Type a gene symbol and press Enter,
-space, or comma. Official human (HGNC), mouse (MGI), zebrafish (ZFIN), fly
-(FlyBase) and yeast (SGD) symbols all count. Genes are matched to their human
+space, or comma. Official human, mouse, zebrafish, fly
+and yeast symbols all count. Genes are matched to their human
 ortholog where there is a clear one, so Trp53 and TP53 count once, and common
 old names like P53 are converted. When time runs out you'll see which
 biological processes and diseases your genes point to. Endless mode has no clock:
@@ -88,7 +88,7 @@ keep going until you press Stop. It has its own leaderboard.
       <button id="gg-submit" class="btn btn-primary" type="submit">Save score</button>
       <span id="gg-submit-msg" class="gg-muted" role="status"></span>
     </form>
-    <h3>GO biological processes</h3>
+    <h3>Gene Ontology (GO) biological processes</h3>
     <div id="gg-you-go"></div>
     <h3>Diseases</h3>
     <div id="gg-you-dis"></div>
@@ -122,7 +122,7 @@ keep going until you press Stop. It has its own leaderboard.
 <div id="gg-all-species"></div>
 <h3>Most named</h3>
 <div id="gg-all-genes"></div>
-<h3>GO biological processes</h3>
+<h3>Gene Ontology (GO) biological processes</h3>
 <div id="gg-all-go"></div>
 <h3>Diseases</h3>
 <div id="gg-all-dis"></div>
@@ -133,15 +133,16 @@ keep going until you press Stop. It has its own leaderboard.
 Your list is tested against every set with a one-sided hypergeometric test
 (over-representation), with Benjamini-Hochberg correction. The background is
 every gene that has at least one annotation in that collection. Gene symbols are
-from [HGNC](https://www.genenames.org/), [MGI](https://www.informatics.jax.org/),
-[ZFIN](https://zfin.org/), [FlyBase](https://flybase.org/) and
-[SGD](https://www.yeastgenome.org/), and orthologs from
-[HCOP](https://www.genenames.org/tools/hcop/). A gene from another species is
+from the [HUGO Gene Nomenclature Committee (HGNC)](https://www.genenames.org/),
+[Mouse Genome Informatics (MGI)](https://www.informatics.jax.org/),
+the [Zebrafish Information Network (ZFIN)](https://zfin.org/), [FlyBase](https://flybase.org/) and
+the [Saccharomyces Genome Database (SGD)](https://www.yeastgenome.org/), and orthologs from
+the [HGNC Comparison of Orthology Predictions (HCOP)](https://www.genenames.org/tools/hcop/). A gene from another species is
 matched when it has one human ortholog backed by at least 3 resources; genes
 without one count toward your score but not the enrichment. Processes are from the [Gene Ontology](https://geneontology.org/) (release 2025-10-10, sets of 10 to 500
 genes), and diseases are from the gene-disease links in the
-[Human Phenotype Ontology](https://hpo.jax.org/) (OMIM and Orphanet, diseases
-with at least 3 genes). Everything runs in your browser. Saving a score stores
+[Human Phenotype Ontology](https://hpo.jax.org/) (from Online Mendelian
+Inheritance in Man, or OMIM, and Orphanet; diseases with at least 3 genes). Everything runs in your browser. Saving a score stores
 your chosen name, lab and gene list.
 
 <script src="gene-game/game.js" defer></script>

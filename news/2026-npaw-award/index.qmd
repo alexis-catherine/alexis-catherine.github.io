@@ -6,4 +6,4 @@ categories: [Awards and Fellowships]
 ---
 
 I received the Top Oral Presentation Award at the University of Utah's National Postdoc
-Appreciation Week symposium.
+Appreciation Week (NPAW) symposium.

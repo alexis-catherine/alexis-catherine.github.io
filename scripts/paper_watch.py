@@ -428,7 +428,7 @@ def free_copy(doi):
         pmcid = "PMC" + pmcid
     if pmcid and (hit.get("inPMC") == "Y" or hit.get("isOpenAccess") == "Y" or not hit):
         return ({"free": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
-                 "free_label": q("Free full text (PMC)")}, "free copy in PubMed Central")
+                 "free_label": q("Free full text (PubMed Central)")}, "free copy in PubMed Central")
     for loc in w.get("locations") or []:
         src = (loc.get("source") or {}).get("display_name") or ""
         url = loc.get("landing_page_url") or ""

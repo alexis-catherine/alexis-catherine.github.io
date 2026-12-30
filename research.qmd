@@ -8,7 +8,7 @@ description: "Statistical genetics in pedigrees to study cancer predisposition, 
 ### Genetics of stillbirth: Utah AI Moonshot
 
 Can we identify the mix of genetic, environmental, and health history that contributes to stillbirth risk?
-I am project lead on this Utah AI Moonshot Award (PI: Aaron Quinlan, 2027–2029; awarded in 2026), with the
+I am project lead on this Utah AI Moonshot Award (principal investigator: Aaron Quinlan, 2027–2029; awarded in 2026), with the
 University of Utah's Stillbirth Center of Excellence and Renew Biotechnologies. We are building
 an explainable model that combines maternal and fetal genomes, Utah Population Database records,
 and air-quality data, along with a clinical decision-support prototype. Funding begins in 2027.
@@ -17,15 +17,15 @@ and air-quality data, along with a clinical decision-support prototype. Funding 
 
 Do families differ in how quickly their genomes mutate, and is that difference heritable?
 In this project, where Michael Goldberg and I are co-first authors, I lead the statistical
-genetics of germline mutation across 40 large four-generation pedigrees, estimating how much of the variation in mutation rate is heritable. We are also testing whether genome instability runs in families and how that connects across the germline and soma. I presented it at Mutations in Time and Space and SMBE
+genetics of germline mutation across 40 large four-generation pedigrees, estimating how much of the variation in mutation rate is heritable. We are also testing whether genome instability runs in families and how that connects across the germline and soma. I presented it at Mutations in Time and Space and the Society for Molecular Biology and Evolution (SMBE) meeting
 in 2026, and the manuscript is in preparation.
 
 ### Compositional methods for blood and aging
 
 Many aging-related genomic traits are measured in whole blood, whose mix of cell types
 shifts with age and health. I am developing compositional statistical models that separate heritable aging signals from changes in blood makeup,
-and applying them to the CEPH/Utah pedigrees and to Diversity Outbred mice. I presented this work at
-Probabilistic Modeling in Genomics and PEQG in 2026.
+and applying them to the CEPH/Utah (Centre d'Étude du Polymorphisme Humain) pedigrees and to Diversity Outbred mice. I presented this work at
+Probabilistic Modeling in Genomics and the Population, Evolutionary, and Quantitative Genetics (PEQG) conference in 2026.
 
 ### Fertility, women's health, and reproductive aging in pedigrees
 
@@ -33,7 +33,7 @@ What are the maternal, fetal, and paternal genetic contributions to reproductive
 pregnancy outcomes in multigenerational Utah families? I combine CEPH/Utah genomes,
 participant surveys, and Utah Population Database records to partition these effects
 across generations and to connect reproductive aging with germline mutation. This work
-builds on my NICHD Loan Repayment Program award on germline mutation rates in
+builds on my National Institute of Child Health and Human Development (NICHD) Loan Repayment Program award on germline mutation rates in
 reproductive decline, and is in early stages.
 
 ## Vision {#vision}
@@ -51,7 +51,7 @@ families and tissues are at higher cancer risk than others.
 - **Garretson**, Goldberg, Goclowski, Sasani, Happ, Ostrander, Neklason, & Quinlan. Heritability of germline mutagenesis in 40 large four-generation pedigrees. *Talks at Mutations in Time and Space and SMBE, 2026*.
 - Hiatt, …, **Garretson**, …, & Quinlan. [Colibactin-associated mutations in the human colon appear to reflect anatomy and early exposure, not oncogenesis](https://doi.org/10.64898/2026.04.13.26350783). *medRxiv, in revision*.
 - **Garretson**, Blanco-Berdugo, & Dumont. Genetics, life history, and metabolic rates modify intraspecific variation in mammalian germline mutation rates. *In preparation; [dissertation chapter](https://www.proquest.com/openview/e7a8ebd21ea7c2455c161adc9a1e4fa9/1)*.
-- **Garretson** & Dumont. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. *Talks at RECOMB-Seq and the JAX Scientific Symposium, 2023–2024*.
+- **Garretson** & Dumont. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. *Talks at the Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq) and The Jackson Laboratory (JAX) Scientific Symposium, 2023–2024*.
 - Blanco-Berdugo, **Garretson**, & Dumont (2026). [Modest increase in the de novo single nucleotide mutation rate in house mice born by assisted reproduction](https://doi.org/10.1101/gr.281180.125). *Genome Research*.
 
 ## Reproduction and fitness {#reproduction}
@@ -73,8 +73,8 @@ I study how genome structure and environment shape inherited variation, includin
 
 ## Environmental exposures and health: arsenic and PFAS in private wells {#exposures}
 
-With the MDI Biological Laboratory's Community Environmental Health Laboratory, I lead the
-statistical analysis for studies of arsenic and PFAS in private wells in rural Maine,
+With the MDI (Mount Desert Island) Biological Laboratory's Community Environmental Health Laboratory, I lead the
+statistical analysis for studies of arsenic and per- and polyfluoroalkyl substances (PFAS) in private wells in rural Maine,
 where testing is voluntary and exposure goes largely unmeasured. Arsenic damages DNA and impairs its repair, and some PFAS are classified as carcinogens, which connects this work to my research on the environmental impacts on genome stability.
 
 - Moran Sosa, Taylor, **Garretson**, et al. (2024). [Examining potential PFAS contamination of private wells from a high school in rural Maine](https://doi.org/10.1289/EHP14653). *Environmental Health Perspectives*.
@@ -89,4 +89,4 @@ and natural history collections with partners in Maine and the
 Hudson Valley. These papers are listed under
 [Earlier work and collaborations](publications.qmd), and the datasets I published are
 in my [data packages](data-packages.qmd). The [data reuse tracker](data-impact.qmd)
-counts the publications that use my GBIF datasets.
+counts the publications that use my [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/) datasets.

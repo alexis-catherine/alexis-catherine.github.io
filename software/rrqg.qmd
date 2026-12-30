@@ -12,7 +12,7 @@ scale and, for Poisson and binary traits, on the observed scale via
 sex-specific curves and their cross-sex genetic correlation, several traits at
 once, and a pedigree, relationship matrix or phylogeny.
 
-It also picks the polynomial degrees by marginal DIC, compares the random
+It also picks the polynomial degrees by marginal deviance information criterion (DIC), compares the random
 regression against a model with age in the fixed effects only, and checks
 the fit with posterior predictive checks that use each record's own exposure.
 

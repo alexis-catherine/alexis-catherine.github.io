@@ -9,15 +9,15 @@
 - **Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits**\
   **Garretson, A.**, Goldberg, M., Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Probabilistic Modeling in Genomics, Berkeley, CA* · Mar. 2026
 - **Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice**\
-  **Garretson, A.**, Dumont, B. · *RECOMB-Seq, Cambridge, MA* · Apr. 2024
+  **Garretson, A.**, Dumont, B. · *Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq), Cambridge, MA* · Apr. 2024
 - **Relationships between germline mutation rates and reproductive success**\
-  **Garretson, A.**, Dumont, B. · *IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC* · Mar. 2024
+  **Garretson, A.**, Dumont, B. · *International Mammalian Genome Society (IMGS) Trainee Symposium, The Allied Genetics Conference, Washington, DC* · Mar. 2024
 - **Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity**\
   **Garretson, A.**, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S. · *Symposium on New Lineages of Life, Berkeley, CA* · Aug. 2023
 - **The rate and spectrum of somatic mutations in healthy tissues revealed by RNA sequencing**\
   **Garretson, A.**, Dumont, B. · *Genetics, Molecular, and Cellular Biology Retreat, Tufts University, Freeport, ME* · Jun. 2023
 - **Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice**\
-  **Garretson, A.**, Dumont, B. · *7th Annual JAX Scientific Symposium, Farmington, CT* · May 2023
+  **Garretson, A.**, Dumont, B. · *7th Annual Jackson Laboratory (JAX) Scientific Symposium, Farmington, CT* · May 2023
 - **The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes**\
   **Garretson, A.**, Dumont, B. · *49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, Bar Harbor, ME* · Apr. 2023
 - **Relationships between germline mutation rates and reproductive success in the Collaborative Cross mice**\

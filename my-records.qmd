@@ -6,7 +6,7 @@ toc: true
 
 Besides publishing datasets, I record what I see on iNaturalist and eBird, and I
 help identify other people's iNaturalist observations. Both platforms share
-their records with GBIF, where researchers download them. This page summarizes
+their records with the [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/), where researchers download them. This page summarizes
 my records and estimates which publications used them. It updates once a month.
 
 {{< include _generated/my-records.md >}}

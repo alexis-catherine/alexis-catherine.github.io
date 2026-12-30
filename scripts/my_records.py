@@ -464,7 +464,7 @@ def render(data, cfg):
         order = list(THREATENED)
         rows = sorted(threatened, key=lambda k: (order.index(cats[k]), species[k]["name"]))
         n_thr = sum(cats[k] != "NT" for k in rows)
-        out.append(f"{len(rows)} of the species I have recorded are on the IUCN Red List as near threatened "
+        out.append(f"{len(rows)} of the species I have recorded are on the International Union for Conservation of Nature (IUCN) Red List as near threatened "
                    f"or worse, {n_thr} of them as threatened (vulnerable, endangered or critically endangered).\n")
         out.append(raw(f'<details class="impact-table"><summary>Show the {len(rows)} species</summary>'
                        + gi.table(["Species", "Group", "Red List status", "My records"],

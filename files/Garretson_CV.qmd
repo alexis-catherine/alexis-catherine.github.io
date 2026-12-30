@@ -212,15 +212,15 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Bayesian approaches for considering cell type composition when assessing the heritability and covariance of aging-related genomic traits. \textit{Probabilistic Modeling in Genomics, Berkeley, CA.} Mar. 2026.
 
-\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{RECOMB-Seq, Cambridge, MA.} Apr. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice. \textit{Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq), Cambridge, MA.} Apr. 2024.
 
-\item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success. \textit{IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC.} Mar. 2024.
+\item \textbf{Garretson, A.}, Dumont, B. Relationships between germline mutation rates and reproductive success. \textit{International Mammalian Genome Society (IMGS) Trainee Symposium, The Allied Genetics Conference, Washington, DC.} Mar. 2024.
 
 \item \textbf{Garretson, A.}, Wang, P., Baumgart, L., O'Malley, R., Greenblum, S. Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity. \textit{Symposium on New Lineages of Life, Berkeley, CA.} Aug. 2023.
 
 \item \textbf{Garretson, A.}, Dumont, B. The rate and spectrum of somatic mutations in healthy tissues revealed by RNA sequencing. \textit{Genetics, Molecular, and Cellular Biology Retreat, Tufts University, Freeport, ME.} Jun. 2023.
 
-\item \textbf{Garretson, A.}, Dumont, B. Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice. \textit{7th Annual JAX Scientific Symposium, Farmington, CT.} May 2023.
+\item \textbf{Garretson, A.}, Dumont, B. Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice. \textit{7th Annual Jackson Laboratory (JAX) Scientific Symposium, Farmington, CT.} May 2023.
 
 \item \textbf{Garretson, A.}, Dumont, B. The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes. \textit{49th Maine Biological and Medical Sciences Symposium, MDI Biological Laboratory, Bar Harbor, ME.} Apr. 2023.
 

@@ -77,21 +77,25 @@ external_study: >-
   Smithsonian-Mason School of Conservation, semester program in Wildlife Ecology and
   Conservation Biology (2016); language study in Modern Standard Arabic (2012–2017).
 
+# "title" appears on the PDF CV; "web_title", if given, replaces it on the website.
 funding:
   - years: "2027–2029"
     title: "Utah AI Moonshot Award, Project Lead (PI: Aaron Quinlan)"
+    web_title: "Utah AI Moonshot Award, Project Lead (principal investigator: Aaron Quinlan)"
     org: "Ending Preventable Stillbirths: An AI-Driven Precision Pregnancy Platform for Utah"
   - years: "2026–"
     title: T32 Genomic Medicine Training Program Fellowship
     org: University of Utah Center for Genomic Medicine
   - years: "2024–2028"
     title: NICHD Contraception and Infertility Research Loan Repayment Program (renewed 2026)
+    web_title: National Institute of Child Health and Human Development (NICHD) Contraception and Infertility Research Loan Repayment Program (renewed 2026)
     org: "The role of germline mutation rates in reproductive decline and infertility"
   - years: "2022–2025"
     title: Computational & Data Science Fellowship
     org: ACM Special Interest Group on High-Performance Computing (SIGHPC)
   - years: "2019–2024"
     title: NSF Graduate Research Fellowship
+    web_title: National Science Foundation (NSF) Graduate Research Fellowship
     org: "Using Deep Learning & Computer Vision in the Phenological Classification of Digitized Herbarium Specimens"
   - years: "2024"
     title: Traineeship in Advanced Data Analysis
@@ -190,11 +194,11 @@ talks:
     date: Mar. 2026
   - authors: "Garretson, A., Dumont, B."
     title: Comprehensive tissue-specific somatic mutation profiling via RNA-seq in diverse mice
-    venue: RECOMB-Seq, Cambridge, MA
+    venue: Research in Computational Molecular Biology sequencing satellite (RECOMB-Seq), Cambridge, MA
     date: Apr. 2024
   - authors: "Garretson, A., Dumont, B."
     title: Relationships between germline mutation rates and reproductive success
-    venue: IMGS Trainee Symposium, The Allied Genetics Conference, Washington, DC
+    venue: International Mammalian Genome Society (IMGS) Trainee Symposium, The Allied Genetics Conference, Washington, DC
     date: Mar. 2024
   - authors: "Garretson, A., Wang, P., Baumgart, L., O'Malley, R., Greenblum, S."
     title: "Comparative analysis of stem cell niches across Eukaryota: single-cell insights into the origins of multicellularity"
@@ -206,7 +210,7 @@ talks:
     date: Jun. 2023
   - authors: "Garretson, A., Dumont, B."
     title: Somatic mutation rates and spectra vary by anatomical site and genetic background in healthy mice
-    venue: 7th Annual JAX Scientific Symposium, Farmington, CT
+    venue: 7th Annual Jackson Laboratory (JAX) Scientific Symposium, Farmington, CT
     date: May 2023
   - authors: "Garretson, A., Dumont, B."
     title: "The somatic mutation landscape of laboratory mice: signatures of molecular and metabolic phenotypes"
