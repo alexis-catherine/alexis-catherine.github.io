@@ -240,9 +240,9 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \begin{enumerate}[label=\arabic*.]
 
-\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
+\item \textbf{Garretson, A.}, Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees. \textit{Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
 
-\item Goldberg, M.\textsuperscript{\dag}, \textbf{Garretson, A.}, Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Population, Evolution, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
+\item Goldberg, M.\textsuperscript{\dag}, \textbf{Garretson, A.}, Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 40 large four-generation pedigrees. \textit{Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA.} Jun. 2026.
 
 \item Goldberg, M.\textsuperscript{\dag}, Goclowski, C.*, Sasani, T., \textbf{Garretson, A.}, Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A. Heritability of germline mutagenesis in 22 large four-generation pedigrees. \textit{American Society of Human Genetics, Boston, MA.} Oct. 2025.
 
@@ -344,7 +344,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvitem{2020--}{Reviewer, Journal of Emerging Investigators (Associate Editor 2020--2021)}
 
-\cvitem{2020--}{Local Environmental Volunteer, Community Environmental Health Lab}
+\cvitem{2020--}{Local Environmental Volunteer, Community Environmental Health Laboratory}
 
 \cvitem{2020}{Abstract reviewer, National Conference on Undergraduate Research; scholarship reviewer, American Councils for International Education}
 
@@ -356,7 +356,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Additional Fellowships and Scholarships}
 
-{\small Oskar Morgenstern Fellowship (2022); Tufts Institute for the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021).\par}
+{\small Oskar Morgenstern Fellowship (2022); Tufts Institute of the Environment Fellowship (2022); Transforming Ecology Education Biodiversity Faculty Mentoring Network (2022); Oskar Morgenstern Fellowship (2021); Humane Studies Fellowship (2021).\par}
 
 \cvnote{Twenty-two fellowships and scholarships during undergraduate and M.S. study (2018--2020), including Earth Science Information Partners data stewardship fellowships and George Mason University research scholarships.}
 

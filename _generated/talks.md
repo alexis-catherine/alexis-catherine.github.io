@@ -38,9 +38,9 @@
 ## Posters
 
 - **Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees**\
-  **Garretson, A.**, Goldberg, M., Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Population, Evolution, and Quantitative Genetics, Pacific Grove, CA* · Jun. 2026
+  **Garretson, A.**, Goldberg, M., Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA* · Jun. 2026
 - **Heritability of germline mutagenesis in 40 large four-generation pedigrees**\
-  Goldberg, M.†, **Garretson, A.**, Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Population, Evolution, and Quantitative Genetics, Pacific Grove, CA* · Jun. 2026
+  Goldberg, M.†, **Garretson, A.**, Goclowski, C.\*, Sasani, T., Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA* · Jun. 2026
 - **Heritability of germline mutagenesis in 22 large four-generation pedigrees**\
   Goldberg, M.†, Goclowski, C.\*, Sasani, T., **Garretson, A.**, Happ, H., Ostrander, J.\*, Neklason, D., Quinlan, A. · *American Society of Human Genetics, Boston, MA* · Oct. 2025
 - **Germline mutation rate is genetically controlled and associated with subfertility in the Collaborative Cross**\

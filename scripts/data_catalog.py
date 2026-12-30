@@ -272,7 +272,7 @@ def build_entries(data):
     return entries
 
 
-PROGRAM_NAMES = {"CEHL": "Community Environmental Health Lab", "Mohonk": "Mohonk Preserve", "Other": "Other"}
+PROGRAM_NAMES = {"CEHL": "Community Environmental Health Laboratory", "Mohonk": "Mohonk Preserve", "Other": "Other"}
 
 
 def card(x):

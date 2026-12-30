@@ -112,7 +112,7 @@ other_fellowships:
   - year: "2022"
     items:
       - Oskar Morgenstern Fellowship, Mercatus Center at George Mason University
-      - Tufts Institute for the Environment Fellowship, Tufts University
+      - Tufts Institute of the Environment Fellowship, Tufts University
       - Transforming Ecology Education Biodiversity Faculty Mentoring Network, Ecological Society of America & QUBES Hub
   - year: "2021"
     items:
@@ -239,11 +239,11 @@ talks:
 posters:
   - authors: "Garretson, A., Goldberg, M., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
     title: "Quantitative genetics of compositional traits via multivariate mixed models: correcting for hematopoietic variation in whole blood sequencing isolates heritable aging signals in multigenerational pedigrees"
-    venue: Population, Evolution, and Quantitative Genetics, Pacific Grove, CA
+    venue: Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA
     date: Jun. 2026
   - authors: "Goldberg, M.†, Garretson, A., Goclowski, C.*, Sasani, T., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
     title: Heritability of germline mutagenesis in 40 large four-generation pedigrees
-    venue: Population, Evolution, and Quantitative Genetics, Pacific Grove, CA
+    venue: Population, Evolutionary, and Quantitative Genetics, Pacific Grove, CA
     date: Jun. 2026
   - authors: "Goldberg, M.†, Goclowski, C.*, Sasani, T., Garretson, A., Happ, H., Ostrander, J.*, Neklason, D., Quinlan, A."
     title: Heritability of germline mutagenesis in 22 large four-generation pedigrees
@@ -440,7 +440,7 @@ service:
   - years: "2020–"
     item: Reviewer, Journal of Emerging Investigators (Associate Editor 2020–2021)
   - years: "2020–"
-    item: Local Environmental Volunteer, Community Environmental Health Lab
+    item: Local Environmental Volunteer, Community Environmental Health Laboratory
   - years: "2020"
     item: Abstract reviewer, National Conference on Undergraduate Research; scholarship reviewer, American Councils for International Education
   - years: "2016, 2021"

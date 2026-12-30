@@ -3,7 +3,7 @@ title: "qtl2comp"
 description: "Quantitative trait locus (QTL) mapping of compositional traits with R/qtl2."
 ---
 
-qtl2comp maps QTL for compositional traits, such as cell-type proportions
+qtl2comp maps quantitative trait loci (QTL) for compositional traits, such as cell-type proportions
 from deconvolved expression, in multi-parent and recombinant inbred mouse
 populations analysed with [R/qtl2](https://kbroman.org/qtl2/). It scans
 all log-ratio coordinates of a composition jointly with a multivariate
@@ -11,7 +11,7 @@ linear mixed model, so results do not depend on the choice of log-ratio
 basis, and reports founder effects as centred log-ratio effects.
 
 For cell-type proportions estimated by deconvolution, it screens for peaks
-that are really expression QTL (eQTL) of the marker genes used to estimate them. It also
+that are really expression quantitative trait loci (eQTL) of the marker genes used to estimate them. It also
 handles strain panels with several mice per strain, with permutations that
 move whole strains, and estimates heritabilities and genetic correlations
 from the scan's null model.
