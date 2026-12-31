@@ -28,10 +28,7 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/popsomatic.html"],
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"],
 .navbar .dropdown-item[href="https://columba-science.org/"],
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"],
-.navbar .dropdown-item[href$="data-packages.html"],
-.navbar .dropdown-item[href$="data-impact.html"],
-.navbar .dropdown-item[href$="my-records.html"] {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"] {
   padding-left: 2rem;
   font-size: 0.92em;
   position: relative;
@@ -47,10 +44,7 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/popsomatic.html"]::before,
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"]::before,
 .navbar .dropdown-item[href="https://columba-science.org/"]::before,
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before,
-.navbar .dropdown-item[href$="data-packages.html"]::before,
-.navbar .dropdown-item[href$="data-impact.html"]::before,
-.navbar .dropdown-item[href$="my-records.html"]::before {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before {
   content: "";
   position: absolute;
   left: 1.25rem;
@@ -58,14 +52,10 @@ main section.level2 { scroll-margin-top: 4.5rem; }
   bottom: 0;
   border-left: 2px solid rgba(31, 78, 121, 0.3);
 }
-/* Publications menu: Papers first, then the open-data pages under a small
-   "Open data" heading so they read as secondary to the papers. */
-.navbar .dropdown-header {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-bottom: 0.15rem;
-}
+/* Columba is indented as a sub-item in the Software menu but is a top-level
+   item in the Open Data menu. */
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item { padding-left: var(--bs-dropdown-item-padding-x, 1rem); font-size: inherit; }
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item::before { content: none; }
 
 /* Category tags at the top of news posts: Quarto fades them with opacity,
    which fails WCAG contrast on white. Use a solid grey of similar tone. */
@@ -247,12 +237,17 @@ body.quarto-dark .gg-k-yeast { background: #0aac23; }
 .gg-legend li { display: grid; grid-template-columns: 0.9rem 1fr 3rem 3rem; gap: 0.5rem; align-items: center; padding: 0.1rem 0; }
 .gg-swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; }
 
-/* Flower-tile pattern: one row of tiles above the footer on every page except the
+/* Flower-tile pattern: one row of tiles under the navbar and above the footer on every page except the
    home page (body-classes in index.qmd), and a larger panel on the "Page not found" page. Decorative only. Both SVGs repeat
    seamlessly left to right; the height sets the tile size. */
 body:not(.home-page) .nav-footer {
   border-top: 0;
   padding-top: 52px;
+  background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
+}
+/* The same row directly under the navbar, above the page content. */
+body:not(.home-page) #quarto-content {
+  padding-top: 44px;
   background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
 }
 .pattern-panel {
@@ -261,7 +256,7 @@ body:not(.home-page) .nav-footer {
   border-radius: 6px;
   background: url("images/pattern-panel.svg") center / auto 100% repeat-x;
 }
-@media print { body:not(.home-page) .nav-footer { background: none; padding-top: 0; } }
+@media print { body:not(.home-page) :is(.nav-footer, #quarto-content) { background: none; padding-top: 0; } }
 
 /* Home page: three columns of tiles down the left edge instead of the footer
    row, only where the margin is wide enough to hold them. */
