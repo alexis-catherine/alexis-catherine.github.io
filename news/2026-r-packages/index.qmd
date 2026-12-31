@@ -1,0 +1,19 @@
+---
+title: "Four R packages for traits that are proportions or change with age"
+date: 2026-12-18
+image: /images/news-software.png
+categories: [Software]
+---
+
+Four R packages I've been writing for my work on blood, aging and mutation are now public, with documentation:
+
+- [compQG](https://alexisgarretson.com/compQG/) estimates the heritability and genetic correlations of compositional traits, such as white blood cell proportions, from pedigrees.
+- [qtl2comp](https://alexisgarretson.com/qtl2comp/) maps quantitative trait loci (QTL) for the same kind of trait in genetically diverse mice, using R/qtl2.
+- [compcore](https://alexisgarretson.com/compcore/) has the log-ratio functions those two share.
+- [rrQG](https://alexisgarretson.com/rrQG/) is for traits that aren't compositional. It estimates heritability and repeatability at each age.
+
+Thanks to Aaron Quinlan, Michael Goldberg, and Camila Goclowski!
+
+These are early versions, installed from GitHub, and they may still change. If you try one on your own data, I'd like to hear what works and what doesn't.
+
+[Software page](/software.qmd)
