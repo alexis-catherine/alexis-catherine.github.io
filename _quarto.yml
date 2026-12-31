@@ -60,8 +60,14 @@ website:
             text: Vision
           - href: research.qmd#earlier-work
             text: Earlier work
-      - href: publications.qmd
-        text: Publications
+          - href: teaching.qmd
+            text: Teaching & Mentoring
+      - text: Publications
+        menu:
+          - href: publications.qmd
+            text: Publications
+          - href: talks.qmd
+            text: Talks
       - text: Open Data
         menu:
           - href: data-packages.qmd
@@ -70,6 +76,10 @@ website:
             text: Data reuse
           - href: my-records.qmd
             text: Citizen Science Observations
+          - href: https://columba-science.org/
+            text: Columba
+          - href: https://doi.org/10.31223/X57F7Q
+            text: Repository Crisis Scorecards
       - text: Software
         menu:
           - href: software.qmd
@@ -94,12 +104,6 @@ website:
             text: Columba
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
-      - href: talks.qmd
-        text: Talks
-      - href: teaching.qmd
-        text: Teaching & Mentoring
-      - href: news.qmd
-        text: News
       - href: files/Garretson_CV.pdf
         text: CV
     right:

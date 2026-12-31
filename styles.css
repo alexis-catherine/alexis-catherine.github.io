@@ -52,6 +52,10 @@ main section.level2 { scroll-margin-top: 4.5rem; }
   bottom: 0;
   border-left: 2px solid rgba(31, 78, 121, 0.3);
 }
+/* Columba is indented as a sub-item in the Software menu but is a top-level
+   item in the Open Data menu. */
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item { padding-left: var(--bs-dropdown-item-padding-x, 1rem); font-size: inherit; }
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item::before { content: none; }
 
 /* Category tags at the top of news posts: Quarto fades them with opacity,
    which fails WCAG contrast on white. Use a solid grey of similar tone. */
@@ -168,20 +172,12 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
   .home-page .quarto-about-trestles .about-contents > main > section { order: 4; }
 }
 
-/* Navbar has nine items since the Open Data menu: on narrow desktop widths
-   tighten link padding and text size so "Teaching & Mentoring" stays on one
-   line and the site title isn't cut off. */
-@media (min-width: 992px) and (max-width: 1299.98px) {
-  .navbar-expand-lg .navbar-nav .nav-link { padding-left: 0.3rem; padding-right: 0.3rem; }
-  .navbar .menu-text { white-space: nowrap; }
-}
+/* Navbar has eight items since the Software menu: on narrow desktop widths
+   tighten link padding so "Teaching & Mentoring" stays on one line and the
+   site title isn't cut off. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
-  .navbar-expand-lg .navbar-nav .nav-link { font-size: 0.9rem; }
-  .navbar-expand-lg .navbar-nav .nav-link .bi { font-size: 1rem; }
-}
-@media (min-width: 992px) and (max-width: 1079.98px) {
-  .navbar-expand-lg .navbar-nav .nav-link { font-size: 0.85rem; padding-left: 0.22rem; padding-right: 0.22rem; }
-  .navbar-expand-lg .navbar-nav .nav-item.compact .nav-link { padding-left: 0.15rem; padding-right: 0.15rem; }
+  .navbar-expand-lg .navbar-nav .nav-link { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .navbar .menu-text { white-space: nowrap; }
 }
 
 /* Gene game (gene-game.qmd) */
