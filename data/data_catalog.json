@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-31",
  "gbif": {
   "23a34e86-a0da-4119-b675-7077ff6b3808": {
    "description": "Since the 1900s, research staff, visiting scientists, and interns have documented the biodiversity of the Shawangunk Ridge as part of our “living laboratory\" in order to protect and perpetuate life on the Preserve’s lands. While much of these data were collected in standardized study designs, a large amount of data was collected stochastically and documented passively in our records and archives. This dataset provides these passive biodiversity records to support biodiversity research and inform environmental management and ecological sciences.",
@@ -107,21 +107,21 @@
     "Occurrence"
    ]
   },
-  "f46de12e-051f-4738-81da-b28bfc96ef9f": {
-   "description": "Project goal: Control invasive plant species at the Kennebunkport Conservation Trust About this project: We are recording invasive control efforts by volunteers and also monitoring invasive plants in plots at the Kennebunkport Conservation Trust to assess control efforts. This is a collaboration between KCT and the Environmental Studies program at the University of New England. https://www.kporttrust.org/",
-   "type": "occurrence",
-   "published": 2023,
-   "start": 2021,
-   "end": 2021,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "dc4660ee-115f-47c8-873f-032e23847f0b": {
    "description": "El Programa de Monitoreo de Siembras de Reforestación es un proyecto emblemático del LabCom, el cual busca seguir de cerca las siembras realizadas en la RNCC para evaluar su establecimiento e informar prácticas de rehabilitación del hábitat en el futuro. http://www.caraspr.org/es/labcom Registrar y monitorear el crecimiento de las siembras de forestación en la RNCC",
    "type": "occurrence",
    "published": 2023,
    "start": 2019,
+   "end": 2021,
+   "keywords": [
+    "Occurrence"
+   ]
+  },
+  "f46de12e-051f-4738-81da-b28bfc96ef9f": {
+   "description": "Project goal: Control invasive plant species at the Kennebunkport Conservation Trust About this project: We are recording invasive control efforts by volunteers and also monitoring invasive plants in plots at the Kennebunkport Conservation Trust to assess control efforts. This is a collaboration between KCT and the Environmental Studies program at the University of New England. https://www.kporttrust.org/",
+   "type": "occurrence",
+   "published": 2023,
+   "start": 2021,
    "end": 2021,
    "keywords": [
     "Occurrence"
@@ -199,22 +199,22 @@
     "Occurrence"
    ]
   },
-  "8b46fc33-07de-4134-9752-a00a9895e399": {
-   "description": "Observations of a low tide haul out ledge from 1980-1988, with focus on individual identification, life histories, and site loyalty. These observations were completed by 1988.",
-   "type": "occurrence",
-   "published": 2025,
-   "start": 1984,
-   "end": 1987,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "82f7dfc8-d4a7-449a-8aa0-3490946b58c0": {
    "description": "The Schoodic Ferry integrates affordable passenger transit and baseline data collection for transect-based oceanographic assessments of Frenchman Bay. We partner with local and international scientists to develop and conduct long-term marine mammal, pelagic bird, bait fish, plankton, and oceanographic surveys, helping the community develop an understanding of the Bay. Marine mammal and bird sightings. Passengers can collect data on marine mammal and bird sightings to help develop a long-term understanding of how each species utilizes the Frenchman Bay habitat, and how those patterns may change over time.",
    "type": "occurrence",
    "published": 2025,
    "start": 2018,
    "end": 2018,
+   "keywords": [
+    "Occurrence"
+   ]
+  },
+  "8b46fc33-07de-4134-9752-a00a9895e399": {
+   "description": "Observations of a low tide haul out ledge from 1980-1988, with focus on individual identification, life histories, and site loyalty. These observations were completed by 1988.",
+   "type": "occurrence",
+   "published": 2025,
+   "start": 1984,
+   "end": 1987,
    "keywords": [
     "Occurrence"
    ]
@@ -229,16 +229,6 @@
     "Occurrence"
    ]
   },
-  "05770466-2b0b-463c-8284-87d2a335e3be": {
-   "description": "Water quality monitoring reports from the port of Bar Harbor, Maine collected by staff and volunteers of the Community Lab at MDI Biological Laboratory in Salisbury Cove, ME. Water samples were analyzed for phytoplankton, biological oxygen demand, dissolved oxygen, nutrients, salinity, transparency, turbidity, and Enterococcus bacteria.",
-   "type": "occurrence",
-   "published": 2025,
-   "start": 2004,
-   "end": 2022,
-   "keywords": [
-    "Occurrence"
-   ]
-  },
   "b0f9d59c-5d9b-4514-a75b-5c7fc3e6b20d": {
    "description": "The Seabird Ecological Assessment Network (SEANET) was designed to bring together interdisciplinary researchers and members of the public (i.e. citizen scientists) in a long-term collaborative effort to identify and mitigate threats to seabirds (along the Northwest Atlantic seaboard). http://seanetters.wordpress.com Project goal To highlight that seabirds serve as indicators of the health of the marine ecosystem. What participants do: Walk a section of beach (at least 1 km long) 1-2X/month and record any beached (i.e. dead) seabirds. The Seabird Ecological Assessment Network (SEANET) is the only coordinated Beached Bird project on the Atlantic coast of the U.S. It was started in 2003 in Buzzard’s Bay, MA. Now, it consists of a network of volunteers from Maine to Florida. There are many global threats facing seabirds: emerging infectious diseases; interactions with fisheries; harmful algal blooms; contaminants (e.g. heavy metals, pesticides); plastics and overfishing of seabird prey items. The goals of SEANET are to: 1) bring together interdisciplinary researchers and members of the public (i.e. citizen scientists) in a long-term collaborative effort, 2) provide baseline information about bird mortality; 3) help to detect mass mortality events due to oil spills, toxins or disease outbreaks, 4) examine the spatial pattern of bird carcass deposition and how it varies across time, and 5) highlight that seabirds can serve as indicators of the marine ecosystem. The SEANET program does not require expert birding skills or travel to remote locations or specialized equipment. So what are SEANET volunteers asked to do? Read and sign a volunteer agreement, select a section of beach (at least 1 km long) that you can reliably access year-round and walk 1 or 2 times/month. SEANET will provide each volunteer a SEANET kit containing a guide, ruler, calipers, and marking tags. Each volunteer is asked to provide a digital camera (e.g. Cell phone), gloves, pencil and a clipboard. ALL REQUIRED FORMS are HEREopen_in_new: Monitoring manual, field data sheets, beach characteristics form, and the volunteer agreement. SEANET is carried out by both scientists and conservation-minded citizens. Through this program, you can participate in science and marine conservation. For more information visit: https://www.facebook.com/seanetters/open_in_new and http://seanetters.wordpress.comopen_in_new",
    "type": "occurrence",
@@ -247,6 +237,16 @@
    "end": 2023,
    "keywords": [
     "Observation",
+    "Occurrence"
+   ]
+  },
+  "05770466-2b0b-463c-8284-87d2a335e3be": {
+   "description": "Water quality monitoring reports from the port of Bar Harbor, Maine collected by staff and volunteers of the Community Lab at MDI Biological Laboratory in Salisbury Cove, ME. Water samples were analyzed for phytoplankton, biological oxygen demand, dissolved oxygen, nutrients, salinity, transparency, turbidity, and Enterococcus bacteria.",
+   "type": "occurrence",
+   "published": 2025,
+   "start": 2004,
+   "end": 2022,
+   "keywords": [
     "Occurrence"
    ]
   },
