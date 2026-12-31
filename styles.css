@@ -166,6 +166,22 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
   }
 }
 
+/* Home page on phones and tablets: smaller photo, and the profile buttons come
+   after the two introduction paragraphs. "display: contents" lets the photo
+   column and the text share one flex column, so "order" can place the buttons. */
+@media (max-width: 991.98px) {
+  .home-page .quarto-about-trestles { display: flex; flex-direction: column; align-items: stretch; }
+  .home-page .quarto-about-trestles .about-entity,
+  .home-page .quarto-about-trestles .about-contents,
+  .home-page .quarto-about-trestles .about-contents > main { display: contents !important; }
+  .home-page .quarto-about-trestles .about-image { width: 9rem !important; height: 9rem !important; align-self: center; }
+  .home-page .quarto-about-trestles .quarto-title-block { text-align: center; }
+  .home-page .quarto-about-trestles .about-contents > main > p { order: 1; }
+  .home-page .quarto-about-trestles .about-entity > .about-links { order: 2; margin-top: 0.5rem; }
+  .home-page .quarto-about-trestles .about-contact { order: 3; }
+  .home-page .quarto-about-trestles .about-contents > main > section { order: 4; }
+}
+
 /* Navbar has eight items since the Software menu: on narrow desktop widths
    tighten link padding so "Teaching & Mentoring" stays on one line and the
    site title isn't cut off. */
