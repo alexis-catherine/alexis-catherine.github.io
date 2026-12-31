@@ -1,5 +1,6 @@
 ---
 title: "Software and methods"
+description-meta: "Software by Alexis Garretson: compQG, rrQG, qtl2comp and compcore, R packages for the quantitative genetics of compositional and age-related traits, plus popsomatic, pbzarr and Columba."
 ---
 
 ## R packages {#r-packages}
