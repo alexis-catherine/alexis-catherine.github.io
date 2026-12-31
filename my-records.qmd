@@ -6,7 +6,12 @@ toc: true
 
 Besides publishing datasets, I record what I see on iNaturalist and eBird, and I
 help identify other people's iNaturalist observations. Both platforms share
-their records with the [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/), where researchers download them. This page summarizes
-my records and estimates which publications used them. It updates once a month.
+their records with the
+[Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/), where researchers download them. This page summarizes
+my records and estimates which publications used them. The numbers match
+[my page on Columba](https://columba-science.org/0000-0002-7260-0131/).
+
+Do you record wildlife too? I built [Columba](https://columba-science.org/), a free website
+in open beta, so other observers can get a page like this for their own records.
 
 {{< include _generated/my-records.md >}}

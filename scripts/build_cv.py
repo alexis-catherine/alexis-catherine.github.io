@@ -71,10 +71,9 @@ def open_data():
         recs = json.load(open(os.path.join(ROOT, "data", "my_records.json"), encoding="utf-8"))
     except FileNotFoundError:
         return None
-    observer = {a["id"] for a in recs["accounts"] if a.get("role", "observer") == "observer"}
     return {"datasets": len(gbif["datasets"]),
             "dataset_pubs": len(gbif["papers"]),
-            "record_pubs": sum(1 for p in recs["papers"] if observer & set(p["use"])),
+            "record_pubs": len(recs["columba"]["papers"]),
             "as_of": max(dt.date.fromisoformat(gbif["updated"]), dt.date.fromisoformat(recs["updated"]))}
 
 OPEN = open_data()
@@ -174,7 +173,7 @@ if OPEN:
     A(r"\cvsection{Open Data}")
     A(r"\cvplain{%s}" % tex(
         "The %(datasets)d biodiversity datasets I curated have been used in %(dataset_pubs)s publications, "
-        "and my own iNaturalist and eBird records in %(record_pubs)s (as of %(date)s)."
+        "and iNaturalist and eBird records I observed or identified in %(record_pubs)s (as of %(date)s)."
         % dict(OPEN, dataset_pubs=f"{OPEN['dataset_pubs']:,}", record_pubs=f"{OPEN['record_pubs']:,}",
                date=OPEN["as_of"].strftime("%B %Y"))))
 
@@ -262,7 +261,7 @@ if OPEN:
     write("_generated/open-data.md",
           "**Open data:** I am committed to the facilitation and stewardship of open data resources. "
           "The %d biodiversity datasets I curated have been used in %s publications, "
-          "and my own iNaturalist and eBird records in %s. [Data reuse](data-impact.qmd) · "
+          "and iNaturalist and eBird records I observed or identified in %s. [Data reuse](data-impact.qmd) · "
           "[Citizen science observations](my-records.qmd)\n"
           % (OPEN["datasets"], f"{OPEN['dataset_pubs']:,}", f"{OPEN['record_pubs']:,}"))
 
