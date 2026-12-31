@@ -352,7 +352,7 @@ I am a statistical geneticist studying how genome stability and gene-environment
 
 \cvsection{Open Data}
 
-\cvplain{The 55 biodiversity datasets I curated have been used in 828 publications, and iNaturalist and eBird records I observed or identified in 1,228 (as of December 2026).}
+\cvplain{The 55 biodiversity datasets I curated have been used in 835 publications, and iNaturalist and eBird records I observed or identified in 1,228 (as of December 2026).}
 
 \cvsection{Additional Fellowships and Scholarships}
 
