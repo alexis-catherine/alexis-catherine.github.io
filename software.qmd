@@ -3,6 +3,8 @@ title: "Software and methods"
 description-meta: "Software by Alexis Garretson: compQG, rrQG, qtl2comp and compcore, R packages for the quantitative genetics of compositional and age-related traits, plus popsomatic, pbzarr and Columba."
 ---
 
+Many of the traits I study are awkward for standard quantitative genetics models. Some are proportions, like the mix of cell types in blood, where one part can't go up without another going down. Others have a heritability that changes with age. I wrote compQG, qtl2comp and compcore for the first kind and rrQG for the second. The other projects on this page cover somatic mutation calling, large genomic datasets, and community science records.
+
 ## R packages {#r-packages}
 
 - **compQG**: R package for the quantitative genetics of compositional traits, such as blood cell proportions. [Project page](software/compqg.qmd) · [documentation](https://alexisgarretson.com/compQG/).
