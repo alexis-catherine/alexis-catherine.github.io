@@ -246,3 +246,18 @@ body:not(.home-page) .nav-footer {
   background: url("images/pattern-panel.svg") center / auto 100% repeat-x;
 }
 @media print { body:not(.home-page) .nav-footer { background: none; padding-top: 0; } }
+
+/* Home page: three columns of tiles down the left edge instead of the footer
+   row, only where the margin is wide enough to hold them. */
+@media screen and (min-width: 1200px) {
+  .home-page #quarto-content { position: relative; }
+  .home-page #quarto-content::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 132px;
+    background: url("images/pattern-side.svg") top left / 132px auto repeat-y;
+  }
+}
