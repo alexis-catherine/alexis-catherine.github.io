@@ -247,12 +247,17 @@ body.quarto-dark .gg-k-yeast { background: #0aac23; }
 .gg-legend li { display: grid; grid-template-columns: 0.9rem 1fr 3rem 3rem; gap: 0.5rem; align-items: center; padding: 0.1rem 0; }
 .gg-swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; }
 
-/* Flower-tile pattern: one row of tiles above the footer on every page except the
+/* Flower-tile pattern: one row of tiles under the navbar and above the footer on every page except the
    home page (body-classes in index.qmd), and a larger panel on the "Page not found" page. Decorative only. Both SVGs repeat
    seamlessly left to right; the height sets the tile size. */
 body:not(.home-page) .nav-footer {
   border-top: 0;
   padding-top: 52px;
+  background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
+}
+/* The same row directly under the navbar, above the page content. */
+body:not(.home-page) #quarto-content {
+  padding-top: 44px;
   background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
 }
 .pattern-panel {
@@ -261,7 +266,7 @@ body:not(.home-page) .nav-footer {
   border-radius: 6px;
   background: url("images/pattern-panel.svg") center / auto 100% repeat-x;
 }
-@media print { body:not(.home-page) .nav-footer { background: none; padding-top: 0; } }
+@media print { body:not(.home-page) :is(.nav-footer, #quarto-content) { background: none; padding-top: 0; } }
 
 /* Home page: three columns of tiles down the left edge instead of the footer
    row, only where the margin is wide enough to hold them. */
