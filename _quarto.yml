@@ -17,6 +17,8 @@ project:
     - images/icons/
     - images/data-impact-card.png
     - images/gene-game-card.png
+    - images/pattern-band.svg
+    - images/pattern-panel.svg
     - gene-game/
     # Unlisted pages under library/index.qmd: not in the menu, and they ask
     # search engines to skip them.
