@@ -28,10 +28,7 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/popsomatic.html"],
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"],
 .navbar .dropdown-item[href="https://columba-science.org/"],
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"],
-.navbar .dropdown-item[href$="data-packages.html"],
-.navbar .dropdown-item[href$="data-impact.html"],
-.navbar .dropdown-item[href$="my-records.html"] {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"] {
   padding-left: 2rem;
   font-size: 0.92em;
   position: relative;
@@ -47,10 +44,7 @@ main section.level2 { scroll-margin-top: 4.5rem; }
 .navbar .dropdown-item[href$="software/popsomatic.html"]::before,
 .navbar .dropdown-item[href="https://github.com/pbzarr/pbzarr"]::before,
 .navbar .dropdown-item[href="https://columba-science.org/"]::before,
-.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before,
-.navbar .dropdown-item[href$="data-packages.html"]::before,
-.navbar .dropdown-item[href$="data-impact.html"]::before,
-.navbar .dropdown-item[href$="my-records.html"]::before {
+.navbar .dropdown-item[href="https://github.com/alexis-catherine"]::before {
   content: "";
   position: absolute;
   left: 1.25rem;
@@ -58,14 +52,10 @@ main section.level2 { scroll-margin-top: 4.5rem; }
   bottom: 0;
   border-left: 2px solid rgba(31, 78, 121, 0.3);
 }
-/* Publications menu: Papers first, then the open-data pages under a small
-   "Open data" heading so they read as secondary to the papers. */
-.navbar .dropdown-header {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-bottom: 0.15rem;
-}
+/* Columba is indented as a sub-item in the Software menu but is a top-level
+   item in the Open Data menu. */
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item { padding-left: var(--bs-dropdown-item-padding-x, 1rem); font-size: inherit; }
+.navbar [aria-labelledby="nav-menu-open-data"] .dropdown-item::before { content: none; }
 
 /* Category tags at the top of news posts: Quarto fades them with opacity,
    which fails WCAG contrast on white. Use a solid grey of similar tone. */
