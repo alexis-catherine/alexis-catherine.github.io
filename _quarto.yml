@@ -89,6 +89,8 @@ website:
             text: popsomatic
           - href: https://github.com/pbzarr/pbzarr
             text: pbzarr
+          - href: https://columba-science.org/
+            text: Columba
           - href: https://github.com/alexis-catherine
             text: Code on GitHub
       - href: talks.qmd

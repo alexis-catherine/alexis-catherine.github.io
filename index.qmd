@@ -72,6 +72,10 @@ program in North America and teach workshops as a Carpentries instructor.
 
 {{< include _generated/open-data.md >}}
 
+**Columba:** I built [Columba](https://columba-science.org/), a free website where people who
+record wildlife on iNaturalist, eBird, and similar platforms can see the papers and reports
+that used their records. It is in open beta.
+
 ## Selected publications
 
 {{< include _generated/selected-pubs.md >}}
