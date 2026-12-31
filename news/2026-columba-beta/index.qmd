@@ -1,0 +1,16 @@
+---
+title: "Columba is in open beta"
+date: 2026-12-30
+image: /images/news-milestone.png
+categories: [Software]
+---
+
+If you post what you see to iNaturalist or eBird, your records may already be in a scientific paper!
+
+I built [Columba](https://columba-science.org/) so people can find those papers. It's a free website that lists the papers and reports with your records in their data. Mine turned up in 1,228, counting both the records I observed and the ones I identified for other people.
+
+To try it, sign in with an ORCID iD (a free ID for researchers that anyone can get), then add your iNaturalist, eBird, and other community science site accounts. It's still in beta, so if something looks wrong, please email me at <columba.science@gmail.com>.
+
+A 2020 FUNding Friday award from the Earth Science Information Partners (ESIP) supported this work.
+
+[Columba](https://columba-science.org/) · [How it works](https://columba-science.org/how/)
