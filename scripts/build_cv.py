@@ -221,7 +221,7 @@ def lines(entries, fmt):
 write("_generated/positions.md", lines(cv["employment"], lambda e: "%s · %s, %s" % (md_years(e["years"]), e["title"], e["org"])))
 write("_generated/education.md", lines([e for e in cv["education"] if e.get("type") != "training"],
       lambda e: "%s · %s, %s" % (md_years(e["years"]), e["title"].replace(", cum laude with Honors in the Major", ""), e["org"].split(",")[0] if "Mason" in e["org"] else e["org"])))
-write("_generated/funding.md", lines(cv["funding"], lambda e: "%s · %s" % (md_years(e["years"]), e["title"])))
+write("_generated/funding.md", lines(cv["funding"], lambda e: "%s · %s" % (md_years(e["years"]), e.get("web_title", e["title"]))))
 
 t = ["## Current\n"]
 for e in cv["teaching"]["current"]:

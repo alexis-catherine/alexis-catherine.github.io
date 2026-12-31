@@ -372,8 +372,8 @@ def social_card(papers, direct, theses, span, per_year, updated):
     navy, light, grey, ink = "#1F4E79", "#A9C1DA", "#6c757d", "#212529"
     P = 64 * S
     d.text((P, 48 * S), "How my GBIF datasets are used in research", font=font(700, 46), fill=navy)
-    d.text((P, 108 * S), f"Datasets from the Community Environmental Health Lab and Mohonk Preserve · "
-           f"updated {updated.strftime('%B %Y')}", font=font(400, 24), fill=grey)
+    d.text((P, 108 * S), f"Datasets from the Community Environmental Health Laboratory and Mohonk Preserve · "
+           f"updated {updated.strftime('%B %Y')}", font=font(400, 22), fill=grey)
     # Headline numbers down the left.
     y = 180 * S
     for value, label in ((papers, "publications cite the data"), (direct, "use it directly"),

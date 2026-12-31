@@ -5,6 +5,7 @@ image: /images/news-award.png
 categories: [Awards and Fellowships]
 ---
 
-My NICHD Contraception and Infertility Research Loan Repayment Program award was renewed,
+My National Institutes of Health (NIH) Loan Repayment Program award in Contraception and Infertility Research,
+through the National Institute of Child Health and Human Development (NICHD), was renewed,
 supporting my work on the role of germline mutation rates in reproductive decline and
 infertility.

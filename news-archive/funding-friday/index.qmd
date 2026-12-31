@@ -2,7 +2,7 @@
 aliases:
 - "/news/funding-friday/"
 - "/post/FUNding-Friday/"
-title: Awarded a FUNding Friday Grant from ESIP
+title: Awarded a FUNding Friday Grant from Earth Science Information Partners (ESIP)
 date: '2020-07-26'
 image: featured.png
 ---

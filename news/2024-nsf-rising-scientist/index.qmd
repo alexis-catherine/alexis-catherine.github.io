@@ -5,5 +5,5 @@ image: /images/news-award.png
 categories: [Awards and Fellowships]
 ---
 
-I received an NSF Rising Scientist Award at The Allied Genetics Conference in
+I received a National Science Foundation (NSF) Rising Scientist Award at The Allied Genetics Conference in
 Washington, DC.

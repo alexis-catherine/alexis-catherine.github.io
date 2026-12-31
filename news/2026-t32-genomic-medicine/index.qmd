@@ -6,4 +6,5 @@ categories: [Awards and Fellowships]
 ---
 
 I've been appointed as a T32 Fellow in the Genomic Medicine Training Program at the
-University of Utah Center for Genomic Medicine.
+University of Utah Center for Genomic Medicine. T32 is the National Institutes of Health's code for an
+institutional training grant.

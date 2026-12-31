@@ -95,7 +95,7 @@
   venue: "Genome Research 36(1), 50–60"
   link: https://doi.org/10.1101/gr.281180.125
   free: https://pmc.ncbi.nlm.nih.gov/articles/PMC12758394/
-  free_label: Free full text (PMC)
+  free_label: Free full text (PubMed Central)
   section: Genetics and genomics
 - title: "An individual-based model of basking sharks in Ireland"
   authors: "Gray, C., Rothman, D. S., Peters-Burton, E., Smith, C., Parsons, E. C. M., Garretson, A."
@@ -143,7 +143,7 @@
   venue: "Development 150(4): dev201313"
   link: https://doi.org/10.1242/dev.201313
   free: https://pmc.ncbi.nlm.nih.gov/articles/PMC10836652/
-  free_label: Free full text (PMC)
+  free_label: Free full text (PubMed Central)
   section: Genetics and genomics
   selected: true
 - title: "Citizen science data reveal regional heterogeneity in phenological response to climate in the large milkweed bug, Oncopeltus fasciatus"

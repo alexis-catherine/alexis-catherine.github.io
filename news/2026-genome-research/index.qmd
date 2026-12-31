@@ -10,4 +10,4 @@ de novo single nucleotide mutation rate in house mice born by assisted reproduct
 It came out online in November 2025 and is in the January 2026 issue of *Genome Research*.
 
 [Read it in *Genome Research*](https://doi.org/10.1101/gr.281180.125) ·
-[JAX press release](https://www.jax.org/news-and-insights/2025/november/in-mice-fertility-treatments-linked-to-higher-mutations-than-natural-conceptions)
+[Jackson Laboratory press release](https://www.jax.org/news-and-insights/2025/november/in-mice-fertility-treatments-linked-to-higher-mutations-than-natural-conceptions)

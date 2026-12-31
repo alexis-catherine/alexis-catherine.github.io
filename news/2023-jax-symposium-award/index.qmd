@@ -5,6 +5,6 @@ image: /images/news-award.png
 categories: [Awards and Fellowships]
 ---
 
-I received the Top Oral Presentation Award at the 7th Annual JAX Scientific Symposium for
+I received the Top Oral Presentation Award at the 7th Annual Jackson Laboratory (JAX) Scientific Symposium for
 my talk on how somatic mutation rates and spectra vary by tissue and genetic background in
 healthy mice.
