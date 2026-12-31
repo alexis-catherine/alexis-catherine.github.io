@@ -60,12 +60,10 @@ website:
             text: Vision
           - href: research.qmd#earlier-work
             text: Earlier work
-      - text: Publications
+      - href: publications.qmd
+        text: Publications
+      - text: Open Data
         menu:
-          - href: publications.qmd
-            text: Publications
-          - text: "---"
-          - text: Open data
           - href: data-packages.qmd
             text: Data packages
           - href: data-impact.qmd
