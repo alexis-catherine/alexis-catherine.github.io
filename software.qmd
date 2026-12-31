@@ -13,5 +13,6 @@ title: "Software and methods"
 
 - **popsomatic**: Snakemake workflow for somatic SNVs from bulk RNA-seq in genetically diverse mice (inbred strains, BXD, Collaborative Cross, Diversity Outbred). [Project page](software/popsomatic.qmd) · [documentation](https://alexisgarretson.com/popsomatic/).
 - **pbzarr**: cohort-scale storage and analysis of per-base genomic data with Zarr. Mirchandani, Meyer, **Garretson**, Quinlan, & Vollger. [bioRxiv](https://doi.org/10.64898/2026.11.16.767130) · [code](https://github.com/pbzarr/pbzarr).
+- **Columba**: free website that shows community scientists which papers and reports have their iNaturalist, eBird, and other records in their data. In open beta; sign in with ORCID. [Website](https://columba-science.org/) · [how it works](https://columba-science.org/how/).
 - Code on [GitHub](https://github.com/alexis-catherine).
 - Open datasets I have published or co-curated: [data packages](data-packages.qmd).
