@@ -1,0 +1,47 @@
+name: Daily observations update
+
+# Keeps the Citizen Science Observations page matching Alexis's Columba page.
+# Reads the numbers Columba publishes each night (about 1:20 AM Utah time) and
+# redeploys the site only when they have changed. Settings: data/my_records.yml.
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # every day, 4 AM Utah time (5 AM in summer)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: observations
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow
+      - name: Update Citizen Science Observations from Columba
+        run: python3 scripts/my_records.py
+      - name: Refresh the open-data line (home page and CV)
+        run: python3 scripts/build_cv.py
+      - name: Commit and redeploy if anything changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/my_records.json; then
+            echo "Nothing changed on Columba."
+            exit 0
+          fi
+          git add data/my_records.json _generated/my-records.md _generated/open-data.md files/Garretson_CV.qmd
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update citizen science observations from Columba"
+          git push
+          # Pushes made by a workflow don't start other workflows on their own.
+          gh workflow run publish.yml --ref "${{ github.ref_name }}"
