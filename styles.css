@@ -152,6 +152,22 @@ body.quarto-dark .impact-fig, body.quarto-dark .impact-legend { --c-direct: #8DB
   }
 }
 
+/* Home page on phones and tablets: smaller photo, and the profile buttons come
+   after the two introduction paragraphs. "display: contents" lets the photo
+   column and the text share one flex column, so "order" can place the buttons. */
+@media (max-width: 991.98px) {
+  .home-page .quarto-about-trestles { display: flex; flex-direction: column; align-items: stretch; }
+  .home-page .quarto-about-trestles .about-entity,
+  .home-page .quarto-about-trestles .about-contents,
+  .home-page .quarto-about-trestles .about-contents > main { display: contents !important; }
+  .home-page .quarto-about-trestles .about-image { width: 9rem !important; height: 9rem !important; align-self: center; }
+  .home-page .quarto-about-trestles .quarto-title-block { text-align: center; }
+  .home-page .quarto-about-trestles .about-contents > main > p { order: 1; }
+  .home-page .quarto-about-trestles .about-entity > .about-links { order: 2; margin-top: 0.5rem; }
+  .home-page .quarto-about-trestles .about-contact { order: 3; }
+  .home-page .quarto-about-trestles .about-contents > main > section { order: 4; }
+}
+
 /* Navbar has nine items since the Open Data menu: on narrow desktop widths
    tighten link padding and text size so "Teaching & Mentoring" stays on one
    line and the site title isn't cut off. */
@@ -225,12 +241,17 @@ body.quarto-dark .gg-k-yeast { background: #0aac23; }
 .gg-legend li { display: grid; grid-template-columns: 0.9rem 1fr 3rem 3rem; gap: 0.5rem; align-items: center; padding: 0.1rem 0; }
 .gg-swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; }
 
-/* Flower-tile pattern: one row of tiles above the footer on every page except the
+/* Flower-tile pattern: one row of tiles under the navbar and above the footer on every page except the
    home page (body-classes in index.qmd), and a larger panel on the "Page not found" page. Decorative only. Both SVGs repeat
    seamlessly left to right; the height sets the tile size. */
 body:not(.home-page) .nav-footer {
   border-top: 0;
   padding-top: 52px;
+  background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
+}
+/* The same row directly under the navbar, above the page content. */
+body:not(.home-page) #quarto-content {
+  padding-top: 44px;
   background: url("images/pattern-band.svg") top center / auto 44px repeat-x;
 }
 .pattern-panel {
@@ -239,7 +260,7 @@ body:not(.home-page) .nav-footer {
   border-radius: 6px;
   background: url("images/pattern-panel.svg") center / auto 100% repeat-x;
 }
-@media print { body:not(.home-page) .nav-footer { background: none; padding-top: 0; } }
+@media print { body:not(.home-page) :is(.nav-footer, #quarto-content) { background: none; padding-top: 0; } }
 
 /* Home page: three columns of tiles down the left edge instead of the footer
    row, only where the margin is wide enough to hold them. */
