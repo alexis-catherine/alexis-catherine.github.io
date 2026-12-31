@@ -11,5 +11,8 @@ my records and estimates which publications used them. It updates once a month.
 
 Do you record wildlife too? I built [Columba](https://columba-science.org/), a free website
 in open beta, so other observers can get a page like this for their own records.
+[My Columba page](https://columba-science.org/0000-0002-7260-0131/) shows more publications
+than this one because it also counts those that used observations I identified for other
+people, including ones where GBIF doesn't list me as the identifier.
 
 {{< include _generated/my-records.md >}}
