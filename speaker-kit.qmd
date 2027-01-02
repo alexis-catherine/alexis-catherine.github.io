@@ -1,0 +1,94 @@
+---
+title: "Speaker kit"
+description-meta: "Bios and a headshot of Alexis Garretson for talk introductions, event programs, and press."
+# Unlisted: not in the menu, site search, sitemap, or search engines. Share the link directly.
+search: false
+include-in-header:
+  text: '<meta name="robots" content="noindex">'
+---
+
+For hosts introducing a talk, event programs, and press. Feel free to use the text and
+photo below. Questions or updates:
+[alexis.garretson@genetics.utah.edu](mailto:alexis.garretson@genetics.utah.edu).
+
+::: {.speaker-kit}
+
+## Headshot {#headshot}
+
+::: {.headshot-block}
+![](images/headshot-web.jpg){.headshot fig-alt="Headshot of Alexis Garretson"}
+
+[Download high-resolution headshot (JPG, 2479 × 2479 px)](images/Alexis-Garretson-headshot.jpg){download="Alexis-Garretson-headshot.jpg" .btn .btn-outline-primary .btn-sm}
+:::
+
+## Short bio {#short-bio}
+
+::: {#bio-short .bio-text}
+Alexis Garretson, PhD, is a statistical geneticist studying how genome stability and
+gene-environment interactions shape reproductive decline and cancer risk across the
+lifespan. Garretson develops statistical methods for compositional traits, such as blood
+cell proportions and mutation spectra, across pedigrees, model organisms and human
+populations. Garretson is a Postdoctoral Research Fellow in the Department of Human Genetics
+at the University of Utah in Aaron Quinlan's lab, and a T32 Fellow in Genomic Medicine.
+:::
+
+<button type="button" class="btn btn-outline-primary btn-sm copy-bio" data-target="bio-short">Copy short bio</button>
+
+## Long bio {#long-bio}
+
+::: {#bio-long .bio-text}
+Alexis Garretson, PhD, is a statistical geneticist studying how genome stability and
+gene-environment interactions shape reproductive decline and cancer risk across the
+lifespan. Garretson uses large human pedigrees and genetically diverse animal models to
+connect inherited variation to these outcomes, and develops statistical methods for
+compositional traits, including blood cell proportions and mutation spectra, across these
+models.
+
+Garretson is a Postdoctoral Research Fellow in the Department of Human Genetics at the
+University of Utah in Aaron Quinlan's lab, and a T32 Fellow in Genomic Medicine. Current
+projects estimate the heritability of germline mutagenesis across 40 four-generation Utah
+pedigrees, model how shifts in blood cell composition affect heritable aging traits, and
+separate maternal, fetal, and paternal contributions to pregnancy outcomes. Garretson is
+also project lead on a Utah AI Moonshot award studying the genetics of stillbirth
+(2027–2029).
+
+Garretson completed a PhD in Mammalian Genetics in 2025 at The Jackson Laboratory and
+Tufts University with Dr. Beth Dumont, mapping the genetic architecture of fertility and
+germline mutation rates in laboratory mice. Garretson leads instruction for Black in AI's
+Emerging Leaders in AI program in North America and teaches workshops as a Carpentries
+instructor.
+:::
+
+<button type="button" class="btn btn-outline-primary btn-sm copy-bio" data-target="bio-long">Copy long bio</button>
+
+## Introduction {#introduction}
+
+::: {#bio-intro .bio-text}
+Alexis Garretson is a statistical geneticist at the University of Utah who uses large
+family pedigrees to study cancer risk, aging, and reproduction.
+:::
+
+<button type="button" class="btn btn-outline-primary btn-sm copy-bio" data-target="bio-intro">Copy introduction</button>
+
+## Links
+
+- Name: Alexis Garretson, PhD
+- Affiliation: Department of Human Genetics, University of Utah
+- [CV (PDF)](files/Garretson_CV.pdf) · [Talks](talks.qmd) · [Publications](publications.qmd) · [Google Scholar](https://scholar.google.com/citations?user=srDXkU0AAAAJ&hl=en) · [ORCID](https://orcid.org/0000-0002-7260-0131)
+
+:::
+
+<script>
+document.querySelectorAll(".copy-bio").forEach(function (btn) {
+  var label = btn.textContent;
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.dataset.target);
+    var text = Array.from(el.querySelectorAll("p"))
+      .map(function (p) { return p.innerText.trim(); }).join("\n\n");
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = label; }, 1500);
+    });
+  });
+});
+</script>
