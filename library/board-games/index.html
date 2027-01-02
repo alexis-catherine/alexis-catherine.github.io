@@ -388,6 +388,7 @@ function useSet(name){
   }
   $('l-rate').hidden=!RANKED;$('l-cat').hidden=c.options.length<2;
   $('wrap').closest('label').hidden=!GAMES.some(g=>g.o);
+  $('wt').closest('label').hidden=SET==='brentwood';  // nearly all light, so no weight menu there
   K.forEach(([k],i)=>$('k'+i).hidden=!!k&&!GAMES.some(g=>g.d.includes(k)));
   const kb=$('kinds');[...ORDER[SET]].forEach(k=>{const i=K.findIndex(x=>x[0]===k);if(i>0)kb.append($('k'+i))});
   for(const s of ['mine','brentwood'])$('set-'+s).setAttribute('aria-pressed',s===SET);
@@ -399,6 +400,7 @@ function switchSet(name){
   if(S.kind&&$('k'+K.findIndex(k=>k[0]===S.kind)).hidden)S.kind='';
   for(const i of ['rate','cat'])if(![...$(i).options].some(x=>x.value===String(S[i]))||$('l-'+i).hidden)S[i]=ZERO[i];
   if($('wrap').closest('label').hidden)S.wrap=false;
+  if($('wt').closest('label').hidden)S.wt='';
   try{localStorage.setItem(SETKEY,SET)}catch(e){}
   try{history.replaceState(null,'',SET==='brentwood'?'#brentwood':location.pathname+location.search)}catch(e){}
   draw();render(true);save();
@@ -416,6 +418,7 @@ function start(d){
   if(o)for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k];
   if(!K.some(k=>k[0]===S.kind)||S.kind&&$('k'+K.findIndex(k=>k[0]===S.kind)).hidden)S.kind='';
   if($('wrap').closest('label').hidden)S.wrap=false;
+  if($('wt').closest('label').hidden)S.wt='';
   for(const i of ['n','time','wt','rate','cat'])if(![...$(i).options].some(x=>x.value===String(S[i])))S[i]=ZERO[i];
   const g=d&&d.t&&GAMES.find(x=>x.t===d.t&&fits(x));
   if(g)show(g);else draw();
