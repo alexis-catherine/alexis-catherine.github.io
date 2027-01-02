@@ -109,9 +109,10 @@ details p{color:var(--soft);max-width:68ch;margin:0 0 8px}a{color:#fff}
 </main>
 <script>
 {
-const K=[['','Surprise me'],['S','Strategy'],['C','Cooperative'],['P','Party'],['D','Made for two'],['W','Words'],['T','Trivia'],['B','Bluff and deduce'],['N','Nature and science'],['R','Tell a story']];
+const K=[['','Surprise me'],['S','Strategy'],['C','Cooperative'],['P','Party'],['D','Made for two'],['W','Words'],['T','Trivia'],['B','Bluff and deduce'],['N','Nature and science'],['R','Tell a story'],['F','Family classics'],['K','Card games'],['H','Christmas'],['J','Bible and faith']];
+const ORDER={mine:'SCPDWTBNR',brentwood:'FPWTKSBHJ'};
 // lid, art, ink, side
-const INK={S:['#f7c331','#e2952a','#2a1a02','#a86a10'],C:['#7fd6e8','#38a3c4','#04303d','#2b7791'],P:['#ff8a7a','#e8503f','#3d0a04','#a8352a'],D:['#f3efe4','#1f1f24','#17171b','#a9a390'],W:['#f2dfb4','#c99b52','#3a2407','#9c7738'],T:['#c9b5f5','#8c66dd','#1f0f47','#694db0'],B:['#3a2f45','#e05565','#ffe3dc','#1d1624'],N:['#a9d66b','#4f9a3a','#12300a','#4c7a2a'],R:['#e7a6c8','#b04a82','#3b0a26','#8b3a68']};
+const INK={S:['#f7c331','#e2952a','#2a1a02','#a86a10'],C:['#7fd6e8','#38a3c4','#04303d','#2b7791'],P:['#ff8a7a','#e8503f','#3d0a04','#a8352a'],D:['#f3efe4','#1f1f24','#17171b','#a9a390'],W:['#f2dfb4','#c99b52','#3a2407','#9c7738'],T:['#c9b5f5','#8c66dd','#1f0f47','#694db0'],B:['#3a2f45','#e05565','#ffe3dc','#1d1624'],N:['#a9d66b','#4f9a3a','#12300a','#4c7a2a'],R:['#e7a6c8','#b04a82','#3b0a26','#8b3a68'],F:['#f6b36b','#c8553d','#3a1406','#a0522d'],K:['#f4f1ea','#c8102e','#1b1b1f','#9b9483'],H:['#e35b5b','#1f7a3f','#fff4e0','#8e2a2a'],J:['#d9c7a0','#6b4f2a','#2b1d0a','#8a7350']};
 const ME='<path d="M12 2C9.800 2 8.400 3.600 8.400 5.500c0 .9.3 1.600.7 2.200C6.300 8.600 2 10.600 2 12.600c0 1.200 1 1.600 2.200 1.600h3L4 20.600c-.4.9 0 1.400.9 1.400h4.600c.6 0 .8-.3 1-.8L12 18l1.500 3.200c.2.5.4.8 1 .8h4.600c.9 0 1.300-.5.9-1.400l-3.200-6.400h3c1.200 0 2.200-.4 2.200-1.600 0-2-4.300-4-7.100-4.900.4-.6.7-1.300.7-2.200C15.600 3.600 14.200 2 12 2z"/>';
 const hex=(x,y,r,o=1)=>`<path opacity="${o}" d="M${x} ${y-r}l${r*.866} ${r/2}v${r}l${-r*.866} ${r/2}l${-r*.866} ${-r/2}v${-r}z"/>`;
 const pawn=(x,s,c)=>`<g fill="${c}" transform="translate(${x} 18) scale(${s})"><circle cx="0" cy="16" r="15"/><path d="M-11 30h22l9 50h-40z"/><rect x="-26" y="78" width="52" height="30" rx="5"/></g>`;
@@ -124,6 +125,10 @@ W:tile(46,62,-10,'W')+tile(102,50,5,'O')+tile(158,64,-4,'W'),
 T:'<circle cx="100" cy="62" r="52"/><path d="M80 48a20 20 0 1 1 28 19c-6 3-8 6-8 13" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="99" r="7.500" fill="#fff"/>',
 B:'<path d="M14 60q86-78 172 0-86 78-172 0z"/><circle cx="100" cy="60" r="30" fill="#ffe3dc"/><circle cx="100" cy="60" r="15" fill="#3a2f45"/><circle cx="107" cy="52" r="5" fill="#fff"/>',
 N:'<circle cx="156" cy="32" r="22" fill="#ffd23f"/><path d="M0 116V84l34-38 30 34 34-50 40 56 22-24 40 44v10z"/><path d="M98 116V62" stroke="#a9d66b" stroke-width="5"/><path d="M98 92l18-16M98 104l-18-16" stroke="#a9d66b" stroke-width="5"/>',
+F:'<rect x="58" y="8" width="100" height="100" rx="16" transform="rotate(-8 108 58)"/><g fill="#fff"><circle cx="82" cy="36" r="9"/><circle cx="108" cy="58" r="9"/><circle cx="134" cy="80" r="9"/></g>',
+K:'<g transform="translate(100 120)"><rect x="-28" y="-108" width="56" height="80" rx="6" transform="rotate(-24)" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="-28" y="-108" width="56" height="80" rx="6" transform="rotate(0)" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="-28" y="-108" width="56" height="80" rx="6" transform="rotate(24)" fill="#fff" stroke="currentColor" stroke-width="4"/><path transform="rotate(24)" d="M0 -88c-10 12-18 18-18 28 0 7 6 11 12 9-1 4-3 7-6 9h24c-3-2-5-5-6-9 6 2 12-2 12-9 0-10-8-16-18-28z"/></g>',
+H:'<path d="M100 6l34 40h-16l28 32h-18l30 30H42l30-30H54l28-32H66z"/><rect x="92" y="108" width="16" height="8"/><circle cx="100" cy="8" r="7" fill="#ffd23f"/>',
+J:'<path d="M100 34C78 18 46 16 18 24v74c28-8 60-6 82 10 22-16 54-18 82-10V24c-28-8-60-6-82 10z"/><path d="M100 34v74M50 38v40M36 52h28" fill="none" stroke="#d9c7a0" stroke-width="6"/>',
 R:'<path d="M100 34C78 18 46 16 18 24v74c28-8 60-6 82 10 22-16 54-18 82-10V24c-28-8-60-6-82 10z"/><path d="M100 34v74M36 44c16-3 34-1 48 6M36 62c16-3 34-1 48 6M164 44c-16-3-34-1-48 6M164 62c-16-3-34-1-48 6" fill="none" stroke="#e7a6c8" stroke-width="5"/>'};
 const SHELF_B={trivia:['on the closet shelf with',['Trivial Pursuit: Classic Edition','Telestrations: 12 Player Party Pack','Taboo']],catan:['on the top closet shelf with',['Catan','Monopoly','Clue']],avocado:['on the top closet shelf with',['Just One','5 Second Rule','Throw Throw Avocado']],fishy:['on the closet shelf with',['Sounds Fishy','Punderdome','Outburst Bible Edition']],azul:['on the closet shelf with',['Azul','Yahtzee','Codenames']],closetfloor:['on the closet floor with',['Brentwood-opoly','Pictionary','Merry Quizmas']],bin:['in the clear bin with',['Bananagrams','Dutch Blitz','UNO']],cards:['in the card bin with',['Rook','Skip-Bo','Five Crowns']],kitchen:['last seen on the kitchen counter with',['Mad Gab','Wits & Wagers Party','Anomia: Party Edition']]};
 const SHELF={codenames:['Codenames','Cascadia','Machi Koro'],othello:['Othello','Rummikub','Hanabi'],catan:['Catan','Pandemic','Terraforming Mars'],watergate:['Watergate','Smart Ass','Notre Dame'],wingspan:['Wingspan','Dominion','Furnace'],azul:['Azul','7 Wonders','Captain Sonar'],hive:['Hive','Harmonies','Fujiyama']};
@@ -211,75 +216,75 @@ const SETS={mine:[
 {"t":"World Monuments","mn":2,"mx":4,"lo":45,"hi":45,"b":"L","d":"S","s":"catan","h":"Help build a famous landmark and take the most credit for it."}
 ],brentwood:[
 {"t":"5 Second Rule","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"PT","s":"avocado","h":"Name three things in a category before the twisty timer runs out.","n":"The Just Spit It Out edition."},
-{"t":"Aggravation","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"S","s":"closetfloor","h":"Race your marbles around the board and send everyone else home.","n":"A big wooden marble board."},
-{"t":"Alpaca","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"N","s":"kitchen","h":"Build up an alpaca farm one card at a time and score the best herd."},
-{"t":"Anomia: Party Edition","mn":3,"mx":6,"lo":30,"hi":30,"b":"L","d":"WP","s":"kitchen","h":"When two symbols match, race to name an example of the other player's category."},
+{"t":"Aggravation","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"F","s":"closetfloor","h":"Race your marbles around the board and send everyone else home.","n":"A big wooden marble board."},
+{"t":"Alpaca","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"KS","s":"kitchen","h":"Build up an alpaca farm one card at a time and score the best herd."},
+{"t":"Anomia: Party Edition","mn":3,"mx":6,"lo":30,"hi":30,"b":"L","d":"PWK","s":"kitchen","h":"When two symbols match, race to name an example of the other player's category."},
 {"t":"Azul","mn":2,"mx":4,"lo":30,"hi":45,"b":"L","d":"S","s":"azul","h":"Draft the prettiest tiles for the palace wall, and don't drop any on the floor."},
 {"t":"Bananagrams","mn":1,"mx":8,"lo":15,"hi":15,"b":"L","d":"W","s":"bin","h":"Race to use all your letter tiles in your own crossword grid."},
-{"t":"The Bible Is Funny: Vol. 2","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"P","s":"azul","h":"Match prompts with Bible verses read wildly out of context."},
-{"t":"Billionaire","mn":2,"mx":6,"lo":90,"hi":90,"b":"M","d":"S","s":"catan","h":"Buy, sell and trade ventures around the globe to make the first billion.","n":"Parker Brothers' 1973 edition."},
+{"t":"The Bible Is Funny: Vol. 2","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"JPK","s":"azul","h":"Match prompts with Bible verses read wildly out of context."},
+{"t":"Billionaire","mn":2,"mx":6,"lo":90,"hi":90,"b":"M","d":"SF","s":"catan","h":"Buy, sell and trade ventures around the globe to make the first billion.","n":"Parker Brothers' 1973 edition."},
 {"t":"Blank Slate","mn":3,"mx":8,"lo":20,"hi":35,"b":"L","d":"PW","s":"catan","h":"Fill in the blank with the word you think exactly one other player will write too."},
-{"t":"Boggle","mn":1,"mx":8,"lo":10,"hi":10,"b":"L","d":"W","s":"azul","h":"Shake the cubes and find as many words as you can in three minutes."},
-{"t":"Brentwood-opoly","mn":2,"mx":6,"lo":60,"hi":90,"b":"L","d":"S","s":"closetfloor","h":"Monopoly, but with Brentwood's own streets and businesses."},
-{"t":"Catan","mn":3,"mx":4,"lo":60,"hi":120,"b":"M","d":"S","s":"catan","h":"Trade brick, wood and wheat with everyone at the table and build the biggest settlement.","n":"The older Mayfair edition, called The Settlers of Catan."},
-{"t":"Christmas Trivia Game","mn":2,"mx":99,"d":"T","s":"closetfloor","h":"All Christmas, all trivia.","n":"Made by Outset."},
+{"t":"Boggle","mn":1,"mx":8,"lo":10,"hi":10,"b":"L","d":"WF","s":"azul","h":"Shake the cubes and find as many words as you can in three minutes."},
+{"t":"Brentwood-opoly","mn":2,"mx":6,"lo":60,"hi":90,"b":"L","d":"F","s":"closetfloor","h":"Monopoly, but with Brentwood's own streets and businesses."},
+{"t":"Catan","mn":3,"mx":4,"lo":60,"hi":120,"b":"M","d":"SF","s":"catan","h":"Trade brick, wood and wheat with everyone at the table and build the biggest settlement.","n":"The older Mayfair edition, called The Settlers of Catan."},
+{"t":"Christmas Trivia Game","mn":2,"mx":99,"d":"HT","s":"closetfloor","h":"All Christmas, all trivia.","n":"Made by Outset."},
 {"t":"Chunky Monkey Business","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"PW","s":"avocado","h":"Fill in the blank to match someone, but not everyone."},
-{"t":"Clue","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"B","s":"catan","h":"Who did it, with what, and in which room?","n":"An older Parker Brothers edition."},
-{"t":"Codenames","mn":2,"mx":8,"lo":15,"hi":15,"b":"L","d":"WPB","s":"azul","h":"One-word clues lead your team to its agents, and away from the assassin."},
-{"t":"Complete Murder Mystery Night","mn":7,"mx":10,"lo":60,"hi":60,"b":"L","d":"BR","s":"azul","h":"A whole evening as suspects: one guest is the killer and everyone is on the case.","n":"Comes in a tube with 10 different murder plots."},
+{"t":"Clue","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"BF","s":"catan","h":"Who did it, with what, and in which room?","n":"An older Parker Brothers edition."},
+{"t":"Codenames","mn":2,"mx":8,"lo":15,"hi":15,"b":"L","d":"PWB","s":"azul","h":"One-word clues lead your team to its agents, and away from the assassin."},
+{"t":"Complete Murder Mystery Night","mn":7,"mx":10,"lo":60,"hi":60,"b":"L","d":"B","s":"azul","h":"A whole evening as suspects: one guest is the killer and everyone is on the case.","n":"Comes in a tube with 10 different murder plots."},
 {"t":"Do You Really Know Your Family?","mn":3,"mx":8,"lo":30,"hi":90,"b":"L","d":"P","s":"kitchen","h":"Guess how your relatives will answer, and find out who knows whom best."},
 {"t":"Draw Your Own Conclusions","mn":3,"mx":8,"lo":15,"hi":20,"b":"L","d":"P","s":"avocado","h":"Draw your answer and let everyone guess what on earth you meant."},
-{"t":"Dutch Blitz","mn":2,"mx":4,"lo":20,"hi":20,"b":"L","d":"S","s":"bin","h":"Everyone plays at once, as fast as they can. Elbows will happen."},
-{"t":"Family Bible Trivia","mn":2,"mx":12,"d":"T","s":"trivia","h":"2,800 Bible questions, all suitable for family play.","n":"Made by Cadaco."},
-{"t":"Five Crowns","mn":1,"mx":7,"lo":45,"hi":45,"b":"L","d":"S","s":"cards","h":"Rummy over eleven rounds, with a different wild card each hand."},
-{"t":"The Game of Life","mn":2,"mx":6,"lo":60,"hi":60,"b":"L","d":"R","s":"catan","h":"Spin the wheel and ride through college, jobs, kids and retirement.","n":"An older edition."},
-{"t":"Grammar Police","mn":4,"mx":99,"lo":15,"hi":15,"b":"L","d":"W","s":"trivia","h":"Read out a sentence and see who can spot what's wrong with it."},
-{"t":"Happy Holidays!: The Christmas Carols & Songs Game","mn":2,"mx":99,"d":"T","s":"fishy","h":"How well do you know the words to Christmas carols and songs?"},
+{"t":"Dutch Blitz","mn":2,"mx":4,"lo":20,"hi":20,"b":"L","d":"K","s":"bin","h":"Everyone plays at once, as fast as they can. Elbows will happen."},
+{"t":"Family Bible Trivia","mn":2,"mx":12,"d":"TJ","s":"trivia","h":"2,800 Bible questions, all suitable for family play.","n":"Made by Cadaco."},
+{"t":"Five Crowns","mn":1,"mx":7,"lo":45,"hi":45,"b":"L","d":"K","s":"cards","h":"Rummy over eleven rounds, with a different wild card each hand."},
+{"t":"The Game of Life","mn":2,"mx":6,"lo":60,"hi":60,"b":"L","d":"F","s":"catan","h":"Spin the wheel and ride through college, jobs, kids and retirement.","n":"An older edition."},
+{"t":"Grammar Police","mn":4,"mx":99,"lo":15,"hi":15,"b":"L","d":"WK","s":"trivia","h":"Read out a sentence and see who can spot what's wrong with it."},
+{"t":"Happy Holidays!: The Christmas Carols & Songs Game","mn":2,"mx":99,"d":"HT","s":"fishy","h":"How well do you know the words to Christmas carols and songs?"},
 {"t":"How Old Are You Really?","mn":2,"mx":99,"lo":15,"hi":45,"b":"L","d":"P","s":"kitchen","h":"Answer playful questions and find out whether you act older or younger than your age."},
 {"t":"Incohearent: Family Edition","mn":4,"mx":99,"lo":30,"hi":30,"b":"L","d":"PW","s":"catan","h":"Say the nonsense phrase out loud until you hear what it's really saying."},
-{"t":"Just One","mn":3,"mx":7,"lo":20,"hi":20,"b":"L","d":"CPW","s":"avocado","h":"Everyone writes a one-word clue for the guesser, but matching clues cancel out."},
+{"t":"Just One","mn":3,"mx":7,"lo":20,"hi":20,"b":"L","d":"PW","s":"avocado","h":"Everyone writes a one-word clue for the guesser, but matching clues cancel out."},
 {"t":"Last Word","mn":2,"mx":8,"lo":30,"hi":30,"b":"L","d":"PW","s":"catan","h":"Keep naming things in a category and be the one talking when the timer buzzes."},
 {"t":"The Logo Game","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"T","s":"azul","h":"Questions about the brands, logos and jingles you see every day."},
-{"t":"Mad Gab","mn":2,"mx":12,"lo":45,"hi":45,"b":"L","d":"WP","s":"kitchen","h":"Read a nonsense phrase out loud until your team hears the real words hiding in it."},
-{"t":"Merry Quizmas","mn":2,"mx":99,"d":"T","s":"closetfloor","h":"Christmas questions, and a bell to ring when you know the answer."},
+{"t":"Mad Gab","mn":2,"mx":12,"lo":45,"hi":45,"b":"L","d":"PW","s":"kitchen","h":"Read a nonsense phrase out loud until your team hears the real words hiding in it."},
+{"t":"Merry Quizmas","mn":2,"mx":99,"d":"HT","s":"closetfloor","h":"Christmas questions, and a bell to ring when you know the answer."},
 {"t":"Mind the Gap","mn":4,"mx":99,"lo":30,"hi":30,"b":"L","d":"PT","s":"cards","h":"Each generation answers trivia about the other's era."},
-{"t":"Monopoly","mn":2,"mx":8,"lo":60,"hi":180,"b":"L","d":"S","s":"catan","h":"Buy up the board, build hotels and bankrupt the family."},
-{"t":"Monopoly Deal","mn":2,"mx":5,"lo":15,"hi":15,"b":"L","d":"S","s":"cards","h":"Monopoly as a quick card game: be first with three full property sets."},
-{"t":"Old Maid","mn":2,"mx":8,"lo":10,"hi":10,"b":"L","d":"P","s":"cards","h":"Pair off your cards and don't get stuck with the Old Maid."},
-{"t":"Outburst","mn":2,"mx":99,"lo":30,"hi":30,"b":"L","d":"WP","s":"trivia","h":"Your team shouts out the top ten answers to a topic before time runs out.","n":"Played in teams."},
-{"t":"Outburst Bible Edition","mn":2,"mx":99,"lo":30,"hi":30,"b":"L","d":"WP","s":"fishy","h":"Outburst with Bible topics: shout the answers before the timer runs out.","n":"Played in teams."},
-{"t":"Pictionary","mn":3,"mx":16,"lo":90,"hi":90,"b":"L","d":"P","s":"closetfloor","h":"Sketch the word for your team before the timer runs out.","n":"An older edition."},
-{"t":"Pit","mn":3,"mx":8,"lo":20,"hi":20,"b":"L","d":"P","s":"bin","h":"Shout and trade cards to corner the market on one crop.","n":"An older Parker Brothers set."},
-{"t":"Playing cards","mn":1,"mx":99,"d":"S","s":"cards","h":"Plenty of standard decks for rummy, poker, solitaire or whatever you like.","n":"Several decks in the card bin.","a":1},
+{"t":"Monopoly","mn":2,"mx":8,"lo":60,"hi":180,"b":"L","d":"F","s":"catan","h":"Buy up the board, build hotels and bankrupt the family."},
+{"t":"Monopoly Deal","mn":2,"mx":5,"lo":15,"hi":15,"b":"L","d":"K","s":"cards","h":"Monopoly as a quick card game: be first with three full property sets."},
+{"t":"Old Maid","mn":2,"mx":8,"lo":10,"hi":10,"b":"L","d":"K","s":"cards","h":"Pair off your cards and don't get stuck with the Old Maid."},
+{"t":"Outburst","mn":2,"mx":99,"lo":30,"hi":30,"b":"L","d":"PW","s":"trivia","h":"Your team shouts out the top ten answers to a topic before time runs out.","n":"Played in teams."},
+{"t":"Outburst Bible Edition","mn":2,"mx":99,"lo":30,"hi":30,"b":"L","d":"JPW","s":"fishy","h":"Outburst with Bible topics: shout the answers before the timer runs out.","n":"Played in teams."},
+{"t":"Pictionary","mn":3,"mx":16,"lo":90,"hi":90,"b":"L","d":"PF","s":"closetfloor","h":"Sketch the word for your team before the timer runs out.","n":"An older edition."},
+{"t":"Pit","mn":3,"mx":8,"lo":20,"hi":20,"b":"L","d":"KP","s":"bin","h":"Shout and trade cards to corner the market on one crop.","n":"An older Parker Brothers set."},
+{"t":"Playing cards","mn":1,"mx":99,"d":"K","s":"cards","h":"Plenty of standard decks for rummy, poker, solitaire or whatever you like.","n":"Several decks in the card bin.","a":1},
 {"t":"Priorities","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"P","s":"azul","h":"Rank five absurd things the way one friend would, and see if you know them."},
 {"t":"Punderdome","mn":3,"mx":99,"lo":30,"hi":30,"b":"L","d":"PW","s":"fishy","h":"Come up with the best pun on two prompts, and let the judge groan."},
-{"t":"Quiddler","mn":1,"mx":8,"lo":30,"hi":30,"b":"L","d":"W","s":"azul","h":"Make words from your hand of letter cards, with one more card every round."},
+{"t":"Quiddler","mn":1,"mx":8,"lo":30,"hi":30,"b":"L","d":"WK","s":"azul","h":"Make words from your hand of letter cards, with one more card every round."},
 {"t":"Random Knowledge","mn":2,"mx":99,"d":"T","s":"azul","h":"Draw a card, learn something odd and talk it over.","n":"More a deck of conversation starters than a game."},
-{"t":"Ransom Notes: House Party Edition","mn":3,"mx":6,"lo":30,"hi":30,"b":"L","d":"WP","s":"kitchen","h":"Answer a silly prompt using only the magnet words in front of you."},
-{"t":"Really Loud Librarians","mn":2,"mx":12,"lo":15,"hi":20,"b":"L","d":"WP","s":"kitchen","h":"Teams shout words that fit the category and start with the right letter. Quietly is not an option."},
-{"t":"Rook","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"S","s":"cards","h":"Bid, name trump and take tricks with a partner, and watch out for the Rook.","n":"Two sets, one older Parker Brothers and one newer Hasbro."},
-{"t":"Rummikub","mn":2,"mx":4,"lo":60,"hi":60,"b":"L","d":"S","s":"azul","h":"Rearrange the whole table of tiles until your last one fits."},
-{"t":"Scrabble","mn":2,"mx":4,"lo":90,"hi":90,"b":"M","d":"W","s":"catan","h":"Seven letters, one board, and the arguments over what counts as a word."},
-{"t":"Scribbage","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"W","s":"azul","h":"Roll letter dice and build words crossword-style, pegging your score like cribbage.","n":"An older E. S. Lowe set."},
-{"t":"SideLinks","mn":2,"mx":5,"lo":20,"hi":60,"b":"L","d":"W","s":"avocado","h":"Lay word cards side by side so that every pair that touches is linked."},
-{"t":"Skip-Bo","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"S","s":"cards","h":"Play your cards in order and empty your stockpile first."},
+{"t":"Ransom Notes: House Party Edition","mn":3,"mx":6,"lo":30,"hi":30,"b":"L","d":"PW","s":"kitchen","h":"Answer a silly prompt using only the magnet words in front of you."},
+{"t":"Really Loud Librarians","mn":2,"mx":12,"lo":15,"hi":20,"b":"L","d":"PW","s":"kitchen","h":"Teams shout words that fit the category and start with the right letter. Quietly is not an option."},
+{"t":"Rook","mn":2,"mx":6,"lo":45,"hi":45,"b":"L","d":"K","s":"cards","h":"Bid, name trump and take tricks with a partner, and watch out for the Rook.","n":"Two sets, one older Parker Brothers and one newer Hasbro."},
+{"t":"Rummikub","mn":2,"mx":4,"lo":60,"hi":60,"b":"L","d":"SF","s":"azul","h":"Rearrange the whole table of tiles until your last one fits."},
+{"t":"Scrabble","mn":2,"mx":4,"lo":90,"hi":90,"b":"M","d":"WF","s":"catan","h":"Seven letters, one board, and the arguments over what counts as a word."},
+{"t":"Scribbage","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"WF","s":"azul","h":"Roll letter dice and build words crossword-style, pegging your score like cribbage.","n":"An older E. S. Lowe set."},
+{"t":"SideLinks","mn":2,"mx":5,"lo":20,"hi":60,"b":"L","d":"WK","s":"avocado","h":"Lay word cards side by side so that every pair that touches is linked."},
+{"t":"Skip-Bo","mn":2,"mx":6,"lo":30,"hi":30,"b":"L","d":"K","s":"cards","h":"Play your cards in order and empty your stockpile first."},
 {"t":"Smart Mouth","mn":2,"mx":99,"lo":20,"hi":20,"b":"L","d":"W","s":"azul","h":"Two letters come out and everyone races to shout a word that starts and ends with them."},
-{"t":"Sorry!","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"S","s":"catan","h":"Race your pawns home and send everyone else back to start."},
+{"t":"Sorry!","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"F","s":"catan","h":"Race your pawns home and send everyone else back to start."},
 {"t":"Sounds Fishy","mn":4,"mx":10,"lo":15,"hi":15,"b":"L","d":"PB","s":"fishy","h":"Everyone makes up a fake answer, and one guesser has to find the real one."},
-{"t":"Sweet Existence: A Strange Planet Card Game","mn":2,"mx":6,"lo":20,"hi":20,"b":"L","d":"P","s":"azul","h":"Collect the things that make the beings of Strange Planet happy."},
-{"t":"Taboo","mn":4,"mx":10,"lo":20,"hi":20,"b":"L","d":"WP","s":"trivia","h":"Get your team to say the word without using any of the words you're not allowed."},
+{"t":"Sweet Existence: A Strange Planet Card Game","mn":2,"mx":6,"lo":20,"hi":20,"b":"L","d":"K","s":"azul","h":"Collect the things that make the beings of Strange Planet happy."},
+{"t":"Taboo","mn":4,"mx":10,"lo":20,"hi":20,"b":"L","d":"PW","s":"trivia","h":"Get your team to say the word without using any of the words you're not allowed."},
 {"t":"Telestrations: 12 Player Party Pack","mn":4,"mx":12,"lo":30,"hi":30,"b":"L","d":"P","s":"trivia","h":"Draw, guess and pass the sketchbook, and watch each word turn into something else."},
-{"t":"Throw Throw Avocado","mn":2,"mx":6,"lo":15,"hi":15,"b":"L","d":"P","s":"avocado","h":"Duck, dodge and throw squishy avocados when the cards say so."},
-{"t":"To Bethlehem","mn":2,"mx":10,"d":"R","s":"catan","h":"A Christmas board game for the whole family about the road to Bethlehem.","n":"The box says ages 4 to 104.","a":1},
+{"t":"Throw Throw Avocado","mn":2,"mx":6,"lo":15,"hi":15,"b":"L","d":"PK","s":"avocado","h":"Duck, dodge and throw squishy avocados when the cards say so."},
+{"t":"To Bethlehem","mn":2,"mx":10,"d":"HJF","s":"catan","h":"A Christmas board game for the whole family about the road to Bethlehem.","n":"The box says ages 4 to 104.","a":1},
 {"t":"Trivia and Charades from Boomer to Gen Z","mn":4,"mx":99,"d":"PT","s":"azul","h":"Trivia and charades that cross the generations."},
-{"t":"Trivial Pursuit","mn":2,"mx":24,"lo":90,"hi":90,"b":"L","d":"T","s":"kitchen","h":"The original: roll around the wheel and fill your pie with a wedge from each category.","n":"The original 1981 Genus edition, with the 1980s replacement card set."},
-{"t":"Trivial Pursuit: Classic Edition","mn":2,"mx":6,"lo":90,"hi":90,"b":"L","d":"T","s":"trivia","h":"Fill your pie one category at a time, with the classic questions."},
-{"t":"Trivial Pursuit: Genus IV","mn":2,"mx":24,"lo":90,"hi":90,"b":"L","d":"T","s":"trivia","h":"Trivial Pursuit with the fourth set of general knowledge questions.","n":"Comes with a collector's card pack."},
-{"t":"UNO","mn":2,"mx":10,"lo":30,"hi":30,"b":"L","d":"S","s":"bin","h":"Match the color or number, and say Uno when you're down to one card."},
-{"t":"Upwords","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"W","s":"azul","h":"Build words by stacking new letters on top of the old ones."},
+{"t":"Trivial Pursuit","mn":2,"mx":24,"lo":90,"hi":90,"b":"L","d":"TF","s":"kitchen","h":"The original: roll around the wheel and fill your pie with a wedge from each category.","n":"The original 1981 Genus edition, with the 1980s replacement card set."},
+{"t":"Trivial Pursuit: Classic Edition","mn":2,"mx":6,"lo":90,"hi":90,"b":"L","d":"TF","s":"trivia","h":"Fill your pie one category at a time, with the classic questions."},
+{"t":"Trivial Pursuit: Genus IV","mn":2,"mx":24,"lo":90,"hi":90,"b":"L","d":"TF","s":"trivia","h":"Trivial Pursuit with the fourth set of general knowledge questions.","n":"Comes with a collector's card pack."},
+{"t":"UNO","mn":2,"mx":10,"lo":30,"hi":30,"b":"L","d":"KF","s":"bin","h":"Match the color or number, and say Uno when you're down to one card."},
+{"t":"Upwords","mn":2,"mx":4,"lo":30,"hi":30,"b":"L","d":"WF","s":"azul","h":"Build words by stacking new letters on top of the old ones."},
 {"t":"Wits & Wagers Party","mn":4,"mx":18,"lo":25,"hi":25,"b":"L","d":"PT","s":"kitchen","h":"Guess numbers nobody knows, then bet on whoever sounds closest."},
-{"t":"Word-A-Round","mn":2,"mx":99,"lo":15,"hi":15,"b":"L","d":"W","s":"azul","h":"Find the word hidden in the ring of letters before anyone else."},
-{"t":"Yahtzee","mn":1,"mx":99,"lo":30,"hi":30,"b":"L","d":"S","s":"azul","h":"Five dice, three rolls, and the hope of five of a kind.","n":"Two sets, one Milton Bradley and one older E. S. Lowe."}
+{"t":"Word-A-Round","mn":2,"mx":99,"lo":15,"hi":15,"b":"L","d":"WK","s":"azul","h":"Find the word hidden in the ring of letters before anyone else."},
+{"t":"Yahtzee","mn":1,"mx":99,"lo":30,"hi":30,"b":"L","d":"F","s":"azul","h":"Five dice, three rolls, and the hope of five of a kind.","n":"Two sets, one Milton Bradley and one older E. S. Lowe."}
 ]};
 let GAMES=SETS.mine,SET='mine';
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -384,6 +389,7 @@ function useSet(name){
   $('l-rate').hidden=!RANKED;$('l-cat').hidden=c.options.length<2;
   $('wrap').closest('label').hidden=!GAMES.some(g=>g.o);
   K.forEach(([k],i)=>$('k'+i).hidden=!!k&&!GAMES.some(g=>g.d.includes(k)));
+  const kb=$('kinds');[...ORDER[SET]].forEach(k=>{const i=K.findIndex(x=>x[0]===k);if(i>0)kb.append($('k'+i))});
   for(const s of ['mine','brentwood'])$('set-'+s).setAttribute('aria-pressed',s===SET);
   $('title').textContent=SET==='brentwood'?'Game night in Brentwood':'Game night';
   document.title=SET==='brentwood'?'Game night in Brentwood':'Game night';
